@@ -48,6 +48,7 @@ function makeBundle(target) {
     const result = run(["--target", target, "--keep"]);
     assert.equal(result.status, 0, `the installed adapters must validate:\n${result.stdout}\n${result.stderr}`);
     assert.match(result.stdout ?? "", /PASS: every host adapter installs/);
+    assert.match(result.stdout ?? "", /research/);
     assert.ok(existsSync(join(target, ".opencode")), "the target must contain installed hosts");
   } finally {
     removeTempDir(target);

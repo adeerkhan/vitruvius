@@ -1,9 +1,9 @@
 /**
  * Vitruvius — OpenCode plugin entry point.
- * Loads skills, agents, and scripts from the Vitruvius research agent package.
+ * Generated from installer/catalog.mjs; do not edit directly.
  */
 export default {
   name: "vitruvius",
-  version: "0.1.0",
-  description: "Engineering research agent: discover, read, synthesize, verify, and review",
+  version: "0.5.1",
+  description: "Engineering research that shows its work: evidence-backed briefs, source read depth, hash-pinned artifact anchors, blind verification, and auditable provenance for coding agents.",
 };

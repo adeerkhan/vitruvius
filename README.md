@@ -90,14 +90,22 @@ Any Agent Skills host:
 npx skills add adeerkhan/vitruvius
 ```
 
-OpenCode:
+OpenCode, with the self-contained core runtime:
 
 ```bash
 npx @adeerkhan/vitruvius --target . --host opencode
+npx @adeerkhan/vitruvius --target . --host claude --host cursor --scope full
 ```
 
-Restart the host, then run `/vitruvius-help`. Claude Code, Codex, Cursor, Pi,
-Command Code, and global installs are covered in the
+Install one skill or inspect the plan before writing:
+
+```bash
+npx skills add adeerkhan/vitruvius --skill scholarly-research
+npx @adeerkhan/vitruvius --target . --host opencode --dry-run
+```
+
+Restart the host, then run `/vitruvius-help`. Scopes, global installs, doctor,
+ownership receipts, and exact uninstall are covered in the
 [installation guide](docs/INSTALL.md).
 
 ## Choose a starting point

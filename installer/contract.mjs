@@ -199,12 +199,14 @@ export const hosts = [
     commands: { dir: ".opencode/command", ext: "md" },
     roles: { dir: ".opencode/agent" },
     copy: [{ from: "installer/hosts/opencode/plugins", to: ".opencode/plugins" }],
+    plugin: { file: ".opencode/plugins/vitruvius.mjs", kind: "opencode" },
   },
   {
     id: "claude",
     description: "Claude Code slash commands and plugin manifest",
     commands: { dir: ".claude/commands", ext: "md" },
     copy: [{ from: "installer/hosts/claude/plugin.json", to: ".claude-plugin/plugin.json" }],
+    plugin: { file: ".claude-plugin/plugin.json", kind: "claude" },
   },
   {
     id: "codex",
@@ -232,6 +234,7 @@ export const hosts = [
     description: "Qoder ruleset and plugin manifest",
     ruleset: { file: ".qoder/rules/vitruvius.md" },
     copy: [{ from: "installer/hosts/qoder/plugin.json", to: ".qoder-plugin/plugin.json" }],
+    plugin: { file: ".qoder-plugin/plugin.json", kind: "qoder" },
   },
   {
     id: "windsurf",

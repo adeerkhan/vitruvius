@@ -246,7 +246,7 @@ check(
 for (const role of ROLES) {
   const adapter = read(join(ADAPTERS_DIR, `${role}.md`));
   const operative = new RegExp(
-    `^\\s*\\d+\\.\\s+Read the file \`?agents/${role}\\.md\`? from the repo root and follow it exactly\\.$`,
+    `^\\s*\\d+\\.\\s+Read the file \`?\\.vitruvius/agents/${role}\\.md\`? from the installed project root and follow it exactly\\.$`,
   );
   check(
     `opencode adapter for ${role} has an exact operative path`,

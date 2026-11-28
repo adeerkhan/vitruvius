@@ -1,103 +1,97 @@
 # Install
 
-Vitruvius is a set of skills, agent roles, and validators. Install it into the
-coding-agent host you already use, restart the host, and start a session with a
-command such as `/engineering-research`.
+Vitruvius installs as a skill library, a self-contained project runtime, or a
+global Agent Skills bundle. Choose the host explicitly; the installer never
+silently installs every host.
 
 ## Fast install
 
-### Any Agent Skills host
+Any Agent Skills host:
 
 ```bash
 npx skills add adeerkhan/vitruvius
 ```
 
-This installs the skills bundle and shared references.
+Individual skills:
 
-### OpenCode
+```bash
+npx skills add adeerkhan/vitruvius --skill vitruvius
+npx skills add adeerkhan/vitruvius --skill scholarly-research
+npx skills add adeerkhan/vitruvius --skill verifier
+```
+
+## Project install
 
 ```bash
 npx @adeerkhan/vitruvius --target . --host opencode
+npx @adeerkhan/vitruvius --target . --host claude --host cursor --scope full
 ```
 
-For a checkout, render every host adapter first:
+A project install writes:
+
+- `.vitruvius/` — selected skills, canonical roles, references, and validators;
+- native host adapters under `.opencode/`, `.claude/`, `.codex/`, `.cursor/`, or
+  the selected host's directory;
+- `.vitruvius-install.json` — an ownership receipt with file hashes.
+
+Treat `.vitruvius/` as the runtime root when a skill uses a relative `scripts/`
+path.
+
+## Install scopes
+
+| Scope | Includes |
+| --- | --- |
+| `core` | Lead researcher, engineering-research, verifier, artifact reading, standards, scholarly research, audit |
+| `disciplines` | Mechanical, software, civil, electrical, architectural |
+| `advanced` | Gap analysis, evidence ranking, alternatives, FMEA, hypotheses, peer review, compare, review, summarize, ELI5, STE, research-to-post, habit, help |
+| `applications` | Proposal |
+| `full` | Every skill |
+
+Select one skill directly with repeatable `--skill <name>` flags.
+
+## Global install
 
 ```bash
-git clone https://github.com/adeerkhan/vitruvius
-cd vitruvius
-node installer/install.mjs --target . --all
+npx @adeerkhan/vitruvius --global --host claude --host opencode --scope full
 ```
 
-### Other hosts
+Global installs copy the selected skill directories and their runtime into each
+harness's global config root. Environment overrides such as `CLAUDE_CONFIG_DIR`,
+`CODEX_HOME`, and `XDG_CONFIG_HOME` are honored.
+
+## Dry-run, doctor, and uninstall
+
+```bash
+npx @adeerkhan/vitruvius --target . --host opencode --dry-run
+npx @adeerkhan/vitruvius --target . --doctor
+npx @adeerkhan/vitruvius --target . --uninstall
+```
+
+Dry-run prints the plan and conflicts without writing. Conflicting files are
+refused unless `--force` is passed. Doctor verifies every receipt hash and the
+required runtime. Uninstall removes only unchanged files named by the receipt;
+modified files are left in place and reported.
+
+For a global install, pass `--global --host <id>` to doctor or uninstall.
+
+## Other hosts
 
 | Host | Command |
 | --- | --- |
-| Claude Code | `npx skills add adeerkhan/vitruvius` |
 | Cursor | `npx @adeerkhan/vitruvius --host cursor` |
 | Codex | `npx skills add adeerkhan/vitruvius --agent codex` |
 | Command Code | `npx @adeerkhan/vitruvius --host commandcode` |
 | Pi | `pi install git:github.com/adeerkhan/vitruvius` |
 
-The installer also renders Cline, Qoder, Windsurf, and global Agent Skills
-bundles. See [installer/README.md](../installer/README.md) for the full host
-matrix and environment overrides.
+See [installer/README.md](../installer/README.md) for the host matrix and
+environment overrides.
 
-## Global install
+## Permissions and verification
 
-Install the skills bundle into every supported host's global config root:
+Research skills write artifacts. Allow file writes inside the active project,
+normally under `outputs/`, `.runs/`, and the source tree when code changes are
+explicitly requested. Network access is optional but needed for external
+sources. See [notes/permissions.md](../notes/permissions.md).
 
-```bash
-npx @adeerkhan/vitruvius --global --all
-```
-
-Or choose hosts explicitly:
-
-```bash
-npx @adeerkhan/vitruvius --global --host claude --host opencode --host codex
-```
-
-## Permissions
-
-Research skills write artifacts. The host must allow file writes inside the
-active project, normally under `outputs/`, `.runs/`, and the project's source
-tree when you explicitly ask for code changes. Network access is optional but
-needed for external sources.
-
-See [notes/permissions.md](../notes/permissions.md) for host-specific settings.
-
-## Verify the install
-
-1. Restart the host; skill catalogs are built at startup.
-2. Run `/vitruvius-help` or ask the host to list its skills.
-3. Start a small run:
-
-```text
-/engineering-research "What does the repository say about retry behavior?"
-```
-
-4. Open the generated brief and provenance sidecar. Confirm the source anchors
-   resolve before relying on the answer.
-
-## Manual install
-
-Copy `skills/` and `references/` into the host's skills directory while
-preserving repository-relative paths. The proposal skill is self-contained;
-the standalone artifact reader and Habit CLI need the helper scripts named in
-their own documentation.
-
-Manual copies do not receive generated host adapters. Prefer the installer when
-the host has one.
-
-## Uninstall
-
-| Host | Remove |
-| --- | --- |
-| Claude Code | `~/.claude/skills/vitruvius` |
-| Cursor | `~/.cursor/skills/vitruvius` or the project's `.cursor/` render |
-| Codex | `~/.codex/skills/vitruvius` or the project's `.codex/` render |
-| Command Code | `cmd skills remove vitruvius` and `cmd mods remove vitruvius` |
-| OpenCode | the project's `.opencode/` render, plugin entry, or checkout |
-| Pi | `pi uninstall vitruvius` |
-
-Research outputs and Habit data are project-local. Remove `outputs/` only when
-you intend to delete the run records as well.
+Restart the host after installation, run `/vitruvius-help`, then open a small
+research output and confirm its source anchors resolve.

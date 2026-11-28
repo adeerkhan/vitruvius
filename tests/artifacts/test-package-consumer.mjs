@@ -166,9 +166,18 @@ console.log("ok:" + names.length);
     ".cursor/rules/vitruvius.mdc",
     ".clinerules/vitruvius.md",
     ".qoder-plugin/plugin.json",
+    ".vitruvius/skills/vitruvius/SKILL.md",
+    ".vitruvius/agents/researcher.md",
+    ".vitruvius/scripts/scholarly-evidence-contract.mjs",
+    ".vitruvius-install.json",
   ]) {
     assert.ok(existsSync(join(project, adapterPath)), `installed package renders ${adapterPath}`);
   }
+  const installedPkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  const opencodePlugin = readFileSync(join(project, ".opencode", "plugins", "vitruvius.mjs"), "utf8");
+  assert.ok(opencodePlugin.includes(`version: "${installedPkg.version}"`), "generated OpenCode plugin uses the installed package version");
+  const command = readFileSync(join(project, ".opencode", "command", "vitruvius.md"), "utf8");
+  assert.ok(command.includes(".vitruvius/skills/vitruvius/SKILL.md"), "installed command points into the self-contained runtime");
 
   console.log(
     `PASS: package tarball (${entry.size} bytes, ${files.length} files) installs into a clean consumer, ` +

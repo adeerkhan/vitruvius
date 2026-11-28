@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { renderAdapterFiles } from "../../installer/render.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -68,7 +69,17 @@ for (const { dir, path } of manifests) {
 const claudeManifestPath = join(repoRoot, "installer", "hosts", "claude", "plugin.json");
 assert.ok(existsSync(claudeManifestPath), "installer/hosts/claude/plugin.json must exist");
 
+const opencodePath = join(repoRoot, "installer", "hosts", "opencode", "plugins", "vitruvius.mjs");
+const opencode = readFileSync(opencodePath, "utf8");
+const jsVersion = /version:\s*"([^"]+)"/.exec(opencode)?.[1];
+const jsDescription = /description:\s*"([^"]+)"/.exec(opencode)?.[1];
+assert.equal(jsVersion, pkg.version, "OpenCode JavaScript plugin version must match package.json");
+assert.equal(jsDescription, pkg.description, "OpenCode JavaScript plugin description must match package.json");
+const generated = renderAdapterFiles({ repoRoot, hostIds: ["opencode", "claude", "qoder"] });
+const generatedOpencode = generated.find((file) => file.path.endsWith("vitruvius.mjs"));
+assert.ok(generatedOpencode?.content.includes(`version: "${pkg.version}"`), "generated OpenCode plugin must use the package version");
+assert.ok(generatedOpencode?.content.includes(JSON.stringify(pkg.description)), "generated OpenCode plugin must use the package description");
+
 console.log(
-  `PASS: ${manifests.length} plugin manifest(s) match package.json on name and version ` +
-    `(${manifests.map((m) => m.dir).join(", ")})`,
+  `PASS: ${manifests.length} plugin manifest(s) and the OpenCode JS descriptor match package.json on name, version, and description`,
 );

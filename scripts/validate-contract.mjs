@@ -415,6 +415,19 @@ function versionSyncProblems() {
     }
   }
 
+  const opencodePath = join(REPO_ROOT, "installer", "hosts", "opencode", "plugins", "vitruvius.mjs");
+  if (existsSync(opencodePath)) {
+    const descriptor = readFileSync(opencodePath, "utf-8");
+    const version = descriptor.match(/version:\s*"([^"]+)"/)?.[1];
+    const description = descriptor.match(/description:\s*"([^"]+)"/)?.[1];
+    if (version !== pkg.version) {
+      problems.push(`installer/hosts/opencode/plugins/vitruvius.mjs version ${version} does not match package.json version ${pkg.version}`);
+    }
+    if (description !== pkg.description) {
+      problems.push("installer/hosts/opencode/plugins/vitruvius.mjs description does not match package.json description");
+    }
+  }
+
   return problems;
 }
 

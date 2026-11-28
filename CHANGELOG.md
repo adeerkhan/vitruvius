@@ -24,6 +24,9 @@ All notable changes to Vitruvius are documented here. The format follows
 - feat(vitruvius): lead research with bounded workers, partial returns, and straggler cancellation
 - feat(site): replace ornamental heroes with a utility-first evidence product surface
 - fix(site): keep every section visible when JavaScript is disabled
+- feat(install): add tiered self-contained installs with receipts, doctor, and exact uninstall
+- fix(install): generate plugin metadata from the package catalog and pin the OpenCode version
+- test(host): run an installed research validator through the real host bundle
 - test(evals): derive E1 catalog coverage from the 27 recorded skill runs
 - feat(scholarly-research): synthesize consensus, disagreements, trajectories, and publication status
 - feat(scholarly-research): separate records, reports, and studies and disclose single-reviewer screening

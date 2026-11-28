@@ -13,6 +13,7 @@
 //   2. json      — every generated .json parses
 //   3. syntax    — every generated .mjs passes `node --check`
 //   4. frontmatter — every generated .md with --- opens and closes it
+//   5. research   — adapters resolve into .vitruvius and an installed validator runs
 //
 // On success the throwaway tree is deleted. On failure it is copied into
 // outputs/.host-smoke/<timestamp>/installed/ beside stdout.txt, stderr.txt,
@@ -141,11 +142,52 @@ function validateFrontmatterTree(root) {
   return `${checked} frontmatter block(s) valid`;
 }
 
+function validateResearchRuntime(root) {
+  const command = readFileSync(join(root, ".opencode", "command", "vitruvius.md"), "utf8");
+  const role = readFileSync(join(root, ".opencode", "agent", "researcher.md"), "utf8");
+  if (!command.includes(".vitruvius/skills/vitruvius/SKILL.md")) throw new Error("vitruvius command does not point into the installed runtime");
+  if (!role.includes(".vitruvius/agents/researcher.md")) throw new Error("researcher adapter does not point into the installed runtime");
+  const smoke = {
+    schema: "scholarly-evidence.v1",
+    question: "Does the installed runtime validate a minimal evidence packet?",
+    scope: "single-paper",
+    searches: [{
+      id: "Q1", question: "Does the installed runtime validate a minimal evidence packet?",
+      index: "openalex", endpoint: "https://api.openalex.org/works?search=smoke",
+      query: "smoke", searched_on: "2026-11-28", status: "completed",
+      returned: 1, screened: 1, included_source_ids: ["SRC1"],
+    }],
+    sources: [{
+      id: "SRC1", title: "Installed runtime smoke", year: 2026, venue: "Local fixture",
+      doi: "10.1000/vitruvius-smoke", publication_status: "published", read_depth: "section",
+      locator: "§1", access: "read", relation: "supports", questions: ["Runtime validation"],
+    }],
+    claims: [{
+      id: "C1", kind: "result", text: "The installed validator accepts a complete packet.", status: "verified",
+      support: [{ source_id: "SRC1", locator: "§1", relation: "supports", status: "verified" }],
+    }],
+    synthesis: { consensus: [], disagreements: [], trajectories: [], open_questions: ["None for this fixture."], source_status: [] },
+    handback: { decision: "Use the installed runtime.", can_support: "A deterministic smoke.", cannot_support: "Model quality." },
+  };
+  const fixture = join(root, ".vitruvius-research-smoke.json");
+  writeFileSync(fixture, `${JSON.stringify(smoke, null, 2)}\n`);
+  try {
+    const result = spawnSync(process.execPath, [
+      join(root, ".vitruvius", "scripts", "scholarly-evidence-contract.mjs"), fixture,
+    ], { encoding: "utf8" });
+    if (result.status !== 0) throw new Error(`installed research validator failed: ${result.stderr}`);
+  } finally {
+    rmSync(fixture, { force: true });
+  }
+  return "command + role resolve into .vitruvius and the installed evidence validator passes";
+}
+
 function runValidation(root) {
   return (
     runStep("json", () => validateJsonTree(root)) &&
     runStep("syntax", () => validateSyntaxTree(root)) &&
-    runStep("frontmatter", () => validateFrontmatterTree(root))
+    runStep("frontmatter", () => validateFrontmatterTree(root)) &&
+    runStep("research", () => validateResearchRuntime(root))
   );
 }
 
@@ -184,7 +226,7 @@ function main() {
 
   if (!keep) rmSync(target, { recursive: true, force: true });
   else console.log(`kept installed tree: ${target}`);
-  console.log("\nPASS: every host adapter installs, parses, and compiles in a throwaway project");
+  console.log("\nPASS: every host adapter installs, parses, compiles, and runs the installed research runtime");
   return 0;
 }
 

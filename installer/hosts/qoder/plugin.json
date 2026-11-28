@@ -1,6 +1,6 @@
 {
   "name": "vitruvius",
   "version": "0.5.1",
-  "description": "Engineering research agent: discover, read, synthesize, verify, and review engineering knowledge with auditable provenance.",
-  "skills": "./skills/"
+  "description": "Engineering research that shows its work: evidence-backed briefs, source read depth, hash-pinned artifact anchors, blind verification, and auditable provenance for coding agents.",
+  "skills": "../.vitruvius/skills/"
 }

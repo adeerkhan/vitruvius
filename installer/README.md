@@ -1,43 +1,63 @@
 # Installer
 
-Everything that exists only because a coding agent expects files at a fixed
-path lives here. Nothing generated is committed: the installer renders the
-derived adapters into a target project's native dot-directories.
+The installer renders host-native adapters and copies a self-contained Vitruvius
+runtime. Generated output is not committed. The authoritative sources are
+`installer/contract.mjs` (commands and host paths), `installer/catalog.mjs`
+(product identity and skill tiers), `references/host-rules.md`, and `agents/*.md`.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `installer/contract.mjs` | Single source of truth: every slash command and each host's install targets. |
-| `installer/render.mjs` | `renderAdapters()` — renders commands, OpenCode role adapters, rulesets, and the Command Code mod from the contract + `references/host-rules.md` + `agents/*.md`. |
-| `installer/install.mjs` | The CLI. Copies the authored host files and calls the renderer. |
-| `installer/hosts/<host>/` | Hand-authored host files only (the OpenCode plugin entry, the Claude and Qoder plugin manifests, the Cursor rule). |
+| `installer/catalog.mjs` | Product metadata and core/discipline/advanced/application skill tiers. |
+| `installer/contract.mjs` | Every slash command and each host's install target. |
+| `installer/render.mjs` | `renderAdapterFiles()` and `renderAdapters()` for commands, roles, rulesets, mods, and plugin manifests. |
+| `installer/install.mjs` | Transactional CLI with scopes, dry-run, conflict checks, receipt, doctor, and uninstall. |
+| `installer/hosts/<host>/` | Authored host files that are not generated. |
 
 ## Usage
 
 ```bash
-# Install a project's native harness files (writes .opencode/, .claude/, ...):
-node installer/install.mjs --target . --all
+# One host, core runtime
+node installer/install.mjs --target . --host opencode
 
-# One host into another project:
-node installer/install.mjs --target ../my-project --host opencode --host cursor
+# Several hosts, every skill
+node installer/install.mjs --target . --host claude --host cursor --scope full
 
-# Or install the Agent Skills bundle globally for every harness:
-node installer/install.mjs --global --all
-node installer/install.mjs --global --host claude --host hermes
+# Individual skills
+node installer/install.mjs --target . --host opencode --skill verifier --skill scholarly-research
+
+# Inspect without writing
+node installer/install.mjs --target . --host opencode --dry-run
+
+# Verify or remove an owned install
+node installer/install.mjs --target . --doctor
+node installer/install.mjs --target . --uninstall
 ```
 
-Exposed as the `vitruvius` and `vitruvius-install` bins; from npm run
-`npx @adeerkhan/vitruvius <args>`. Project dot-directories are derived
-output; they are ignored at this repo's root, and should be added to
-`.gitignore` in any project that installs them.
+Exposed as `vitruvius` and `vitruvius-install`; from npm run
+`npx @adeerkhan/vitruvius <args>`.
 
-## Global install (`--global`)
+## Project output
 
-Copies the Agent Skills bundle (`skills/`) and the shared ruleset
-(`references/host-rules.md`) into each harness's global config root as
-`<root>/vitruvius/`, so the same skills load in every agent without a project
-checkout. Roots and env overrides mirror the reference distribution.
+- `.vitruvius/skills/<name>/` — selected skills;
+- `.vitruvius/agents/` — canonical role contracts;
+- `.vitruvius/references/` and `.vitruvius/scripts/` — shared runtime;
+- native host adapters under the selected host's dot-directory;
+- `.vitruvius-install.json` — version, scope, hosts, and SHA-256 ownership receipt.
+
+Treat `.vitruvius/` as the runtime root for relative script paths. Conflicting
+files are refused unless `--force` is passed. Re-running an identical install is
+idempotent.
+
+## Global install
+
+```bash
+node installer/install.mjs --global --host claude --host opencode --scope full
+```
+
+Global mode copies selected skill directories plus roles, references, and scripts
+under `<root>/vitruvius/`. Roots and env overrides:
 
 | Host | Root | Env override |
 | --- | --- | --- |
@@ -55,16 +75,16 @@ checkout. Roots and env overrides mirror the reference distribution.
 
 ## Project hosts
 
-| Host | Authored source (`installer/hosts/<host>/`) | Installs to |
-| --- | --- | --- |
-| OpenCode | `opencode/plugins/` | `.opencode/` (plus rendered commands + role adapters) |
-| Claude Code | `claude/plugin.json` | `.claude-plugin/plugin.json` (plus rendered commands) |
-| Codex | — | `.codex/commands/` (rendered) |
-| Cursor | `cursor/rules/vitruvius.mdc` | `.cursor/rules/` (plus rendered commands) |
-| Command Code | — | `.commandcode/mods/vitruvius.ts` (rendered) |
-| Cline | — | `.clinerules/vitruvius.md` (rendered) |
-| Qoder | `qoder/plugin.json` | `.qoder-plugin/plugin.json` (plus rendered ruleset) |
-| Windsurf | — | `.windsurf/rules/vitruvius.md` (rendered) |
+| Host | Installs |
+| --- | --- |
+| OpenCode | `.opencode/` commands, role adapters, generated plugin |
+| Claude Code | `.claude/commands/` and generated `.claude-plugin/plugin.json` |
+| Codex | `.codex/commands/` |
+| Cursor | `.cursor/commands/` and authored ruleset |
+| Command Code | `.commandcode/mods/vitruvius.ts` |
+| Cline | `.clinerules/vitruvius.md` |
+| Qoder | `.qoder/rules/` and generated plugin manifest |
+| Windsurf | `.windsurf/rules/vitruvius.md` |
 
-Adding a host = one `hosts[]` entry in `installer/contract.mjs`, optionally an
-authored file under `installer/hosts/<host>/`, and one README install row.
+Adding a host requires one `hosts[]` entry in `installer/contract.mjs`, any
+authored files under `installer/hosts/<host>/`, and one install row here.

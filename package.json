@@ -48,6 +48,7 @@
     "LICENSE",
     "skills/",
     "references/",
+    "scripts/",
     "scripts/extract-document.mjs",
     "scripts/extract-pdf.mjs",
     "scripts/log-run.mjs",

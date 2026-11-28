@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { commands, categories, hosts } from "./contract.mjs";
+import { product } from "./catalog.mjs";
 import { parseFrontmatterObject } from "../scripts/yaml-frontmatter.mjs";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,8 +54,8 @@ function agentAdapterContent(role, canonical) {
   return [
     ...frontmatterLines,
     "",
-    `1. Read the file agents/${name}.md from the repo root and follow it exactly.`,
-    `2. If that file is missing, refuse the task and report BLOCKED: role definition agents/${name}.md not found - do not improvise the role.`,
+    `1. Read the file .vitruvius/agents/${name}.md from the installed project root and follow it exactly.`,
+    `2. If that file is missing, refuse the task and report BLOCKED: role definition .vitruvius/agents/${name}.md not found - do not improvise the role.`,
     "",
   ].join("\n");
 }
@@ -69,6 +70,12 @@ argument-hint: ${cmd.argumentHint}
   const body = `# ${cmd.name}
 
 ${cmd.description}
+
+## Runtime
+
+Read and follow \`.vitruvius/skills/${cmd.name}/SKILL.md\` from the installed
+project root. If the file is missing, report BLOCKED and do not improvise the
+workflow.
 
 ## Usage
 
@@ -100,11 +107,78 @@ ${commandList}
 `;
 }
 
+function generatePlugin(host) {
+  if (host.plugin.kind === "opencode") {
+    return `/**
+ * Vitruvius — OpenCode plugin entry point.
+ * Generated from installer/catalog.mjs; do not edit directly.
+ */
+export default {
+  name: "${product.name}",
+  version: "${product.version}",
+  description: ${JSON.stringify(product.description)},
+};
+`;
+  }
+  if (host.plugin.kind === "claude") {
+    return `${JSON.stringify({
+      $schema: "https://json.schemastore.org/claude-code-plugin-manifest.json",
+      name: product.name,
+      description: product.description,
+      version: product.version,
+      author: product.author,
+      homepage: product.repository,
+      repository: product.repository,
+      license: product.license,
+      keywords: product.keywords,
+      skills: ["../.vitruvius/skills"],
+    }, null, 2)}`;
+  }
+  return `${JSON.stringify({
+    name: product.name,
+    version: product.version,
+    description: product.description,
+    skills: "../.vitruvius/skills/",
+  }, null, 2)}\n`;
+}
+
 function canonicalRoleFiles(repoRoot) {
   const agentsDir = join(repoRoot, "agents");
   if (!existsSync(agentsDir)) return [];
   // README.md is the tree's index, not a dispatchable role.
   return readdirSync(agentsDir).filter((file) => file.endsWith(".md") && file !== "README.md").sort();
+}
+
+/** Return generated adapter files without writing them. */
+export function renderAdapterFiles({ repoRoot = REPO_ROOT, hostIds } = {}) {
+  const selected = hostIds ? hosts.filter((host) => hostIds.includes(host.id)) : hosts;
+  const files = [];
+  const roleFiles = canonicalRoleFiles(repoRoot);
+  const ruleset = normalizeLineEndings(readFileSync(join(repoRoot, "references", "host-rules.md"), "utf-8"));
+
+  for (const host of selected) {
+    if (host.commands) {
+      for (const cmd of commands) {
+        files.push({
+          path: join(host.commands.dir, `${cmd.name}.${host.commands.ext}`),
+          content: normalizeLineEndings(generateMarkdownCommand(cmd)),
+        });
+      }
+    }
+    if (host.roles) {
+      for (const file of roleFiles) {
+        const canonical = readFileSync(join(repoRoot, "agents", file), "utf-8");
+        files.push({
+          path: join(host.roles.dir, file),
+          content: normalizeLineEndings(agentAdapterContent(file.replace(/\.md$/, ""), canonical)),
+        });
+      }
+    }
+    if (host.ruleset) files.push({ path: host.ruleset.file, content: ruleset });
+    if (host.mod) files.push({ path: host.mod.file, content: normalizeLineEndings(generateCommandCodeMod()) });
+    if (host.plugin) files.push({ path: host.plugin.file, content: normalizeLineEndings(generatePlugin(host)) });
+  }
+  return files;
 }
 
 /**
@@ -113,35 +187,12 @@ function canonicalRoleFiles(repoRoot) {
  */
 export function renderAdapters({ repoRoot = REPO_ROOT, targetRoot, hostIds } = {}) {
   if (!targetRoot) throw new Error("renderAdapters requires a targetRoot");
-  const selected = hostIds ? hosts.filter((host) => hostIds.includes(host.id)) : hosts;
   const written = [];
-
-  const emit = (relPath, content) => {
-    const file = join(targetRoot, relPath);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, normalizeLineEndings(content));
-    written.push(relPath);
-  };
-
-  const roleFiles = canonicalRoleFiles(repoRoot);
-  const ruleset = () =>
-    normalizeLineEndings(readFileSync(join(repoRoot, "references", "host-rules.md"), "utf-8"));
-
-  for (const host of selected) {
-    if (host.commands) {
-      for (const cmd of commands) {
-        emit(join(host.commands.dir, `${cmd.name}.${host.commands.ext}`), generateMarkdownCommand(cmd));
-      }
-    }
-    if (host.roles) {
-      for (const file of roleFiles) {
-        const canonical = readFileSync(join(repoRoot, "agents", file), "utf-8");
-        emit(join(host.roles.dir, file), agentAdapterContent(file.replace(/\.md$/, ""), canonical));
-      }
-    }
-    if (host.ruleset) emit(host.ruleset.file, ruleset());
-    if (host.mod) emit(host.mod.file, generateCommandCodeMod());
+  for (const file of renderAdapterFiles({ repoRoot, hostIds })) {
+    const absolute = join(targetRoot, file.path);
+    mkdirSync(dirname(absolute), { recursive: true });
+    writeFileSync(absolute, file.content);
+    written.push(file.path);
   }
-
   return written;
 }
