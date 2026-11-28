@@ -39,17 +39,26 @@ title/snippet first, and return one-line summaries to the parent.
 
 ## If subagents were chosen
 
-- Write a per-researcher brief first (e.g. `outputs/.plans/<slug>-T1.md`).
-  Researcher subagents are dispatched from `agents/researcher.md`; they write
-  findings to their output file and return a one-line summary.
+- Write a per-researcher brief first (e.g. `outputs/.plans/<slug>-T1.md`) with
+  id, question, decision_id, artifact/commit, source scope, timeframe,
+  exclusions, output path, maximum 8–12 searches/tool steps, token ceiling, and
+  required return. The full schema is in
+  `skills/vitruvius/references/lead-research-orchestration.md`.
+- Wait for the brief write to succeed before dispatch. Never batch the write and
+  the subagent call.
+- Researcher subagents are dispatched from `agents/researcher.md`; they write
+  findings to their output file and return one line:
+  `complete|partial|blocked — topic — path — sources — steps — tokens — gaps`.
 - Keep tool-call JSON small and valid; no multi-paragraph instructions in the
-  `subagent` JSON.
-- Always set `failFast: false`.
-- Do not name exact tool commands in subagent tasks unless those tool names
-  are visible in the current tool set. Prefer broad guidance: "use standards
-  search and web search".
-- Prefer file-based handoffs: the researcher writes findings to its output file
-  and returns a one-line summary; the lead reads the file.
+  `subagent` JSON. Always set `failFast: false`.
+- Do not name exact tool commands in subagent tasks unless those tool names are
+  visible in the current tool set. Prefer broad guidance: "use standards search
+  and web search".
+- Read findings files as they arrive. After a documented grace period beyond a
+  worker's budget, cancel a straggler with a recorded reason and retain its
+  partial file. Missing critical evidence remains `blocked`.
+- Run at most one targeted follow-up pass for important gaps. Verification repair
+  is separate and follows the existing verifier/goal-check rules.
 
 ## Evidence-gathering rules (researcher role)
 

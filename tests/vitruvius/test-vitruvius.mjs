@@ -20,8 +20,16 @@ import { fileURLToPath } from "node:url";
 // against a hand-maintained list.
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const text = readFileSync(join(repoRoot, "skills", "vitruvius", "SKILL.md"), "utf8");
+const skill = readFileSync(join(repoRoot, "skills", "vitruvius", "SKILL.md"), "utf8");
+const orchestration = readFileSync(
+  join(repoRoot, "skills", "vitruvius", "references", "lead-research-orchestration.md"),
+  "utf8",
+);
+const text = [skill, orchestration].join("\n");
 const SKILLS_DIR = join(repoRoot, "skills");
+
+assert.ok(skill.split("\n").length <= 180, `vitruvius SKILL.md is ${skill.split("\n").length} lines; keep the front door thin`);
+assert.match(skill, /references\/lead-research-orchestration\.md/, "the front door points at the orchestration reference");
 
 
 // --- The role --------------------------------------------------------------
@@ -142,7 +150,7 @@ for (const role of ["researcher", "writer", "verifier", "reviewer", "arbiter", "
 }
 assert.match(
   text,
-  /are performed by subagents when the host supports them,\s+otherwise by you/i,
+  /are performed by subagents when the host\s+supports them,\s+otherwise by you/i,
   "vitruvius must state the subagent fallback for the canonical roles",
 );
 
@@ -216,7 +224,7 @@ for (const r of ROUTED) {
 // --- Boundaries ------------------------------------------------------------
 assert.match(
   text,
-  /does NOT produce final designs, construction documents, or implementation guidance/i,
+  /does NOT produce final designs,\s+construction documents, or implementation guidance/i,
   "vitruvius must state it produces research, not implementation guidance",
 );
 assert.match(

@@ -59,6 +59,13 @@ for (const role of ROLES) {
       "researcher: read depth recorded and the reading contract named",
       /read_depth/.test(text) && /retrieval-and-reading\.md/.test(text),
     );
+    check(
+      "researcher: bounded worker return preserves partial evidence",
+      /complete\|partial\|blocked/.test(text) &&
+        /maximum 8–12 searches\/tool steps/.test(text) &&
+        /stop and return `partial`/.test(text) &&
+        /## Budget/.test(text),
+    );
   }
 }
 
