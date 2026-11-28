@@ -93,5 +93,17 @@ normally under `outputs/`, `.runs/`, and the source tree when code changes are
 explicitly requested. Network access is optional but needed for external
 sources. See [notes/permissions.md](../notes/permissions.md).
 
+## Deep research host requirements
+
+Parallel research uses host-native subagents when available. If the host does
+not expose them, the lead executes the same bounded tracks directly.
+
+Full-page reads of live or authenticated sources require a browser-capable tool.
+If no such tool is available, use accessible primary sources or mark the
+dependent claim blocked; do not infer content from search snippets.
+
+Verify subagent, browser, file-write, and network capabilities in the active
+host before starting a broad run.
+
 Restart the host after installation, run `/vitruvius-help`, then open a small
 research output and confirm its source anchors resolve.
