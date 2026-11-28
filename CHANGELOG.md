@@ -30,6 +30,11 @@ All notable changes to Vitruvius are documented here. The format follows
 - feat(evals): bind public metrics to an evidence registry with artifacts and limits
 - feat(evals): add a blind pairwise research-quality rubric and record contract
 - feat(baseline): drive isolated cases through an external host runner without embedding credentials
+- refactor(engineering-research): compress the method while keeping delivery gates inline
+- refactor(proposal): separate executable gates from schemas and binder contracts
+- docs(contributing): define progressive-disclosure and behavior-preservation checks
+- fix(skill-diagram): extract compressed Step and Phase headings without losing phases
+- test(skills): accept minor versions above the write-order minimum
 - test(evals): derive E1 catalog coverage from the 27 recorded skill runs
 - feat(scholarly-research): synthesize consensus, disagreements, trajectories, and publication status
 - feat(scholarly-research): separate records, reports, and studies and disclose single-reviewer screening

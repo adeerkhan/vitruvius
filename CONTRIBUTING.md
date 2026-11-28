@@ -20,7 +20,9 @@ Vitruvius is a portable engineering research agent — a collection of Agent Ski
 - Commands of truth: `installer/contract.mjs`; shared ruleset: `references/host-rules.md`
 - Generated adapters: rendered at install time by `installer/install.mjs`; never committed
 - Package metadata: `package.json`
-- Install docs: `README.md`
+- Install docs: `README.md` and `docs/INSTALL.md`
+- Public product/evidence/architecture docs: `docs/`
+- Skill detail loaded on demand: `skills/<name>/references/`
 - Generated research artifacts (do not commit): `outputs/`, `papers/`
 
 If you change how a discipline behaves, edit that discipline's payload in `scripts/discipline-payloads.mjs` and run `node scripts/generate-discipline-skills.mjs`. Never hand-edit a generated discipline `SKILL.md` — the shared wrapper (method dispatch, invocation flags, gap close, S7 boundary) is templated in `scripts/generate-discipline-skills.mjs`, and `--check` runs in `npm test`, so a hand-edit fails the build. If you change the shared research method, edit `skills/engineering-research/SKILL.md` and its agent definitions. Do not duplicate method behavior in `AGENTS.md`.
@@ -35,7 +37,7 @@ If you change how a discipline behaves, edit that discipline's payload in `scrip
 npm test
 ```
 
-`npm test` runs `scripts/validate-contract.mjs`, which enforces the skill structural contract (frontmatter shape, name-matching, allowed-tools for file-writing skills, the artifact contract, layout, description triggers, and resolving references), plus the artifact, agent, benchmark, routing, and packaging suites.
+`npm test` runs `scripts/validate-contract.mjs`, which enforces the skill structural contract (frontmatter shape, name-matching, allowed-tools for file-writing skills, the artifact contract, layout, description triggers, and resolving references), plus the artifact, agent, benchmark, routing, and packaging suites. It also verifies every skill's content hash, checks that reference files are reachable, and refuses test files hidden from Git or omitted from the wired suite.
 
 4. If you changed a skill body, verify it loads in a real host. Command Code, for example:
 
@@ -65,6 +67,9 @@ command-code -p "Name the available skills." --skill ./skills --no-skills --skip
 - The five discipline skills are generated from `scripts/discipline-payloads.mjs` by `scripts/generate-discipline-skills.mjs`. Edit the payload, not the generated file; `npm test` fails if the two disagree.
 - Every skill folder name must match the `name` in its frontmatter (lowercase, hyphens).
 - Every research output a skill mandates must carry a `.provenance.md` sidecar.
+- Keep `SKILL.md` as the executable front door: routing, ordered phases, hard gates, handoff boundaries, and stop conditions stay inline. Move schemas, templates, long examples, and audit recipes into `references/`, and name the exact reference at the step that needs it.
+- Treat compression as a behavior-preserving refactor. Before moving a rule, add or update a test that reads the whole loadable surface (skill plus named references). A line-count win that drops a gate is a regression.
+- After editing a skill body, bump `metadata.version` and run `node scripts/skill-payload-manifest.mjs --update`. The content-addressed header covers the body, not frontmatter or referenced files; tests must cover reference changes.
 - If a skill names research sources (standards bodies, paper indexes, search tools), prefer neutral, tool-agnostic wording and mark paywalled or blocked access honestly.
 
 ### Research-source guidance

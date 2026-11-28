@@ -71,3 +71,18 @@ catalog, and a passing full suite.
 The README is intentionally a front door, not an inventory of every internal
 rule. Detailed behavior belongs in skill references and `docs/`; the public
 story belongs in README, ABOUT, COMMANDS, and the site.
+
+## Skill loading and maintenance
+
+A skill loads in two layers. `SKILL.md` is the always-read executable contract:
+when to use it, ordered phases, isolation boundaries, mandatory gates, outputs,
+and stop conditions. `references/` holds schemas, templates, source-routing
+detail, and audit recipes loaded at the step that names them. This keeps the
+first read small without weakening the method.
+
+A content-addressed header pins each `SKILL.md` body. It does not pin frontmatter
+or referenced files, so reference changes need their own tests. The contract
+suite enforces the 500-line structural cap; focused suites can impose a lower
+maintenance cap and assert that relocated rules remain reachable. Contributors
+should run `node scripts/skill-payload-manifest.mjs --update` after a body edit
+and keep behavior-preservation tests beside the skill's runtime tests.

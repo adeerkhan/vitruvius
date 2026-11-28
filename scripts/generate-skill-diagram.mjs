@@ -52,13 +52,15 @@ function extractWorkflow(skillName) {
     }
   }
 
-  // If no workflow section found, try to extract from the whole document
+  // If no workflow section found, accept explicit Step/Phase headings or
+  // bold numbered steps. Progressive disclosure must not make a skill's
+  // executable phases invisible to this generator.
   if (steps.length === 0) {
     for (const line of lines) {
-      const match = line.match(/^\d+\.\s+\*\*(.+?)\*\*/);
-      if (match) {
-        steps.push(match[1].trim());
-      }
+      const heading = line.match(/^#+\s*(?:Step|Phase)\s+(\d+)\s*[:—-]\s*(.+)$/i);
+      const numbered = line.match(/^\d+\.\s+\*\*(.+?)\*\*/);
+      if (heading) steps.push(heading[2].trim());
+      else if (numbered) steps.push(numbered[1].trim());
     }
   }
 

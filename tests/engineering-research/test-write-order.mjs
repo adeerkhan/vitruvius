@@ -33,8 +33,9 @@ assert.match(rule, /failed write is `Verification: BLOCKED`/, "a failed write is
 
 const version = skill.match(/version:\s*"(\d+)\.(\d+)\.(\d+)"/);
 assert.ok(version, "engineering-research has a version");
+const [major, minor, patch] = version.slice(1).map(Number);
 assert.ok(
-  Number(version[1]) > 0 || (Number(version[2]) >= 7 && Number(version[3]) >= 2),
+  major > 0 || minor > 7 || (minor === 7 && patch >= 2),
   `engineering-research version is 0.7.2+ with the write-order rule (got ${version[1]}.${version[2]}.${version[3]})`,
 );
 

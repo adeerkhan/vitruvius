@@ -24,5 +24,6 @@ assert.match(output, /\d+ workflow step\(s\) extracted/, "must report extracted 
 
 // Must contain step nodes
 assert.match(output, /Step1\[/, "must contain Step1 node");
+assert.match(output, /Step7\[Deliver\]/, "must preserve the seven research phases");
 
-console.log("PASS: skill diagram generator produces valid Mermaid diagrams");
+console.log("PASS: skill diagram generator produces valid Mermaid diagrams from Step/Phase headings");

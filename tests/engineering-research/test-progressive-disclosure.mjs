@@ -48,6 +48,11 @@ const RELOCATED_RULES = [
   ["subagent failFast setting", /failFast/],
   ["researcher role integrity rules", /six integrity commandments/i],
   ["source quality tiers", /\*\*Prefer\*\*|Deprioritize|evidence-quality-tiers/i],
+  ["dispatch freeze before search", /Before any search, freeze the goal requirements/],
+  ["completion ledger command", /completion entry uses the same `--run-id`/],
+  ["completion ledger fields", /"sources_consulted"[\s\S]*"claims_verified"[\s\S]*"claims_blocked"/],
+  ["provenance tools field", /\*\*Agent configuration:\*\*[\s\S]*tools available/],
+  ["provenance source claim", /\*\*Source claim:\*\*[\s\S]*frozen prompt\/agent configuration/],
 ];
 
 for (const [name, pattern] of RELOCATED_RULES) {
@@ -57,7 +62,7 @@ for (const [name, pattern] of RELOCATED_RULES) {
 // --- The skill must point at the references the detail moved into ---------
 // Reachability alone is not enough: an unreferenced detail file is dead weight,
 // which is what scripts/reference-reachability.mjs guards at the repo level.
-for (const moved of ["evidence-gathering.md", "draft-and-anchor.md"]) {
+for (const moved of ["evidence-gathering.md", "draft-and-anchor.md", "delivery-and-ledgers.md"]) {
   assert.ok(refs.includes(moved), `${moved} must exist under skills/engineering-research/references/`);
   assert.ok(
     skill.includes(moved),
@@ -74,11 +79,17 @@ for (const [name, pattern] of [
   ["GOAL-CHECK gate", /GOAL-CHECK/],
   ["mandatory post-edit audit", /Post-Edit Verification Audit/],
   ["research-only boundary", /research-only, not for final engineering sign-off/i],
+  ["no invalid-tool retry", /Never retry the same invalid tool call/],
+  ["budget announcement and mid-run change", /announce when approaching it, and honor mid-run changes/],
+  ["complex multi-domain scale", /four to six for\s+complex multi-domain research/],
+  ["budget-bound parallel prohibition", /never parallelize sequential dependencies,\s+shared state, or budget-bound work/],
+  ["goal-check contract pointer", /references\/goal-check-contract\.md/],
+  ["unmet asks in provenance", /unmet asks listed in the provenance\s+sidecar/],
 ]) {
   assert.match(skill, pattern, `gate must stay inline in SKILL.md, not moved out: ${name}`);
 }
 
 console.log(
   `PASS: SKILL.md is ${lineCount}/500 lines with headroom, ${RELOCATED_RULES.length} relocated rules intact, ` +
-    `${refs.length} references all pointed at`,
+    "3 progressive-disclosure references pointed at",
 );
