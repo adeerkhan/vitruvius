@@ -22,6 +22,8 @@ All notable changes to Vitruvius are documented here. The format follows
 - feat(scholarly-research): require citation chaining and a second route before blocking
 - test(baseline): add three verified scholarly comparison cases
 - feat(vitruvius): lead research with bounded workers, partial returns, and straggler cancellation
+- feat(site): replace ornamental heroes with a utility-first evidence product surface
+- fix(site): keep every section visible when JavaScript is disabled
 - test(evals): derive E1 catalog coverage from the 27 recorded skill runs
 - feat(scholarly-research): synthesize consensus, disagreements, trajectories, and publication status
 - feat(scholarly-research): separate records, reports, and studies and disclose single-reviewer screening

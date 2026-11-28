@@ -91,11 +91,8 @@ for (const asset of [
   "assets/css/site.css",
   "assets/js/site.js",
   "assets/favicon.svg",
-  "assets/vitruvian.svg",
   "assets/vitruvian-mark.svg",
-  "assets/fonts/marcellus-latin.woff2",
   "assets/fonts/josefin-sans-latin.woff2",
-  "assets/fonts/OFL-marcellus.txt",
   "assets/fonts/OFL-josefinsans.txt",
 ]) {
   if (!existsSync(join(siteDir, asset))) problems.push(`site/${asset} is missing`);
@@ -107,6 +104,23 @@ for (const match of css.matchAll(/url\("\.\.\/([^"]+)"\)/g)) {
   const fontPath = join(siteDir, "assets", match[1]);
   if (!existsSync(fontPath)) problems.push(`site.css references ../${match[1]}, which does not exist`);
 }
+
+// Public craft is part of the contract: content cannot depend on scroll
+// JavaScript, and decorative card/eyebrow/badge systems do not return.
+for (const page of pages) {
+  const html = readFileSync(join(siteDir, page), "utf8");
+  if (/data-reveal|class="[^"]*\b(?:eyebrow|badges|card|diamond|numeral)\b/.test(html)) {
+    problems.push(`${page}: uses hidden reveal content or decorative eyebrow/badge/card/number classes`);
+  }
+}
+if (/\[data-reveal\]|\.eyebrow|\.badges|\.diamond|\.numeral/.test(css)) {
+  problems.push("site.css still defines hidden reveal content or decorative eyebrow/badge/diamond/numeral styles");
+}
+if (!/\.copy\s*\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px/s.test(css)) {
+  problems.push("copy controls must be at least 44x44px");
+}
+if (!/@media\s*\(max-width:\s*46rem\)/.test(css)) problems.push("site.css has no 390px-class mobile breakpoint");
+if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(css)) problems.push("site.css does not honor reduced motion");
 
 if (problems.length > 0) {
   console.error(`FAIL: ${problems.length} site problem(s):\n`);

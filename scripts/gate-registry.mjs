@@ -80,6 +80,9 @@ export const REGISTRY = {
   // Installs every host adapter into a throwaway project and validates it;
   // on failure it preserves stdout/stderr/exit plus the installed tree.
   "host-smoke.mjs": { kind: "npm", via: "smoke:host" },
+  // Renders every public page in headless Chrome at desktop/mobile, with JS on
+  // and off, plus reduced-motion and touch-target checks.
+  "site-render-check.mjs": { kind: "npm", via: "test:site:rendered" },
   // Bumps the package + plugin manifests and writes a changelog entry; reached
   // by `npm run release`.
   "release.mjs": { kind: "npm", via: "release" },

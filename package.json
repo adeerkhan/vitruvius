@@ -127,6 +127,7 @@
     "test:path-safety": "node tests/engineering-research/test-path-safety.mjs",
     "test:tests-visible": "node scripts/tests-check.mjs",
     "test:site": "node tests/site/test-site.mjs",
+    "test:site:rendered": "node scripts/site-render-check.mjs",
     "smoke:host": "node scripts/host-smoke.mjs"
   },
   "pi": {

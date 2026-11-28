@@ -4,17 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Commands — Vitruvius</title>
-    <meta
-      name="description"
-      content="All 27 Vitruvius commands, grouped by the job they do. Most runs start with engineering-research or a discipline skill."
-    />
+    <meta name="description" content="All 27 Vitruvius commands, grouped by the job they do. Start with the lead researcher or choose a specialist skill." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/site.css" />
     <script src="assets/js/site.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-
     <header class="nav">
       <div class="shell nav__inner">
         <a class="brand" href="index.html" aria-label="Vitruvius home">
@@ -22,156 +18,97 @@
           <span class="brand__name">Vitruvius</span>
         </a>
         <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
           <span class="visually-hidden">Menu</span>
         </button>
         <nav class="nav__links" id="nav-links" data-nav-links aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="commands.html">Commands</a>
-          <a href="index.html#install">Install</a>
+          <a href="index.html">Home</a><a href="about.html">About</a><a href="commands.html">Commands</a><a href="index.html#install">Install</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="shell hero">
-        <span class="dots" aria-hidden="true"></span>
-        <p class="eyebrow">The command catalog</p>
-        <h1>Twenty-seven commands. <em>One method.</em></h1>
-        <p class="lead">
-          Start with the job you need done. Every research command ends at the
-          same evidence trail and delivery gate.
-        </p>
+      <section class="shell page-header" aria-labelledby="commands-title">
+        <h1 id="commands-title">Commands</h1>
+        <p class="lead">Start with <code>/vitruvius</code> when you want the lead researcher to route the work. Choose a specialist command when the job is already clear.</p>
       </section>
 
       <section class="section" id="core" aria-labelledby="core-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">Entry points</span>
-            <h2 id="core-title">Start <em>here</em></h2>
-            <p>Let Vitruvius choose the discipline or workflow, or run the shared method directly.</p>
-          </div>
-          <div class="skill-grid">
-            <article class="skill" data-reveal>
-              <code>/vitruvius</code>
-              <h4>Dispatch</h4>
-              <p>Choose the discipline or workflow and run the research method.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="1">
-              <code>/engineering-research</code>
-              <h4>Shared method</h4>
-              <p>Discover, read, synthesize, verify, review, and deliver.</p>
-            </article>
-          </div>
+          <div class="section-head"><h2 id="core-title">Core entry points</h2></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th scope="col">Command</th><th scope="col">Use it for</th></tr></thead>
+            <tbody>
+              <tr><td><code>/vitruvius</code></td><td>Frame, scale, route, verify, and deliver an engineering research run.</td></tr>
+              <tr><td><code>/engineering-research</code></td><td>Run the shared method directly on a question or artifact.</td></tr>
+            </tbody>
+          </table></div>
         </div>
       </section>
 
       <section class="section" id="disciplines" aria-labelledby="disciplines-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">Evidence landscapes</span>
-            <h2 id="disciplines-title">Five <em>disciplines</em></h2>
-            <p>Each carries its own source-routing table into the shared loop.</p>
-          </div>
-          <div class="skill-grid">
-            <article class="skill" data-reveal>
-              <code>/mechanical</code>
-              <h4>Mechanical</h4>
-              <p>Design, thermal systems, fluids, materials, manufacturing.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="1">
-              <code>/software</code>
-              <h4>Software</h4>
-              <p>Architecture, frameworks, protocols, security, benchmarks.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="2">
-              <code>/civil</code>
-              <h4>Civil &amp; structural</h4>
-              <p>Buildings, bridges, steel, concrete, geotechnics, loads.</p>
-            </article>
-            <article class="skill" data-reveal>
-              <code>/electrical</code>
-              <h4>Electrical</h4>
-              <p>Power, electronics, controls, signal integrity, EMC.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="1">
-              <code>/architectural</code>
-              <h4>Architectural</h4>
-              <p>Building science, envelopes, materials, codes, performance.</p>
-            </article>
-          </div>
+          <div class="section-head"><h2 id="disciplines-title">Disciplines</h2><p>Each discipline adds its source-routing table to the same research loop.</p></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th scope="col">Command</th><th scope="col">Evidence landscape</th></tr></thead>
+            <tbody>
+              <tr><td><code>/mechanical</code></td><td>Design, thermal systems, fluids, materials, manufacturing.</td></tr>
+              <tr><td><code>/software</code></td><td>Architecture, frameworks, protocols, security, benchmarks.</td></tr>
+              <tr><td><code>/civil</code></td><td>Buildings, bridges, steel, concrete, geotechnics, loads.</td></tr>
+              <tr><td><code>/electrical</code></td><td>Power, electronics, controls, signal integrity, EMC.</td></tr>
+              <tr><td><code>/architectural</code></td><td>Building science, envelopes, materials, codes, performance.</td></tr>
+            </tbody>
+          </table></div>
         </div>
       </section>
 
       <section class="section" id="workflows" aria-labelledby="workflows-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">Named research jobs</span>
-            <h2 id="workflows-title">Workflow <em>skills</em></h2>
-            <p>Use a specialized skill when you know the job; use engineering-research when you do not.</p>
-          </div>
-          <div class="skill-grid">
-            <article class="skill" data-reveal><code>/gap-analysis</code><h4>Find gaps</h4><p>Identify a literature gap through scholarly triangulation.</p></article>
-            <article class="skill" data-reveal data-delay="1"><code>/evidence-ranking</code><h4>Rank evidence</h4><p>Score evidence by quality and applicability.</p></article>
-            <article class="skill" data-reveal data-delay="2"><code>/verifier</code><h4>Verify</h4><p>Check a claim or calculation against authoritative sources.</p></article>
-            <article class="skill" data-reveal><code>/design-alternatives</code><h4>Alternatives</h4><p>Compare three or more approaches with scored trade-offs.</p></article>
-            <article class="skill" data-reveal data-delay="1"><code>/fmea-brainstorm</code><h4>FMEA</h4><p>Identify failure modes with severity, occurrence, detection, and RPN.</p></article>
-            <article class="skill" data-reveal data-delay="2"><code>/hypothesis-generation</code><h4>Hypotheses</h4><p>Freeze rival hypotheses with evidence boundaries and tests.</p></article>
-            <article class="skill" data-reveal><code>/peer-review</code><h4>Peer review</h4><p>Produce severity-graded findings and a revision plan.</p></article>
-            <article class="skill" data-reveal data-delay="1"><code>/compare</code><h4>Compare</h4><p>Build a source-grounded comparison matrix.</p></article>
-            <article class="skill" data-reveal data-delay="2"><code>/review</code><h4>Review</h4><p>Run an adversarial internal critique of an artifact.</p></article>
-            <article class="skill" data-reveal><code>/audit</code><h4>Audit</h4><p>Compare paper, specification, or design claims against implementation.</p></article>
-            <article class="skill" data-reveal data-delay="1"><code>/summarize</code><h4>Summarize</h4><p>Extract a faithful digest with numbers, units, and caveats.</p></article>
-            <article class="skill" data-reveal data-delay="2"><code>/research-to-post</code><h4>Research to post</h4><p>Draft two or three hook posts and a copy-first HTML card.</p></article>
-            <article class="skill" data-reveal><code>/eli5</code><h4>Explain simply</h4><p>Explain an engineering concept in plain language.</p></article>
-            <article class="skill" data-reveal data-delay="1"><code>/simplified-technical-english</code><h4>Controlled language</h4><p>Write and check technical text against ASD-STE100.</p></article>
-            <article class="skill" data-reveal data-delay="2"><code>/artifact-reading</code><h4>Read an artifact</h4><p>Read PDFs, drawings, specifications, and code with anchored extraction.</p></article>
-            <article class="skill" data-reveal><code>/scholarly-research</code><h4>Literature</h4><p>Synthesize consensus, disagreements, trajectories, and source status.</p></article>
-            <article class="skill" data-reveal data-delay="1"><code>/standards-lookup</code><h4>Standards</h4><p>Retrieve the governing provision with edition and section.</p></article>
-            <article class="skill" data-reveal data-delay="2"><code>/habit</code><h4>Habit</h4><p>Capture explicit research preferences for human approval.</p></article>
-            <article class="skill" data-reveal><code>/vitruvius-help</code><h4>Help</h4><p>Show the command card and shared research method.</p></article>
-          </div>
+          <div class="section-head"><h2 id="workflows-title">Workflow skills</h2><p>Use a specialized skill when you know the job.</p></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th scope="col">Command</th><th scope="col">Use it for</th></tr></thead>
+            <tbody>
+              <tr><td><code>/gap-analysis</code></td><td>Identify a literature gap through scholarly triangulation.</td></tr>
+              <tr><td><code>/evidence-ranking</code></td><td>Score evidence by quality and applicability.</td></tr>
+              <tr><td><code>/verifier</code></td><td>Check a claim or calculation against authoritative sources.</td></tr>
+              <tr><td><code>/design-alternatives</code></td><td>Compare three or more approaches with scored trade-offs.</td></tr>
+              <tr><td><code>/fmea-brainstorm</code></td><td>Identify failure modes with severity, occurrence, detection, and RPN.</td></tr>
+              <tr><td><code>/hypothesis-generation</code></td><td>Freeze rival hypotheses with evidence boundaries and tests.</td></tr>
+              <tr><td><code>/peer-review</code></td><td>Produce severity-graded findings and a revision plan.</td></tr>
+              <tr><td><code>/compare</code></td><td>Build a source-grounded comparison matrix.</td></tr>
+              <tr><td><code>/review</code></td><td>Run an adversarial internal critique of an artifact.</td></tr>
+              <tr><td><code>/audit</code></td><td>Compare paper, specification, or design claims against implementation.</td></tr>
+              <tr><td><code>/summarize</code></td><td>Extract a faithful digest with numbers, units, and caveats.</td></tr>
+              <tr><td><code>/research-to-post</code></td><td>Draft two or three hook posts and a copy-first HTML card.</td></tr>
+              <tr><td><code>/eli5</code></td><td>Explain an engineering concept in plain language.</td></tr>
+              <tr><td><code>/simplified-technical-english</code></td><td>Write and check technical text against ASD-STE100.</td></tr>
+              <tr><td><code>/artifact-reading</code></td><td>Read PDFs, drawings, specifications, and code with anchored extraction.</td></tr>
+              <tr><td><code>/scholarly-research</code></td><td>Synthesize a validated literature evidence packet.</td></tr>
+              <tr><td><code>/standards-lookup</code></td><td>Retrieve the governing provision with edition and section.</td></tr>
+              <tr><td><code>/habit</code></td><td>Capture explicit research preferences for human approval.</td></tr>
+              <tr><td><code>/vitruvius-help</code></td><td>Show the command card and shared research method.</td></tr>
+            </tbody>
+          </table></div>
         </div>
       </section>
 
       <section class="section" id="application" aria-labelledby="application-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">End to end</span>
-            <h2 id="application-title">A whole <em>job</em></h2>
-          </div>
-          <div class="skill-grid">
-            <article class="skill" data-reveal>
-              <code>/proposal</code>
-              <h4>Research proposal</h4>
-              <p>Build a targeted proposal from a posting, CV, optional statement, and optional voice sample.</p>
-            </article>
-          </div>
+          <div class="section-head"><h2 id="application-title">End-to-end application</h2></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th scope="col">Command</th><th scope="col">Use it for</th></tr></thead>
+            <tbody><tr><td><code>/proposal</code></td><td>Build a targeted research proposal from a posting, CV, optional statement, and optional voice sample.</td></tr></tbody>
+          </table></div>
         </div>
       </section>
 
       <section class="section" id="examples" aria-labelledby="examples-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">Examples</span>
-            <h2 id="examples-title">Ask for the <em>decision</em></h2>
-          </div>
+          <div class="section-head"><h2 id="examples-title">Ask for the decision</h2></div>
           <div class="command-list">
-            <div class="cmd" data-command>
-              <code>/engineering-research "Compare these two control strategies against the acceptance criteria."</code>
-              <button class="copy" type="button" data-copy>copy</button>
-            </div>
-            <div class="cmd" data-command>
-              <code>/verifier "The thermal model predicts a 12 C temperature rise."</code>
-              <button class="copy" type="button" data-copy>copy</button>
-            </div>
-            <div class="cmd" data-command>
-              <code>/audit docs/design.md src/</code>
-              <button class="copy" type="button" data-copy>copy</button>
-            </div>
+            <div class="command" data-command><code>/engineering-research "Compare these two control strategies against the acceptance criteria."</code><button class="copy" type="button" data-copy aria-live="polite">copy</button></div>
+            <div class="command" data-command><code>/verifier "The thermal model predicts a 12 C temperature rise."</code><button class="copy" type="button" data-copy aria-live="polite">copy</button></div>
+            <div class="command" data-command><code>/audit docs/design.md src/</code><button class="copy" type="button" data-copy aria-live="polite">copy</button></div>
           </div>
         </div>
       </section>
@@ -180,42 +117,12 @@
     <footer class="footer">
       <div class="shell">
         <div class="footer__grid">
-          <div>
-            <h2>Project</h2>
-            <ul>
-              <li><a href="https://github.com/adeerkhan/vitruvius">Repository</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="commands.html">Commands</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/AGENTS.md">Agent contract</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Evidence</h2>
-            <ul>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/EVIDENCE.md">Evidence guide</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/tasks/benchmark/RESULTS.md">Benchmark results</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/references/evidence-quality-tiers.md">Evidence tiers</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>This site</h2>
-            <ul>
-              <li><a href="index.html#install">Install</a></li>
-              <li><a href="about.html#measured">Measured results</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/issues">Report an issue</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Licence</h2>
-            <ul>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/LICENSE">MIT</a></li>
-            </ul>
-          </div>
+          <div><h2>Project</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius">Repository</a></li><li><a href="about.html">About</a></li><li><a href="commands.html">Commands</a></li></ul></div>
+          <div><h2>Evidence</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/EVIDENCE.md">Evidence guide</a></li><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/tasks/benchmark/RESULTS.md">Benchmark results</a></li></ul></div>
+          <div><h2>Contract</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/AGENTS.md">Agent contract</a></li><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/SECURITY.md">Security</a></li></ul></div>
+          <div><h2>Licence</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/LICENSE">MIT</a></li></ul></div>
         </div>
-        <div class="footer__base">
-          <p>The canonical command list lives in <code>installer/contract.mjs</code>. The documentation gate checks this page against it.</p>
-          <p>© 2026 Adeer Khan</p>
-        </div>
+        <div class="footer__base"><p>The canonical command list lives in <code>installer/contract.mjs</code>. The documentation gate checks this page against it.</p><p>© 2026 Adeer Khan</p></div>
       </div>
     </footer>
   </body>

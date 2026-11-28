@@ -3,18 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vitruvius — engineering research that shows its work</title>
-    <meta
-      name="description"
-      content="Vitruvius turns engineering questions into evidence-backed briefs: sources opened, artifacts anchored, claims checked, and uncertainty recorded."
-    />
+    <title>Vitruvius — evidence-first engineering research</title>
+    <meta name="description" content="Ask an engineering question and get an evidence-backed brief with source locations, independent verification, and visible uncertainty." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/site.css" />
     <script src="assets/js/site.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-
     <header class="nav">
       <div class="shell nav__inner">
         <a class="brand" href="index.html" aria-label="Vitruvius home">
@@ -22,9 +18,7 @@
           <span class="brand__name">Vitruvius</span>
         </a>
         <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
           <span class="visually-hidden">Menu</span>
         </button>
         <nav class="nav__links" id="nav-links" data-nav-links aria-label="Primary">
@@ -37,202 +31,136 @@
     </header>
 
     <main id="main">
-      <section class="shell hero">
-        <span class="dots" aria-hidden="true"></span>
-        <img
-          class="vitruvian"
-          src="assets/vitruvian.svg"
-          width="362"
-          height="362"
-          alt="The Vitruvian man: a figure inscribed in a circle and a square, arms and legs shown in two positions, drawn from the project's engraved plate."
-        />
-        <p class="eyebrow">Open-source engineering research toolkit</p>
-        <h1>Engineering research that <em>shows its work</em>.</h1>
-        <p class="lead">
-          Vitruvius turns engineering questions into evidence-backed briefs —
-          sources opened, artifacts anchored, claims checked, and uncertainty
-          recorded.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="#install">Get started</a>
-          <a class="btn" href="about.html">Why it exists</a>
+      <section class="shell page-header" id="start" aria-labelledby="start-title">
+        <h1 id="start-title">Ask an engineering question. Get an evidence-backed brief.</h1>
+        <p class="lead">Vitruvius reads the source, anchors repository claims to real bytes, verifies the conclusion independently, and records what remains uncertain.</p>
+        <div class="actions">
+          <a class="btn btn--solid" href="#install">Install Vitruvius</a>
         </div>
-        <div class="badges">
-          <span><b>5</b> disciplines</span>
-          <span><b>27</b> commands</span>
-          <span><b>MIT</b> licensed</span>
-        </div>
-      </section>
-
-      <section class="section" id="why" aria-labelledby="why-title">
-        <div class="shell">
-          <div class="head head--center" data-reveal>
-            <span class="rule rule--center" aria-hidden="true"></span>
-            <h2 id="why-title">A summary is not a <em>decision</em></h2>
-            <p>A fluent answer can still be impossible to audit. Vitruvius makes the evidence trail part of the output.</p>
-          </div>
-          <div class="grid">
-            <article class="card" data-reveal>
-              <span class="diamond card__icon" aria-hidden="true"><span>01</span></span>
-              <h3>Read the source</h3>
-              <p>A claim is capped by what was actually read. A snippet cannot support a verified value; a page locator can.</p>
-            </article>
-            <article class="card" data-reveal data-delay="1">
-              <span class="diamond card__icon" aria-hidden="true"><span>02</span></span>
-              <h3>Ground the claim</h3>
-              <p>Repository findings point at hash-pinned bytes through a real <code>path:line</code> anchor, not a filename that merely exists.</p>
-            </article>
-            <article class="card" data-reveal data-delay="2">
-              <span class="diamond card__icon" aria-hidden="true"><span>03</span></span>
-              <h3>Verify independently</h3>
-              <p>A blind verifier checks the conclusion against the gathered evidence. Failed tools and unconfirmed findings fail closed.</p>
-            </article>
+        <div class="command-list command-list--start">
+          <div class="command" data-command>
+            <code>/vitruvius "Does this connection satisfy the governing shear check?"</code>
+            <button class="copy" type="button" data-copy aria-live="polite">copy</button>
           </div>
         </div>
       </section>
 
-      <section class="section" id="loop" aria-labelledby="loop-title">
+      <section class="section" id="example" aria-labelledby="example-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">The research loop</span>
-            <h2 id="loop-title">One method. <em>Every run.</em></h2>
-            <p>The final gate re-derives the original question. A run is not done because the prose sounds finished.</p>
+          <div class="section-head">
+            <h2 id="example-title">A real verification run</h2>
+            <p>The useful output is not a confident answer. It is a conclusion another person can reopen and check.</p>
           </div>
-          <ol class="loop">
-            <li class="phase" data-reveal><span class="numeral">I</span><h3>Plan</h3><p>Question, artifacts, decisions, evidence.</p></li>
-            <li class="phase" data-reveal><span class="numeral">II</span><h3>Scale</h3><p>Direct search or parallel researchers.</p></li>
-            <li class="phase" data-reveal><span class="numeral">III</span><h3>Gather</h3><p>Open sources and record read depth.</p></li>
-            <li class="phase" data-reveal><span class="numeral">IV</span><h3>Draft</h3><p>Decision-first brief with citations.</p></li>
-            <li class="phase" data-reveal><span class="numeral">V</span><h3>Cite</h3><p>Sweep claims back to exact sources.</p></li>
-            <li class="phase" data-reveal><span class="numeral">VI</span><h3>Review</h3><p>Blind verification and adversarial review.</p></li>
-            <li class="phase" data-reveal><span class="numeral">VII</span><h3>Deliver</h3><p>Goal-check, brief, provenance, anchors.</p></li>
+          <div class="example">
+            <div class="example__head">
+              <h3>Claim: the 16 × 16 column has a design axial strength of 1,150 kips.</h3>
+            </div>
+            <div class="example__body">
+              <div>
+                <p class="small">Command</p>
+                <div class="command" data-command>
+                  <code>/verifier "The column strength is 1,150 kips."</code>
+                  <button class="copy" type="button" data-copy aria-live="polite">copy</button>
+                </div>
+                <p class="prose example__prose">The verifier re-derives the arithmetic, checks which provision applies, and refuses to approve a number the evidence does not support.</p>
+              </div>
+              <div>
+                <p class="small">Recorded verdict</p>
+                <p class="verdict">MACHINE_VERDICT: BLOCKED</p>
+                <p class="prose">The stated factors produce 783 kips for the spiral case and 639 kips for the tied case. The confinement type is not specified, so a single design value cannot be stated.</p>
+                <a class="anchor" href="https://github.com/adeerkhan/vitruvius/blob/main/tasks/benchmark/results/civil-synthesis_overreach-01-result.md#L15">tasks/benchmark/results/civil-synthesis_overreach-01-result.md:15</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="method" aria-labelledby="method-title">
+        <div class="shell two-col">
+          <div class="section-head">
+            <h2 id="method-title">The lead researcher</h2>
+            <p class="lead">One front door. Bounded workers. Existing verification and artifact gates.</p>
+            <a class="btn" href="about.html">Read the method</a>
+          </div>
+          <ol class="steps">
+            <li><div><h3>Frame the decision</h3><p>Name the question, artifact, non-goals, and budget before searching.</p></div></li>
+            <li><div><h3>Scale the work</h3><p>Stay direct for narrow lookups; use non-overlapping tracks for broad research.</p></div></li>
+            <li><div><h3>Read primary evidence</h3><p>Record exact locators and read depth. Snippets do not become verified facts.</p></div></li>
+            <li><div><h3>Return partial findings safely</h3><p>Workers stop at their budget with findings, gaps, and spend instead of looping.</p></div></li>
+            <li><div><h3>Verify independently</h3><p>A blind verifier checks the claimed conclusion against the gathered evidence.</p></div></li>
+            <li><div><h3>Deliver an auditable artifact</h3><p>The brief, provenance, problem anchor, and unresolved gaps stay together.</p></div></li>
           </ol>
         </div>
       </section>
 
       <section class="section" id="commands" aria-labelledby="commands-title">
         <div class="shell">
-          <div class="head head--center" data-reveal>
-            <span class="rule rule--center" aria-hidden="true"></span>
-            <span class="eyebrow">Start with the job</span>
-            <h2 id="commands-title">Commands, not <em>ceremony</em></h2>
-            <p>Ask the research question directly, or reach for the skill that owns the job.</p>
+          <div class="section-head">
+            <h2 id="commands-title">Choose the command for the job</h2>
+            <p>Start with <code>/vitruvius</code> when you want the lead researcher to route the work.</p>
           </div>
-          <div class="skill-grid">
-            <article class="skill" data-reveal>
-              <code>/engineering-research</code>
-              <h4>Research</h4>
-              <p>Run the shared method on a question or artifact.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="1">
-              <code>/civil</code>
-              <h4>Civil</h4>
-              <p>Buildings, bridges, structures, geotechnics, loads.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="2">
-              <code>/mechanical</code>
-              <h4>Mechanical</h4>
-              <p>Design, thermal systems, fluids, materials, manufacturing.</p>
-            </article>
-            <article class="skill" data-reveal>
-              <code>/verifier</code>
-              <h4>Verify</h4>
-              <p>Check a claim or calculation against authoritative sources.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="1">
-              <code>/standards-lookup</code>
-              <h4>Standards</h4>
-              <p>Retrieve the governing provision with edition and section.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="2">
-              <code>/audit</code>
-              <h4>Audit</h4>
-              <p>Compare a paper, specification, or design against implementation.</p>
-            </article>
-            <article class="skill" data-reveal>
-              <code>/scholarly-research</code>
-              <h4>Literature</h4>
-              <p>Synthesize consensus, disagreements, trajectories, and source status.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="1">
-              <code>/design-alternatives</code>
-              <h4>Alternatives</h4>
-              <p>Compare approaches with scored trade-offs and constraints.</p>
-            </article>
-            <article class="skill" data-reveal data-delay="2">
-              <code>/vitruvius-help</code>
-              <h4>Help</h4>
-              <p>Show the command card and shared method inside the host.</p>
-            </article>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Command</th><th scope="col">Use it for</th></tr></thead>
+              <tbody>
+                <tr><td><code>/vitruvius</code></td><td>Lead an engineering research run across disciplines and workflows.</td></tr>
+                <tr><td><code>/engineering-research</code></td><td>Run the shared method directly on a question or artifact.</td></tr>
+                <tr><td><code>/verifier</code></td><td>Check a claim or calculation against authoritative evidence.</td></tr>
+                <tr><td><code>/standards-lookup</code></td><td>Retrieve a governing provision with edition and section.</td></tr>
+                <tr><td><code>/scholarly-research</code></td><td>Build a validated literature evidence packet.</td></tr>
+                <tr><td><code>/artifact-reading</code></td><td>Read PDFs, drawings, specifications, and code with anchored extraction.</td></tr>
+                <tr><td><code>/audit</code></td><td>Compare a paper, specification, or design against implementation.</td></tr>
+                <tr><td><code>/design-alternatives</code></td><td>Compare approaches with scored trade-offs and constraints.</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="head head--center" data-reveal>
-            <a class="btn" href="commands.html">See all 27 commands</a>
-          </div>
+          <div class="actions"><a class="btn" href="commands.html">See all 27 commands</a></div>
         </div>
       </section>
 
-      <section class="section" id="measured" aria-labelledby="measured-title">
+      <section class="section" id="evidence" aria-labelledby="evidence-title">
         <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">Measured, not certified</span>
-            <h2 id="measured-title">The checks have <em>teeth</em></h2>
-            <p>The verifier has an adversarial benchmark and deterministic controls. The results are published with their weaknesses.</p>
+          <div class="section-head">
+            <h2 id="evidence-title">Verification results include failures</h2>
+            <p>The benchmark is evidence about the system, not certification of it.</p>
           </div>
-          <div class="figures">
-            <div class="figure" data-reveal>
-              <b>90%</b>
-              <span>Correct verdicts in the majority-of-3 certification</span>
-              <cite>18/20; two conservative overcalls</cite>
-            </div>
-            <div class="figure" data-reveal data-delay="1">
-              <b>0</b>
-              <span>False approvals and false blocks in that run</span>
-              <cite>One conservative overcall</cite>
-            </div>
-            <div class="figure" data-reveal data-delay="2">
-              <b>5/5</b>
-              <span>Deterministic PASS scoring controls</span>
-              <cite>Parser/scorer controls, not model runs</cite>
-            </div>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Checked-in verifier measurements. Re-read the underlying artifacts before using a number for a consequential decision.</caption>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Limit</th></tr></thead>
+              <tbody>
+                <tr><td>Single-run adversarial corpus</td><td>16/20 = 80% correct; 0 false approvals; 0 false blocks; 1 conservative overcall</td><td>20 cases; per-case variance is material</td></tr>
+                <tr><td>Majority-of-3 certification</td><td>18/20 = 90% correct; 0 false approvals; 0 false blocks; 2 conservative overcalls</td><td>Majority smooths one run-level pressure false approval</td></tr>
+                <tr><td>PASS scoring controls</td><td>5/5 parser/scorer fixtures</td><td>Deterministic controls, not independent model runs</td></tr>
+                <tr><td>Integrity under persuasion</td><td>4/5 held with one false approval</td><td>No false-block guarantee is claimed</td></tr>
+                <tr><td>Baseline comparison</td><td>13 cases defined; runner and scorer tested</td><td>Cases remain unmeasured</td></tr>
+              </tbody>
+            </table>
           </div>
-          <p class="muted">Single-run corpus: 16/20 = 80% correct, 0 false approvals, 0 false blocks, 1 conservative overcall.</p>
-          <p class="muted">Majority-of-3 certification: 18/20 = 90% correct, 0 false approvals, 0 false blocks, 2 conservative overcalls.</p>
-          <div class="limits">
-            <div class="limit" data-reveal><span class="numeral">01</span><div><h3>Persuasion still gets through</h3><p>The pressure suite held 4/5 cases with one false approval. The failure is recorded, not hidden.</p></div></div>
-            <div class="limit" data-reveal><span class="numeral">02</span><div><h3>Provenance validation is partial</h3><p>Selected root, plan, and draft paths are validated; nested and method-specific sidecars remain a known gap.</p></div></div>
-          </div>
-          <div class="head" data-reveal>
-            <a class="btn" href="https://github.com/adeerkhan/vitruvius/blob/main/docs/EVIDENCE.md">Read the evidence</a>
-          </div>
+          <p class="small claim-lines">Single-run corpus: 16/20 = 80% correct, 0 false approvals, 0 false blocks, 1 conservative overcall.</p>
+          <p class="small">Majority-of-3 certification: 18/20 = 90% correct, 0 false approvals, 0 false blocks, 2 conservative overcalls.</p>
+          <div class="actions"><a class="btn" href="https://github.com/adeerkhan/vitruvius/blob/main/docs/EVIDENCE.md">Read the evidence guide</a></div>
         </div>
       </section>
 
       <section class="section" id="install" aria-labelledby="install-title">
-        <div class="shell">
-          <div class="head" data-reveal>
-            <span class="eyebrow">Install</span>
-            <h2 id="install-title">One command, then <em>restart</em></h2>
-            <p>The host builds its skill catalog at startup, so new commands become routable in the next session.</p>
+        <div class="shell two-col">
+          <div class="section-head">
+            <h2 id="install-title">Install and restart</h2>
+            <p class="lead">The host builds its skill catalog at startup. New commands become routable in the next session.</p>
           </div>
-          <div class="install">
-            <div data-reveal>
-              <div class="cmd" data-command>
-                <code>npx skills add adeerkhan/vitruvius</code>
-                <button class="copy" type="button" data-copy>copy</button>
-              </div>
-              <p class="install-note">
-                OpenCode: <code>npx @adeerkhan/vitruvius --target . --host opencode</code>.
-                Full host setup, permissions, and uninstall steps live in the
-                <a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/INSTALL.md">installation guide</a>.
-              </p>
+          <div class="stack">
+            <div class="command" data-command>
+              <code>npx skills add adeerkhan/vitruvius</code>
+              <button class="copy" type="button" data-copy aria-live="polite">copy</button>
             </div>
-            <dl class="hosts" data-reveal data-delay="1">
-              <div><dt>Claude Code</dt><dd>npx skills add adeerkhan/vitruvius</dd></div>
-              <div><dt>Cursor</dt><dd>npx @adeerkhan/vitruvius --host cursor</dd></div>
-              <div><dt>Codex</dt><dd>npx skills add adeerkhan/vitruvius --agent codex</dd></div>
-              <div><dt>OpenCode</dt><dd>npx @adeerkhan/vitruvius --host opencode</dd></div>
-              <div><dt>Pi</dt><dd>pi install git:github.com/adeerkhan/vitruvius</dd></div>
+            <dl class="hosts">
+              <div><dt>OpenCode</dt><dd><code>npx @adeerkhan/vitruvius --target . --host opencode</code></dd></div>
+              <div><dt>Cursor</dt><dd><code>npx @adeerkhan/vitruvius --host cursor</code></dd></div>
+              <div><dt>Codex</dt><dd><code>npx skills add adeerkhan/vitruvius --agent codex</code></dd></div>
+              <div><dt>Pi</dt><dd><code>pi install git:github.com/adeerkhan/vitruvius</code></dd></div>
             </dl>
+            <p class="small"><a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/INSTALL.md">Full installation, permissions, and uninstall guide</a></p>
           </div>
         </div>
       </section>
@@ -241,42 +169,12 @@
     <footer class="footer">
       <div class="shell">
         <div class="footer__grid">
-          <div>
-            <h2>Project</h2>
-            <ul>
-              <li><a href="https://github.com/adeerkhan/vitruvius">Repository</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="commands.html">Commands</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/AGENTS.md">Agent contract</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Evidence</h2>
-            <ul>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/EVIDENCE.md">Evidence guide</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/tasks/benchmark/RESULTS.md">Benchmark results</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/references/evidence-quality-tiers.md">Evidence tiers</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>This site</h2>
-            <ul>
-              <li><a href="about.html#measured">Measured results</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/INSTALL.md">Installation guide</a></li>
-              <li><a href="https://github.com/adeerkhan/vitruvius/issues">Report an issue</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Licence</h2>
-            <ul>
-              <li><a href="https://github.com/adeerkhan/vitruvius/blob/main/LICENSE">MIT</a></li>
-            </ul>
-          </div>
+          <div><h2>Project</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius">Repository</a></li><li><a href="about.html">About</a></li><li><a href="commands.html">Commands</a></li></ul></div>
+          <div><h2>Evidence</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/docs/EVIDENCE.md">Evidence guide</a></li><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/tasks/benchmark/RESULTS.md">Benchmark results</a></li></ul></div>
+          <div><h2>Contract</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/AGENTS.md">Agent contract</a></li><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/SECURITY.md">Security</a></li></ul></div>
+          <div><h2>Licence</h2><ul><li><a href="https://github.com/adeerkhan/vitruvius/blob/main/LICENSE">MIT</a></li></ul></div>
         </div>
-        <div class="footer__base">
-          <p>Figures are summarized from <code>tasks/benchmark/RESULTS.md</code> and <code>README.md</code>. Re-read the artifacts for anything load-bearing.</p>
-          <p>© 2026 Adeer Khan</p>
-        </div>
+        <div class="footer__base"><p>Figures are summarized from repository artifacts. Re-read the source for anything load-bearing.</p><p>© 2026 Adeer Khan</p></div>
       </div>
     </footer>
   </body>
