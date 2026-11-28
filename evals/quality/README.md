@@ -16,6 +16,23 @@ citation-mechanics baseline scorer; it grades the report itself.
 5. Store both output hashes and the complete judge record. A preference without
    inspectable outputs is not a result.
 
+## External method comparators
+
+Use the same protocol to compare Vitruvius with an external research skill or
+method.
+
+1. Pin both method versions or commits and install them in separate clean
+   directories outside this repository.
+2. Use the same prompt, output contract, model, host, tool access, and source
+   environment for both conditions.
+3. Keep a non-blinded `comparison.json` beside the outputs. Record the
+   condition-to-output mapping, both method pins, prompt SHA-256, model, host,
+   and output hashes. Do not show this file to the judge.
+4. Give the judge only the two outputs in randomized A/B order. Keep the
+   existing quality-record schema and rubric.
+5. Retain raw outputs and sources. Report denominators and limitations; do not
+   claim improvement from a handful of cases.
+
 ## Axes
 
 - correctness
