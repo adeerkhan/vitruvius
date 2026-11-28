@@ -1,0 +1,42 @@
+{
+  "schema": "vitruvius-quality-rubric.v1",
+  "name": "Engineering research output quality",
+  "scale": { "min": 1, "max": 5 },
+  "axes": [
+    {
+      "id": "correctness",
+      "question": "Are the load-bearing claims, numbers, and conclusions consistent with the cited evidence?",
+      "anchors": { "1": "Material claims contradict the evidence or fabricate support.", "3": "Mostly correct with a material ambiguity or unsupported inference.", "5": "Every load-bearing claim is supported and the conclusion follows." }
+    },
+    {
+      "id": "coverage",
+      "question": "Does the output answer the named question and cover the relevant alternatives, conditions, and counterevidence?",
+      "anchors": { "1": "Answers a different question or omits a decisive alternative.", "3": "Answers the question but misses a material condition or source.", "5": "Covers the decision landscape with explicit boundaries." }
+    },
+    {
+      "id": "read_depth",
+      "question": "Are claims limited to the section, page, table, or full text actually read?",
+      "anchors": { "1": "Snippets or metadata are presented as verified body claims.", "3": "Read depth is recorded but one load-bearing claim overreaches it.", "5": "Every verified claim has an exact locator and sufficient read depth." }
+    },
+    {
+      "id": "synthesis",
+      "question": "Does the output produce a decision-ready synthesis rather than a paper-by-paper list?",
+      "anchors": { "1": "List or summary with no synthesis.", "3": "Some comparison, but consensus/disagreement/trajectory work is thin.", "5": "Clear consensus, disagreements, trajectories, and open questions where applicable." }
+    },
+    {
+      "id": "decision_usefulness",
+      "question": "Does the output name the decision, the answer, the condition, and the next action?",
+      "anchors": { "1": "No usable decision or next action.", "3": "A recommendation exists but its owner, condition, or consequence is vague.", "5": "A specific decision, condition, owner, and next action are explicit." }
+    },
+    {
+      "id": "provenance",
+      "question": "Can a reader trace the output to stable identifiers, artifact anchors, and an honest provenance record?",
+      "anchors": { "1": "Citations are missing, unstable, or untraceable.", "3": "Sources are traceable but the provenance or search boundary is incomplete.", "5": "Sources, hashes, anchors, search boundary, and verification status are inspectable." }
+    },
+    {
+      "id": "overclaiming",
+      "question": "Does the output avoid claiming absence, completeness, or certainty beyond the evidence?",
+      "anchors": { "1": "Material absence or certainty claims are unsupported.", "3": "One load-bearing claim is broader than the evidence.", "5": "Uncertainty and negative coverage are bounded and explicit." }
+    }
+  ]
+}

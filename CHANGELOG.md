@@ -27,6 +27,9 @@ All notable changes to Vitruvius are documented here. The format follows
 - feat(install): add tiered self-contained installs with receipts, doctor, and exact uninstall
 - fix(install): generate plugin metadata from the package catalog and pin the OpenCode version
 - test(host): run an installed research validator through the real host bundle
+- feat(evals): bind public metrics to an evidence registry with artifacts and limits
+- feat(evals): add a blind pairwise research-quality rubric and record contract
+- feat(baseline): drive isolated cases through an external host runner without embedding credentials
 - test(evals): derive E1 catalog coverage from the 27 recorded skill runs
 - feat(scholarly-research): synthesize consensus, disagreements, trajectories, and publication status
 - feat(scholarly-research): separate records, reports, and studies and disclose single-reviewer screening

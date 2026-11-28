@@ -149,6 +149,13 @@ The figures in `README.md`, this guide, and the measured site pages are checked
 against the scorer by `scripts/benchmark-claims-check.mjs`. A changed benchmark
 fails the docs gate instead of leaving a stale public number behind.
 
+The broader evidence registry is `evals/evidence-registry.json`. It binds each
+public metric to its comparator, sample size, model/host, protocol, raw
+artifacts, reproduction command, and limitations. The baseline comparison has
+13 cases defined; isolated execution remains BLOCKED until host credentials are
+available. `scripts/evidence-registry-check.mjs` refuses a public claim with no
+inspectable artifact or an undisclosed blocked state.
+
 ## Reproduce
 
 ```bash

@@ -81,6 +81,23 @@ Vitruvius vocabulary, and `--check-isolation` refuses the repository or a
 directory carrying `AGENTS.md`, `CLAUDE.md`, `skills`, `.opencode`, or
 `.claude`.
 
+## External host wrapper
+
+When a host runner is available, use:
+
+```bash
+node scripts/baseline-run.mjs \
+  --runner /path/to/host-runner.mjs \
+  --model '<model id>' --host '<host id>' \
+  --out evals/baseline/results-live
+```
+
+The Node runner receives `--prompt`, `--output-dir`, `--condition`, `--case`,
+`--model`, and `--host`; it writes `answer.md`, `sources/`, and `run.json` with a
+real `session_id`. The wrapper creates isolated directories outside the repo,
+refuses contaminated ancestry, preserves source bytes, validates each record,
+and writes `summary.json`. No credentials are stored in the repository.
+
 ## Loop over the thirteen cases
 
 For each of the thirteen cases in `cases.json` (ids like `software-http-404-cache` or `scholarly-retraction-ranking`),

@@ -50,6 +50,8 @@ export const REGISTRY = {
   "security-scan.mjs": { kind: "chain" },
   "rejected-change-ledger.mjs": { kind: "chain" },
   "benchmark-claims-check.mjs": { kind: "chain" },
+  // Every public metric resolves to raw artifacts, protocol, context, and limits.
+  "evidence-registry-check.mjs": { kind: "chain" },
   // Checked by .githooks/commit-msg, which is opt-in per clone
   // (`git config core.hooksPath .githooks`) — a committed hook is not run by
   // anyone who has not enabled it, so the suite below is what makes the rule
@@ -144,8 +146,13 @@ export const REGISTRY = {
   "baseline-scoring.mjs": { kind: "test" },
   // Emits the isolated control prompt and refuses a contaminated directory.
   "baseline-prompt.mjs": { kind: "test" },
+  // Drives the fixed cases through an external isolated host runner; no model
+  // credentials are embedded, and live execution stays blocked until supplied.
+  "baseline-run.mjs": { kind: "test" },
   "problem-anchor-contract.mjs": { kind: "test" },
   "scholarly-evidence-contract.mjs": { kind: "test" },
+  // Validates blind A/B report-quality records against the pairwise rubric.
+  "quality-eval-contract.mjs": { kind: "test" },
   "goal-check-contract.mjs": { kind: "test" },
   "field-pilot-contract.mjs": { kind: "test" },
   "entailment.mjs": { kind: "test" },
