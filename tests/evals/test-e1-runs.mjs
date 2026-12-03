@@ -198,6 +198,29 @@ function run(overrides, mutate) {
   assert.ok(stalePilot.problems.some((p) => /broader coverage remains open/.test(p)));
 }
 
+// --- 9d. A failed blind grader retains the run, not a fake grade --------
+{
+  const failBlind = (r) => {
+    r.blind_grade = { status: "ERROR", session_id: "ses_fixtureblind00000000000000", error: "grader timed out" };
+    r.agreement = "unavailable";
+    r.note = "The run and lead grade are retained; the independent grade failed.";
+  };
+  const kept = run({}, failBlind);
+  assert.deepEqual(kept.problems, [], `a retained grader failure must validate:\n${kept.problems.join("\n")}`);
+
+  const noError = run({}, (r) => {
+    failBlind(r);
+    delete r.blind_grade.error;
+  });
+  assert.ok(noError.problems.some((p) => /ERROR needs an error message/.test(p)));
+
+  const fakeAgreement = run({}, (r) => {
+    failBlind(r);
+    r.agreement = "agree";
+  });
+  assert.ok(fakeAgreement.problems.some((p) => /sets agreement to "unavailable"/.test(p)));
+}
+
 // --- 10. The checked-in state is coherent --------------------------------
 {
   const cases = JSON.parse(readFileSync(join(repoRoot, "evals", "e1-cases.json"), "utf8"));

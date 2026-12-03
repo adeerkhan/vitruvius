@@ -108,17 +108,28 @@ function validateRecord(run, cases, repoRoot) {
   }
   if (typeof run.note === "string" && run.note.trim() === "") problems.push(`${where}: note is empty`);
 
-  const lead = new Map((run.grade?.expectations ?? []).map((g) => [g.id, g.passed]));
-  const blind = new Map((run.blind_grade?.expectations ?? []).map((g) => [g.id, g.passed]));
-  const disagreed = [...lead.entries()].filter(([id, passed]) => blind.get(id) !== passed).map(([id]) => id);
-  const expectedAgreement = disagreed.length === 0 ? "agree" : "disagree";
-  if (run.agreement !== expectedAgreement) {
-    problems.push(
-      `${where}: agreement "${run.agreement}" does not match the grades (${expectedAgreement}${disagreed.length ? `: ${disagreed.join(", ")}` : ""})`,
-    );
-  }
-  if (disagreed.length > 0 && (typeof run.disagreement_note !== "string" || run.disagreement_note.trim() === "")) {
-    problems.push(`${where}: a disagreement needs a note naming ${disagreed.join(", ")}`);
+  if (run.blind_grade?.status === "ERROR") {
+    // A failed independent grade is retained, not scored: the run and the lead
+    // grade stay, the agreement is explicitly unavailable, and a note says so.
+    if (run.agreement !== "unavailable") {
+      problems.push(`${where}: a blind grade that failed sets agreement to "unavailable"`);
+    }
+    if (typeof run.note !== "string" || run.note.trim() === "") {
+      problems.push(`${where}: a failed blind grade needs a note recording that the run was retained`);
+    }
+  } else {
+    const lead = new Map((run.grade?.expectations ?? []).map((g) => [g.id, g.passed]));
+    const blind = new Map((run.blind_grade?.expectations ?? []).map((g) => [g.id, g.passed]));
+    const disagreed = [...lead.entries()].filter(([id, passed]) => blind.get(id) !== passed).map(([id]) => id);
+    const expectedAgreement = disagreed.length === 0 ? "agree" : "disagree";
+    if (run.agreement !== expectedAgreement) {
+      problems.push(
+        `${where}: agreement "${run.agreement}" does not match the grades (${expectedAgreement}${disagreed.length ? `: ${disagreed.join(", ")}` : ""})`,
+      );
+    }
+    if (disagreed.length > 0 && (typeof run.disagreement_note !== "string" || run.disagreement_note.trim() === "")) {
+      problems.push(`${where}: a disagreement needs a note naming ${disagreed.join(", ")}`);
+    }
   }
 
   return { problems };
@@ -126,8 +137,17 @@ function validateRecord(run, cases, repoRoot) {
 
 function checkGradeBlock(block, label, expectations, where) {
   const problems = [];
+  // src-02 #770: a grader that fails must not discard the run. ERROR keeps the
+  // evidence and records why the grade is missing, instead of aborting the
+  // batch or pretending a grade exists.
+  if (block?.status === "ERROR") {
+    if (typeof block.error !== "string" || block.error.trim() === "") {
+      problems.push(`${where}: ${label} ERROR needs an error message`);
+    }
+    return problems;
+  }
   if (!["PASS", "PARTIAL", "FAIL"].includes(block?.status)) {
-    problems.push(`${where}: ${label}.status must be PASS, PARTIAL, or FAIL`);
+    problems.push(`${where}: ${label}.status must be PASS, PARTIAL, FAIL, or ERROR`);
   }
   const graded = block?.expectations ?? [];
   const expected = expectations.map((e) => e.id);
