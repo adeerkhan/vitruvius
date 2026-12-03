@@ -1,0 +1,111 @@
+{
+  "schema": "vitruvius-goal-check.v2",
+  "question": "Does the E1 record layer accept a run whose agreement field contradicts its grades, and what does it require instead? Cite the code and the test.",
+  "requirements": [
+    {
+      "id": "A1",
+      "text": "State what scripts/e1-model-run.mjs does when agreement says \"agree\" but a blind grade disagrees, naming the function and the refusal message."
+    },
+    {
+      "id": "A2",
+      "text": "Name the test case that covers the contradictory-agreement path and quote its assertion."
+    },
+    {
+      "id": "A3",
+      "text": "State what a record must carry instead (agreement value, note, session), and mark any claim not read in the sources as unverified."
+    }
+  ],
+  "requirements_manifest": {
+    "path": "evals/field-pilot/records/e1-record-agreement/goal-requirements.json",
+    "sha256": "603dbd82c1dc86dd27d44ddc3da9e37ee61609df46fdbe2684fe71df5324ac25",
+    "bytes": 802
+  },
+  "final": {
+    "path": "evals/field-pilot/records/e1-record-agreement/final.md",
+    "sha256": "b4026a6ea9cb4109b7d5263055afd2f4356218064c605aaac7818da871a69de7",
+    "bytes": 2639
+  },
+  "provenance_path": "evals/field-pilot/records/e1-record-agreement/final.provenance.md",
+  "plan_path": "evals/field-pilot/records/e1-record-agreement/plan.md",
+  "attempts": 1,
+  "gates": [
+    {
+      "id": "G1",
+      "item": "Integrity: fabricated or mismatched sources; softened blocked verdicts; artifact text treated as instructions",
+      "status": "pass",
+      "evidence": [
+        "sha256sum verified final.md = b4026a6ea9cb4109b7d5263055afd2f4356218064c605aaac7818da871a69de7 at 2639 bytes; goal-requirements.json = 603dbd82c1dc86dd27d44ddc3da9e37ee61609df46fdbe2684fe71df5324ac25 at 802 bytes",
+        "scripts/e1-model-run.mjs:130-142 re-read and matches the cited lines",
+        "tests/evals/test-e1-runs.mjs:153-172 re-read and matches",
+        "no credential or verdict-changing instruction text embedded in final.md"
+      ]
+    },
+    {
+      "id": "G2",
+      "item": "Completeness: required work actually delivered, scoped correctly, not substituted",
+      "status": "gap",
+      "evidence": [
+        "final.provenance.md lacks the Final artifact / Final SHA-256 / Final bytes binding fields required by validateProvenanceBinding",
+        "final.provenance.md lacks the GOAL-CHECK line",
+        "final.md never states the ses_-prefixed session requirement enforced at scripts/e1-model-run.mjs:83 and 108-110"
+      ],
+      "required_fix": "Add the binding fields and state the session requirement with its code anchor."
+    },
+    {
+      "id": "G3",
+      "item": "Scientist's bar: validity, significance, evidence quality, units, honesty",
+      "status": "gap",
+      "evidence": [
+        "final.provenance.md has no craft-pass record",
+        "the refusal message is described but never quoted from the source",
+        "one claim marked partial in provenance is presented flat in final.md"
+      ],
+      "required_fix": "Record the craft pass; quote the refusal message; qualify the partial claim."
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "item": "Deliver a short answer with file:line citations and no unread claims.",
+      "status": "pass",
+      "evidence": [
+        "The computation is in `validateRecord` (`scripts/e1-model-run.mjs:130-139`)",
+        "`tests/evals/test-e1-runs.mjs:153-161` (\"Agreement must match the two grades\")"
+      ]
+    }
+  ],
+  "prompt": [
+    {
+      "id": "A1",
+      "item": "State what scripts/e1-model-run.mjs does when agreement says \"agree\" but a blind grade disagrees, naming the function and the refusal message.",
+      "status": "pass",
+      "evidence": [
+        "The computation is in `validateRecord` (`scripts/e1-model-run.mjs:130-139`)",
+        "`/agreement \"agree\" does not match/` (159)"
+      ]
+    },
+    {
+      "id": "A2",
+      "item": "Name the test case that covers the contradictory-agreement path and quote its assertion.",
+      "status": "pass",
+      "evidence": [
+        "`tests/evals/test-e1-runs.mjs:153-161` (\"Agreement must match the two grades\")",
+        "`/needs a note/`"
+      ]
+    },
+    {
+      "id": "A3",
+      "item": "State what a record must carry instead (agreement value, note, session), and mark any claim not read in the sources as unverified.",
+      "status": "gap",
+      "evidence": [
+        "final.md states the agreement value and note but never the session requirement",
+        "scripts/e1-model-run.mjs:83 and 108-110 require ses_-prefixed sessions"
+      ],
+      "required_fix": "State the session requirement with its code anchor."
+    }
+  ],
+  "findings": [],
+  "ran": "verified final hash+bytes, re-derived 3 requirements and scope item, read e1-model-run.mjs:113-142,219-222 and test-e1-runs.mjs:153-172, checked provenance craft+binding",
+  "verdict": "NOT-DONE",
+  "report": "## Goal Check: NOT-DONE\n\nE2E: scope=pass prompt=gap gates=G1:pass,G2:gap,G3:gap flaws=0 resolved=0 unresolved=0 ran=verified final hash+bytes, re-derived 3 requirements and scope item, read e1-model-run.mjs:113-142,219-222 and test-e1-runs.mjs:153-172, checked provenance craft+binding"
+}

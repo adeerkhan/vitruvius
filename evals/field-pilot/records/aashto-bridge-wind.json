@@ -1,0 +1,74 @@
+{
+  "schema": "vitruvius-field-pilot.v1",
+  "pilot_id": "aashto-bridge-wind",
+  "question": "What does the repository's AASHTO LRFD reference say about wind loads on long-span bridges, and where do the provisions stop short of a site-specific study? Cite the reference.",
+  "observed_on": "2026-12-03",
+  "host": "opencode",
+  "model": "not exposed by subagent harness",
+  "session_id": "ses_dc2d9e7b4ffejavtyI5y6XE09p",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "kind": "standard",
+      "locator": "skills/standards-lookup/references/aashto-lrfd.md",
+      "status": "read",
+      "accessed_on": "2026-12-03",
+      "artifact": {
+        "path": "skills/standards-lookup/references/aashto-lrfd.md",
+        "sha256": "b8870859e75d1b308e782fefa172c89a58fa4b88770aa9eeee0c246e2152e411",
+        "bytes": 4067
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-002",
+      "kind": "repository",
+      "locator": "skills/civil/SKILL.md",
+      "status": "read",
+      "accessed_on": "2026-12-03",
+      "artifact": {
+        "path": "skills/civil/SKILL.md",
+        "sha256": "efa2c474181826a420f4b26a8d207e106756403f11dba317a151dcce7fcd3f7b",
+        "bytes": 3538
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    }
+  ],
+  "plan": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/plan.md",
+    "sha256": "43e972c727652c4f77cb952019dbc23133c62c3bca2767c611044762cfe0841b",
+    "bytes": 1533
+  },
+  "final": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/final.md",
+    "sha256": "321ca4c426fce338b9aae28b8061d964142e2e03e804d0e354054506506588b2",
+    "bytes": 2742
+  },
+  "provenance": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/final.provenance.md",
+    "sha256": "582024df00d258c16f18f9cf626f6665e2dd98a4fa08213a8d3725c51e1208ae",
+    "bytes": 3798
+  },
+  "verifier": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/verifier.md",
+    "sha256": "73807eeb2a57745f642ce274d89930220a31e1c79eab00558fd4da8f2471fcdb",
+    "bytes": 1144
+  },
+  "goal_check": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/goal-check.json",
+    "sha256": "7793d5f61e76573365bbc2adc523bdcd5aa452b44680d23c7f1e43d95566593a",
+    "bytes": 6405
+  },
+  "metrics": {
+    "wall_time_minutes": null,
+    "wall_time_status": "unavailable",
+    "cost_usd": null,
+    "cost_status": "unavailable",
+    "user_corrections": 0,
+    "decision_outcome": "unknown",
+    "notes": "Process pilot on a standards-shaped question against a summary reference, not the standard. Verifier PARTIAL (free companions and edition omitted); goal-check NOT-DONE (provenance binding, craft record, and an absence claim anchored to paywall lines). decision_outcome is the asker's call and stays unknown."
+  },
+  "completion": "partial"
+}

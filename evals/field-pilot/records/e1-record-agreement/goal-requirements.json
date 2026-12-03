@@ -1,0 +1,24 @@
+{
+  "schema": "vitruvius-goal-requirements.v1",
+  "question_sha256": "bba7e8c5cd87cac9b3e0b5c781a39a25d44cb6a505d600ddd874ffc06fa1f72b",
+  "requirements": [
+    {
+      "id": "A1",
+      "text": "State what scripts/e1-model-run.mjs does when agreement says \"agree\" but a blind grade disagrees, naming the function and the refusal message."
+    },
+    {
+      "id": "A2",
+      "text": "Name the test case that covers the contradictory-agreement path and quote its assertion."
+    },
+    {
+      "id": "A3",
+      "text": "State what a record must carry instead (agreement value, note, session), and mark any claim not read in the sources as unverified."
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "text": "Deliver a short answer with file:line citations and no unread claims."
+    }
+  ]
+}

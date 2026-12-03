@@ -19,6 +19,10 @@ vitruvius-field-pilot <record.json>
 # checkout equivalent: node scripts/field-pilot-contract.mjs <record.json>
 ```
 
+Checked-in pilot records live in `records/<slug>.json` with their artifacts in
+`records/<slug>/`, so a clone can re-validate every hash. The test
+`tests/evals/test-field-pilot.mjs` validates all of them.
+
 The template is intentionally incomplete and must not be reported as a pilot result. Contract paths use `/` separators; backslashes are rejected for cross-platform determinism. No source, outcome, cost, or user-impact claim is implied by creating it.
 
 ## Selection rule

@@ -1,11 +1,13 @@
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { validateFieldPilot } from "../../scripts/field-pilot-contract.mjs";
 import { makeTempDir, removeTempDir } from "../_support/temp-dir.mjs";
 
 const root = makeTempDir("vitruvius-field-pilot-");
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 function write(relativePath, text) {
   const path = join(root, relativePath);
@@ -213,6 +215,19 @@ try {
   blocked.completion = "blocked";
   const blockedValid = validateFieldPilot(blocked, { repoRoot: root });
   assert.equal(blockedValid.valid, true, blockedValid.errors.join("\\n"));
+
+  // Every checked-in pilot record is evidence, so it must pass the same
+  // contract. A record that rots (missing artifact, stale hash) fails the
+  // build instead of standing as an unchecked claim.
+  const recordsDir = join(repoRoot, "evals", "field-pilot", "records");
+  if (existsSync(recordsDir)) {
+    for (const name of readdirSync(recordsDir)) {
+      if (!name.endsWith(".json")) continue;
+      const record = JSON.parse(readFileSync(join(recordsDir, name), "utf8"));
+      const report = validateFieldPilot(record, { repoRoot });
+      assert.equal(report.valid, true, `${name}: ${report.errors.join("; ")}`);
+    }
+  }
 
   console.log("PASS: field-pilot contract binds sources, artifacts, GOAL-CHECK, and honest outcome metrics");
 } finally {

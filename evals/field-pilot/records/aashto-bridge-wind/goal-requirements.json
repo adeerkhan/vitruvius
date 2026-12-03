@@ -1,0 +1,24 @@
+{
+  "schema": "vitruvius-goal-requirements.v1",
+  "question_sha256": "3613e6e1240a90debef0ad1a899881ebfa00f30f1a5b57413aab104811cd2e61",
+  "requirements": [
+    {
+      "id": "A1",
+      "text": "State the governing wind-load basis and the article/section named in the reference, citing file:line."
+    },
+    {
+      "id": "A2",
+      "text": "State what the reference says about long-span or wind-sensitive bridges, including any threshold it names."
+    },
+    {
+      "id": "A3",
+      "text": "State what the reference does NOT settle and mark unverified anything not read in the reference."
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "text": "Deliver a short answer with file:line citations and negative coverage."
+    }
+  ]
+}

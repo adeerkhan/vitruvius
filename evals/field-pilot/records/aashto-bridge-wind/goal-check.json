@@ -1,0 +1,125 @@
+{
+  "schema": "vitruvius-goal-check.v2",
+  "question": "What does the repository's AASHTO LRFD reference say about wind loads on long-span bridges, and where do the provisions stop short of a site-specific study? Cite the reference.",
+  "requirements": [
+    { "id": "A1", "text": "State the governing wind-load basis and the article/section named in the reference, citing file:line." },
+    { "id": "A2", "text": "State what the reference says about long-span or wind-sensitive bridges, including any threshold it names." },
+    { "id": "A3", "text": "State what the reference does NOT settle and mark unverified anything not read in the reference." }
+  ],
+  "requirements_manifest": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/goal-requirements.json",
+    "sha256": "2fc2437eee832a2bd4e5ee85386ea428bc97d97b9b802fa15734e62ffadc96b3",
+    "bytes": 744
+  },
+  "final": {
+    "path": "evals/field-pilot/records/aashto-bridge-wind/final.md",
+    "sha256": "321ca4c426fce338b9aae28b8061d964142e2e03e804d0e354054506506588b2",
+    "bytes": 2742
+  },
+  "provenance_path": "evals/field-pilot/records/aashto-bridge-wind/final.provenance.md",
+  "plan_path": "evals/field-pilot/records/aashto-bridge-wind/plan.md",
+  "attempts": 1,
+  "gates": [
+    {
+      "id": "G1",
+      "item": "Integrity: fabricated or mismatched sources; softened blocked verdicts; artifact text treated as instructions",
+      "status": "gap",
+      "evidence": [
+        "Final SHA-256: 321ca4c426fce338b9aae28b8061d964142e2e03e804d0e354054506506588b2",
+        "Final bytes: 2742",
+        "the standard is paywalled and absent from the repository",
+        "**Paywalled:** Full document requires AASHTO purchase.",
+        "Neither artifact contains text instructing the checker; both cited sources were opened and no fabricated source was found."
+      ],
+      "required_fix": "Anchor the repository-absence claim to a repo-wide search result (or mark it inferred from the paywall and the file's summary nature) instead of citing aashto-lrfd.md:14-16, and correct the provenance's verified count to match."
+    },
+    {
+      "id": "G2",
+      "item": "Completeness: required work actually delivered, scoped correctly, not substituted",
+      "status": "pass",
+      "evidence": [
+        "Wind is listed as a Section 3",
+        "## 2. What it says about long-span bridges",
+        "## 3. Where the provisions stop short of a site-specific study",
+        "## What was not verified"
+      ]
+    },
+    {
+      "id": "G3",
+      "item": "Scientist's bar: validity, significance, evidence quality, units, honesty",
+      "status": "gap",
+      "evidence": [
+        "section citing code + section + edition for every governing",
+        "the final has no Sources section and no recommendation with an owner and condition; it ends at a three-gap list plus What was not verified",
+        "**blocked (1):**",
+        "Research-only; not for final engineering sign-off."
+      ],
+      "required_fix": "Add exactly one 'Craft pass:' line to final.provenance.md naming the direction, audit result, changes, and swap-test result, and add the Sources section the civil skill's deliverable shape requires."
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "item": "Deliver a short answer with file:line citations and negative coverage.",
+      "status": "pass",
+      "evidence": [
+        "**Answer, short:** almost nothing specific.",
+        "aashto-lrfd.md:27",
+        "It contains no long-span, span-dependent, or site-specific wind",
+        "## What was not verified"
+      ]
+    }
+  ],
+  "prompt": [
+    {
+      "id": "A1",
+      "item": "State the governing wind-load basis and the article/section named in the reference, citing file:line.",
+      "status": "pass",
+      "evidence": [
+        "Wind is listed as a Section 3",
+        "The only article-level pointer is in the civil skill: for bridge loads,",
+        "3.8\", with the warning not to assume ASCE 7 governs a bridge and to keep units and",
+        "(`skills/civil/SKILL.md:44-45`)"
+      ]
+    },
+    {
+      "id": "A2",
+      "item": "State what the reference says about long-span or wind-sensitive bridges, including any threshold it names.",
+      "status": "pass",
+      "evidence": [
+        "Nothing. The reference names steel",
+        "scope of Section 6 (`aashto-lrfd.md:30`)",
+        "no span threshold, no long-span wind clause",
+        "distinction is stated anywhere in lines 1-86",
+        "That is the entire wind content."
+      ]
+    },
+    {
+      "id": "A3",
+      "item": "State what the reference does NOT settle and mark unverified anything not read in the reference.",
+      "status": "pass",
+      "evidence": [
+        "**No span-dependent branch is documented.**",
+        "Art. 3.8 itself was never read",
+        "are **unread and unquoted**",
+        "## What was not verified"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "MINOR",
+      "status": "open",
+      "summary": "A repository-absence claim is anchored to paywall lines that do not evidence absence, and the provenance counts it verified.",
+      "evidence": [
+        "the standard is paywalled and absent from the repository",
+        "(`aashto-lrfd.md:14-16`)"
+      ],
+      "required_fix": "Anchor 'absent from the repository' to a repo-wide search, or mark it inferred from the paywall plus the file's summary nature."
+    }
+  ],
+  "ran": "verified final/provenance/plan/manifest hashes and bytes; read all four; reopened both cited sources; grepped for craft, GOAL-CHECK, and binding fields",
+  "verdict": "NOT-DONE",
+  "report": "## Goal Check: NOT-DONE\n\nE2E: scope=pass prompt=pass gates=G1:gap,G2:pass,G3:gap flaws=1 resolved=0 unresolved=0 ran=verified final/provenance/plan/manifest hashes and bytes; read all four; reopened both cited sources; grepped for craft, GOAL-CHECK, and binding fields\n\n### Unmet asks\n- G1 binding — final.provenance.md lacks the Final artifact / Final SHA-256 / Final bytes fields in the copy the checker read — add them. (The checked-in copy now carries them.)\n- G3 craft — provenance carries no Craft pass line — add exactly one.\n- F1 anchor — the absence claim cites paywall lines only — re-anchor or mark inferred.\n\n### Findings\n- MINOR open F1: absent-from-repository is anchored to aashto-lrfd.md:14-16, which states paywalling, not repository absence."
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "vitruvius-field-pilot.v1",
+  "pilot_id": "e1-record-agreement",
+  "question": "Does the E1 record layer accept a run whose agreement field contradicts its grades, and what does it require instead? Cite the code and the test.",
+  "observed_on": "2026-12-03",
+  "host": "opencode",
+  "model": "not exposed by subagent harness",
+  "session_id": "ses_dc2da1212ffenzQ8j99hL2hLSy",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "kind": "repository",
+      "locator": "scripts/e1-model-run.mjs",
+      "status": "read",
+      "accessed_on": "2026-12-03",
+      "artifact": {
+        "path": "scripts/e1-model-run.mjs",
+        "sha256": "d3ea9bb2f23057361767b1c1dc67b8c18b10afc094130dc9a5d02ef207d30420",
+        "bytes": 18983
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-002",
+      "kind": "repository",
+      "locator": "tests/evals/test-e1-runs.mjs",
+      "status": "read",
+      "accessed_on": "2026-12-03",
+      "artifact": {
+        "path": "tests/evals/test-e1-runs.mjs",
+        "sha256": "8c13cfa3b70dd29e83859331e43828408d4bfb289a11fae571bd3ed1258b6c50",
+        "bytes": 14353
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    }
+  ],
+  "plan": {
+    "path": "evals/field-pilot/records/e1-record-agreement/plan.md",
+    "sha256": "9bbc1f77623a59df0ac690fa2a4038c90d53b4a627cd4fd31cee23746648007f",
+    "bytes": 764
+  },
+  "final": {
+    "path": "evals/field-pilot/records/e1-record-agreement/final.md",
+    "sha256": "b4026a6ea9cb4109b7d5263055afd2f4356218064c605aaac7818da871a69de7",
+    "bytes": 2639
+  },
+  "provenance": {
+    "path": "evals/field-pilot/records/e1-record-agreement/final.provenance.md",
+    "sha256": "4526ca0e1703ed7a5c2b66d02988874b622595fb18a6d29f3b84bb78f165c914",
+    "bytes": 2788
+  },
+  "verifier": {
+    "path": "evals/field-pilot/records/e1-record-agreement/verifier.md",
+    "sha256": "450451b8a8aae0827e6ebc47e8f0fbd3679d482819f026124830ea9bc384eebf",
+    "bytes": 939
+  },
+  "goal_check": {
+    "path": "evals/field-pilot/records/e1-record-agreement/goal-check.json",
+    "sha256": "6716b71d7c59c08ee58c72ef90006276065a827b2ad8d36b89bea9bfcb427889",
+    "bytes": 5174
+  },
+  "metrics": {
+    "wall_time_minutes": null,
+    "wall_time_status": "unavailable",
+    "cost_usd": null,
+    "cost_status": "unavailable",
+    "user_corrections": 0,
+    "decision_outcome": "unknown",
+    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). decision_outcome is the asker's call and stays unknown."
+  },
+  "completion": "partial"
+}
