@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { validate, validateCatalogCoverage } from "../../scripts/e1-model-run.mjs";
+import { graderPrompt, validate, validateCatalogCoverage } from "../../scripts/e1-model-run.mjs";
 import { makeTempDir, removeTempDir } from "../_support/temp-dir.mjs";
 
 // The E1 model-run record layer: a record must be evidence, not a claim.
@@ -284,6 +284,39 @@ function run(overrides, mutate) {
   const gate = spawnSync(process.execPath, [join(repoRoot, "scripts", "e1-coverage.mjs")], { encoding: "utf8" });
   assert.equal(gate.status, 0, `the coverage gate must pass:\n${gate.stdout}${gate.stderr}`);
   assert.match(gate.stdout, /E1 MODEL-RUN COVERAGE:\s+complete/, "the gate must actually check the public model-run coverage");
+}
+
+// --- 11. The grader prompt is canonical and points at the right files -----
+{
+  const prompt = graderPrompt(CASES, "audit");
+  assert.match(prompt, /E1 independent grader/, "the canonical instruction is included");
+  assert.match(prompt, /Quote|quotation/i, "the quote-or-fail rule is included");
+  assert.match(prompt, /Audit this against its spec\./, "the case prompt is included");
+  assert.match(prompt, /E1: Names the mismatch\./, "expectations are included");
+  assert.match(prompt, /Answer to grade: evals\/e1-runs\/out\/audit\.md/);
+  assert.match(prompt, /Write the JSON object to: evals\/e1-runs\/grades\/audit\.json/);
+
+  const second = graderPrompt(CASES, "audit", "e1-audit-2");
+  assert.match(second, /Answer to grade: evals\/e1-runs\/out\/audit-r2\.md/);
+  assert.match(second, /grades\/audit-r2\.json/);
+
+  assert.throws(() => graderPrompt(CASES, "not-a-skill"), /no case for skill/);
+}
+
+// --- 12. The CLI prints it, and refuses an unknown skill ------------------
+{
+  const cli = (args) =>
+    spawnSync(process.execPath, [join(repoRoot, "scripts", "e1-model-run.mjs"), ...args], {
+      encoding: "utf8",
+      cwd: repoRoot,
+    });
+  const printed = cli(["--grader-prompt", "audit"]);
+  assert.equal(printed.status, 0, printed.stderr);
+  assert.match(printed.stdout, /E1 independent grader/);
+  const regrade = cli(["--regrade", "audit"]);
+  assert.equal(regrade.status, 0, "an existing run can be regraded");
+  assert.equal(cli(["--grader-prompt", "nope"]).status, 2, "an unknown skill is a usage error");
+  assert.equal(cli(["--regrade", "nope"]).status, 2, "an unrecorded regrade is a usage error");
 }
 
 console.log("PASS: E1 model-run records are evidence — hashes, grades, evidence, and the derived count all fail closed");

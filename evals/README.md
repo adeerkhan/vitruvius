@@ -42,6 +42,15 @@ owner-negative results. Model calls are never made by these checks.
   model behavior, validated fail-closed by `scripts/e1-model-run.mjs`; it never
   runs in `npm test`.
 
+### Grading and regrading
+
+The canonical grader instruction is `e1-runs/grader-prompt.md`: strict,
+answer-only, quote-or-fail. A host (or a human) dispatches it with
+`node scripts/e1-model-run.mjs --grader-prompt <skill> [--run <id>]`, which
+prints the case, both paths, and the output shape. `--regrade <skill>` is the
+same prompt for an already-recorded run — editing a case expectation means a
+regrade, not a new model run.
+
 A skill can appear in both for different reasons, so deleting one file because
 the other exists would remove a question, not a duplicate. The model-run count
 in `skills/e1-suite-manifest.json` is derived from `e1-runs/manifest.json`, not

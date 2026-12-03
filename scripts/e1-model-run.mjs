@@ -286,6 +286,53 @@ function loadAll() {
   return result;
 }
 
+const GRADER_INSTRUCTION = join(REPO_ROOT, "evals", "e1-runs", "grader-prompt.md");
+
+/** Run number from a run id (`e1-<skill>-2` -> 2; anything else -> 1). */
+function runNumber(runId) {
+  const match = /-(\d+)$/.exec(String(runId ?? ""));
+  return match ? Number(match[1]) : 1;
+}
+
+function answerPathFor(skill, n) {
+  return n === 1 ? `evals/e1-runs/out/${skill}.md` : `evals/e1-runs/out/${skill}-r${n}.md`;
+}
+
+function gradePathFor(skill, n) {
+  return n === 1 ? `evals/e1-runs/grades/${skill}.json` : `evals/e1-runs/grades/${skill}-r${n}.json`;
+}
+
+/**
+ * Compose the dispatch prompt for one independent grade. The canonical rules
+ * live in evals/e1-runs/grader-prompt.md so a host or a human runs the same
+ * instruction; this adds the case and the exact paths.
+ * @returns {string}
+ */
+export function graderPrompt(casesDoc, skill, runId = null) {
+  const c = (casesDoc?.cases ?? []).find((entry) => entry.skill === skill);
+  if (!c) throw new Error(`no case for skill "${skill}"`);
+  const n = runNumber(runId);
+  const instruction = readFileSync(GRADER_INSTRUCTION, "utf8").trim();
+  const expectations = (c.expectations ?? [])
+    .map((e) => `- ${e.id}: ${e.statement}`)
+    .join("\n");
+  return [
+    instruction,
+    "",
+    "## This case",
+    "",
+    `Case prompt that produced the answer: ${c.prompt}`,
+    "",
+    "Expectations:",
+    expectations,
+    "",
+    `Answer to grade: ${answerPathFor(skill, n)}`,
+    `Write the JSON object to: ${gradePathFor(skill, n)}`,
+    "",
+    "Do not modify any other file. Then reply exactly: DONE",
+  ].join("\n");
+}
+
 const invokedDirectly =
   process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
@@ -296,6 +343,40 @@ const argv = process.argv.slice(2);
 if (argv.includes("--help")) {
   console.log("Usage: node scripts/e1-model-run.mjs [--json | --count | --prompt <skill> | --hash <skill>]");
   process.exit(0);
+}
+
+if (argv[0] === "--grader-prompt" || argv[0] === "--regrade") {
+  const skill = argv[1];
+  if (!skill) {
+    console.error(`usage: ${argv[0]} <skill> [--run <run-id>]`);
+    process.exit(2);
+  }
+  const runIndex = argv.indexOf("--run");
+  const runId = runIndex !== -1 ? argv[runIndex + 1] : null;
+  const casesDoc = load(CASES_PATH, "vitruvius-e1-cases.v1", "evals/e1-cases.json", []);
+  try {
+    const prompt = graderPrompt(casesDoc, skill, runId);
+    const n = runNumber(runId);
+    if (!existsSync(join(REPO_ROOT, answerPathFor(skill, n)))) {
+      console.error(`no recorded answer at ${answerPathFor(skill, n)}`);
+      process.exit(2);
+    }
+    if (argv[0] === "--regrade") {
+      const runsDoc = load(RUNS_PATH, "vitruvius-e1-runs.v1", "evals/e1-runs/manifest.json", []);
+      const recorded = (runsDoc?.runs ?? []).some(
+        (run) => run.skill === skill && (runId === null || run.run_id === runId),
+      );
+      if (!recorded) {
+        console.error(`no recorded run for ${skill}${runId ? ` (${runId})` : ""} — use --grader-prompt for a new run`);
+        process.exit(2);
+      }
+    }
+    console.log(prompt);
+    process.exit(0);
+  } catch (error) {
+    console.error(error.message);
+    process.exit(2);
+  }
 }
 
 if (argv[0] === "--prompt" || argv[0] === "--hash") {
