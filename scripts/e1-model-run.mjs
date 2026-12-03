@@ -101,7 +101,9 @@ function validateRecord(run, cases, repoRoot) {
   }
 
   const expectations = c.expectations ?? [];
-  problems.push(...checkGradeBlock(run.grade, "grade", expectations, where));
+  if (run.grade !== undefined && run.grade !== null) {
+    problems.push(...checkGradeBlock(run.grade, "grade", expectations, where));
+  }
   problems.push(...checkGradeBlock(run.blind_grade, "blind_grade", expectations, where));
   if (!/^ses_/.test(String(run.blind_grade?.session_id ?? ""))) {
     problems.push(`${where}: blind_grade.session_id missing — an independent grade needs a fresh session`);
@@ -116,6 +118,14 @@ function validateRecord(run, cases, repoRoot) {
     }
     if (typeof run.note !== "string" || run.note.trim() === "") {
       problems.push(`${where}: a failed blind grade needs a note recording that the run was retained`);
+    }
+  } else if (run.grade === undefined || run.grade === null) {
+    // Runs after the first may be graded by the blind reader alone. The lead
+    // grade is an audit on run 1; three independent reads of three answers is
+    // the majority-of-N evidence, and a second lead read of every run would add
+    // cost without adding independence.
+    if (run.agreement !== "single-reader") {
+      problems.push(`${where}: a blind-only record sets agreement to "single-reader"`);
     }
   } else {
     const lead = new Map((run.grade?.expectations ?? []).map((g) => [g.id, g.passed]));
@@ -193,17 +203,27 @@ export function validate(casesDoc, runsDoc, repoRoot = REPO_ROOT) {
   } else {
     runs = runsDoc.runs ?? [];
   }
-  const seenSkills = new Set();
+  // Majority-of-N: a skill may have several records, one per run. A duplicate
+  // (skill, run_id) is refused; the same skill with a different run_id is the
+  // point. `records` counts runs; `skills` counts distinct skills (the manifest
+  // number and the catalog coverage both count skills, not runs).
+  const seenRecords = new Set();
   const records = [];
+  const validRuns = [];
   for (const run of runs) {
-    if (seenSkills.has(run?.skill)) problems.push(`run ${run?.skill}: duplicate record for skill`);
-    seenSkills.add(run?.skill);
+    const key = `${run?.skill}|${run?.run_id}`;
+    if (seenRecords.has(key)) problems.push(`run ${run?.skill} (${run?.run_id}): duplicate record`);
+    seenRecords.add(key);
     const check = validateRecord(run, cases, repoRoot);
     problems.push(...check.problems);
-    if (check.problems.length === 0) records.push(run.skill);
+    if (check.problems.length === 0) {
+      records.push(run.skill);
+      validRuns.push(run);
+    }
   }
+  const skills = [...new Set(records)].sort();
 
-  return { problems, records, cases: cases.size };
+  return { problems, records, validRuns, skills, cases: cases.size };
 }
 
 /**
@@ -297,22 +317,51 @@ if (argv[0] === "--prompt" || argv[0] === "--hash") {
 
 const result = loadAll();
 if (argv.includes("--count")) {
+  console.log(String(result.skills.length));
+  process.exit(0);
+}
+if (argv.includes("--runs")) {
   console.log(String(result.records.length));
   process.exit(0);
 }
 
+/** Runs and adjudicated statuses per skill (majority-of-N). */
+function perSkill(validRuns) {
+  const out = {};
+  for (const run of validRuns) {
+    const status = run.grade?.status ?? run.blind_grade?.status ?? "ERROR";
+    out[run.skill] ??= { runs: 0, PASS: 0, PARTIAL: 0, FAIL: 0, ERROR: 0 };
+    out[run.skill].runs++;
+    out[run.skill][status] = (out[run.skill][status] ?? 0) + 1;
+  }
+  return out;
+}
+
 const report = {
   cases: result.cases,
-  valid_records: result.records.length,
-  recorded_skills: result.records.slice().sort(),
+  valid_runs: result.records.length,
+  recorded_skills: result.skills,
+  per_skill: perSkill(result.validRuns),
   problems: result.problems,
 };
 
 if (argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
-  console.log(`E1 model-run records: ${report.valid_records}/${report.cases} skills`);
+  console.log(
+    `E1 model-run records: ${report.recorded_skills.length}/${report.cases} skills, ${report.valid_runs} run(s)`,
+  );
   if (report.recorded_skills.length) console.log(`  recorded: ${report.recorded_skills.join(", ")}`);
+
+  const tally = { "3/3 PASS": 0, "2/3 PASS": 0, "1/3 PASS": 0, "0/3 PASS": 0 };
+  for (const entry of Object.values(report.per_skill)) {
+    const passes = entry.PASS ?? 0;
+    const key = `${passes}/3 PASS`;
+    if (key in tally) tally[key]++;
+    else tally[`0/3 PASS`]++;
+  }
+  const parts = Object.entries(tally).map(([label, n]) => `${n} skill(s) ${label}`);
+  console.log(`  majority-of-N: ${parts.join(", ")}`);
   if (result.problems.length > 0) {
     console.error(`\nFAIL: ${result.problems.length} problem(s):`);
     for (const p of result.problems) console.error(`  ${p}`);

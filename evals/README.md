@@ -35,9 +35,12 @@ owner-negative results. Model calls are never made by these checks.
   owner-negative prompts) plus a marker a fixture-backed test must print. It
   runs in `npm test` and never calls a model.
 - **`e1-cases.json` + `e1-runs/` (behavioral run layer)** — a blind dispatch
-  prompt per skill, a recorded answer with its hash, a lead grade, and an
-  independent blind grade. It is evidence about model behavior, validated
-  fail-closed by `scripts/e1-model-run.mjs`; it never runs in `npm test`.
+  prompt per skill with **three runs** (majority-of-N): a hashed answer and a
+  blind grade per run, plus a lead grade and a second independent grade on run
+  1. Runs 2–3 are `single-reader` on purpose — the lead grade audits run 1 and
+  a second lead read of every run adds cost, not independence. Evidence about
+  model behavior, validated fail-closed by `scripts/e1-model-run.mjs`; it never
+  runs in `npm test`.
 
 A skill can appear in both for different reasons, so deleting one file because
 the other exists would remove a question, not a duplicate. The model-run count

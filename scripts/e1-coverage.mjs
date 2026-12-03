@@ -107,7 +107,11 @@ if (floor === null) {
   // The model-run count is derived from recorded evidence now, not hand-set.
   // A recorded number that disagrees with evals/e1-runs/manifest.json is exactly
   // the "cannot be contradicted" failure this gate exists to prevent.
-  const derivedRuns = Array.isArray(runsDoc?.runs) ? runsDoc.runs.length : null;
+  // One skill may have several runs (majority-of-N); the recorded number
+  // counts skills with at least one record, not runs.
+  const derivedRuns = Array.isArray(runsDoc?.runs)
+    ? new Set(runsDoc.runs.map((run) => run?.skill).filter(Boolean)).size
+    : null;
   if (derivedRuns === null) {
     problems.push(
       "evals/e1-runs/manifest.json is missing or unreadable, so model_run_recorded cannot be checked against evidence.",
@@ -156,7 +160,8 @@ if (process.argv.includes("--json")) {
 
 function printReport() {
   console.log(`E1 SUITE FLOOR (machine-checked, gated): ${covered.length}/${report.length} skills have a tests/<skill>/ suite`);
-  console.log(`E1 MODEL-RUN CATALOG:                    ${floor?.model_run_recorded ?? "unknown"}/${report.length} skills have a blind model-run record`);
+  const runCount = Array.isArray(runsDoc?.runs) ? runsDoc.runs.length : 0;
+  console.log(`E1 MODEL-RUN CATALOG:                    ${floor?.model_run_recorded ?? "unknown"}/${report.length} skills have a blind model-run record (${runCount} runs)`);
   console.log("  (derived from evals/e1-runs/manifest.json — a record is a hashed blind answer plus graded evidence)");
   console.log(`E1 MODEL-RUN COVERAGE:                      ${catalogCoverage.complete ? "complete" : "pilot"} (checked against evals/catalog.json)`);
   console.log("E1 TEETH:                                 proven by tests/all-skills/test-e1-suites-have-teeth.mjs\n");

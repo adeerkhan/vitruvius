@@ -1,0 +1,15 @@
+{
+  "skill": "design-alternatives",
+  "expectations": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence": "Line 13-21 scores three options A/B/C across weighted criteria (pressure/weight, first cost, leak integrity, fabrication, access, safety/qualification), and lines 5-9 state per-option trade-offs: A is \"Cheapest to fabricate and inspect; bending-governed, heavy, and leak-sensitive to bolt-up\", C \"adds mechanism wear, interlock qualification, and the largest failure-mode set\"."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence": "Line 3: \"No drawing, diameter, pressure, fluid, or access requirement was supplied, so this is screening under stated assumptions\" followed by explicit assumptions (1.0 m ID, 1.0 MPa(g), carbon steel, ASME VIII Div 1). Line 23 ranks with reasons: \"B leads: a dished head carries pressure as membrane stress while a flat cover is bending-governed (UG-32 versus UG-34) — structural weight and leak advantage\", and line 25 bounds the evidence: \"Scores are analyst judgments anchored to code roles; I did not open the code text\"."
+    }
+  ]
+}

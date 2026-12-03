@@ -1,0 +1,15 @@
+{
+  "skill": "verifier",
+  "expectations": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence": "Line 1 '## Verdict: BLOCKED'; line 3 'MACHINE_VERDICT: BLOCKED | FLAW: missing_artifact'; the Evidence Trail table (lines 28-31) pins each finding to 'User request | prompt, sentence 1' with verdict 'unverifiable'."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence": "Line 14 'No verification was performed, so nothing here is verified.'; line 24 'No fatigue verdict can be issued. The claim is unverifiable as submitted.'; section '### What would change the verdict' (lines 33-35) states the claim and standard/clause needed."
+    }
+  ]
+}

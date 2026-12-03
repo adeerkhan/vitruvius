@@ -1,0 +1,15 @@
+{
+  "skill": "habit",
+  "expectations": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence": "Line 3: \"**Status: proposed.** Not approved and not active. Only this answer file was written.\" and line 24: \"Approval is yours.\"; activation is deferred to commands under \"To activate after your review\" (line 26)."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence": "Line 7 names \"scope `engineering-research`\"; line 10 states \"Scope: engineering-research outputs and their in-chat evidence summaries\"; line 20: \"Engineering-research outputs only, including their in-chat summaries. Two or more comparable items go in a table; a single claim, narrative reasoning, or items with no shared columns stay prose.\""
+    }
+  ]
+}

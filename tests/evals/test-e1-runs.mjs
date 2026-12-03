@@ -79,6 +79,8 @@ function run(overrides, mutate) {
   const result = run();
   assert.deepEqual(result.problems, [], `a complete record must pass:\n${result.problems.join("\n")}`);
   assert.deepEqual(result.records, ["audit"]);
+  assert.deepEqual(result.skills, ["audit"]);
+  assert.equal(result.records.length, 1, "one run");
 }
 
 // --- 2. A tampered output hash is refused --------------------------------
@@ -134,7 +136,7 @@ function run(overrides, mutate) {
     try {
       runs.runs = [one.runs.runs[0], structuredClone(one.runs.runs[0])];
       const result2 = validate(CASES, runs, one.dir);
-      assert.ok(result2.problems.some((p) => /duplicate record for skill/.test(p)));
+      assert.ok(result2.problems.some((p) => /duplicate record/.test(p)));
     } finally {
       removeTempDir(one.dir);
     }
@@ -221,6 +223,41 @@ function run(overrides, mutate) {
   assert.ok(fakeAgreement.problems.some((p) => /sets agreement to "unavailable"/.test(p)));
 }
 
+// --- 9e. Several runs for one skill, one per run_id ---------------------
+{
+  const { dir, runs } = fixture();
+  try {
+    const second = structuredClone(runs.runs[0]);
+    second.run_id = "run-2";
+    second.output = { ...second.output, path: "out/audit-r2.md" };
+    writeFileSync(join(dir, "out", "audit-r2.md"), "The audit found a 3-versus-5 mismatch.\n");
+    second.grade = null; // runs after the first may be blind-graded alone
+    second.agreement = "single-reader";
+    runs.runs.push(second);
+
+    const result = validate(CASES, runs, dir);
+    assert.deepEqual(result.problems, [], `two runs must validate:\n${result.problems.join("\n")}`);
+    assert.equal(result.records.length, 2, "two runs counted");
+    assert.deepEqual(result.skills, ["audit"], "one skill counted");
+
+    const singleReader = structuredClone(runs.runs[1]);
+    singleReader.run_id = "run-3";
+    singleReader.output = { ...singleReader.output, path: "out/audit-r3.md" };
+    singleReader.agreement = "agree"; // a blind-only record cannot claim agreement
+    writeFileSync(join(dir, "out", "audit-r3.md"), "The audit found a 3-versus-5 mismatch.\n");
+    runs.runs.push(singleReader);
+    const badAgreement = validate(CASES, runs, dir);
+    assert.ok(badAgreement.problems.some((p) => /sets agreement to "single-reader"/.test(p)));
+
+    runs.runs[2].agreement = "single-reader";
+    runs.runs[1].run_id = "run-1"; // duplicate (skill, run_id)
+    const duplicate = validate(CASES, runs, dir);
+    assert.ok(duplicate.problems.some((p) => /duplicate record/.test(p)), "a repeated run id is refused");
+  } finally {
+    removeTempDir(dir);
+  }
+}
+
 // --- 10. The checked-in state is coherent --------------------------------
 {
   const cases = JSON.parse(readFileSync(join(repoRoot, "evals", "e1-cases.json"), "utf8"));
@@ -237,8 +274,8 @@ function run(overrides, mutate) {
   const manifest = JSON.parse(readFileSync(join(repoRoot, "skills", "e1-suite-manifest.json"), "utf8"));
   assert.equal(
     manifest.model_run_recorded,
-    result.records.length,
-    "model_run_recorded must equal the number of valid records",
+    result.skills.length,
+    "model_run_recorded must equal the number of skills with a valid record",
   );
   const catalog = JSON.parse(readFileSync(join(repoRoot, "evals", "catalog.json"), "utf8"));
   const coverage = validateCatalogCoverage(catalog, runs, cases.cases.map((entry) => entry.skill));

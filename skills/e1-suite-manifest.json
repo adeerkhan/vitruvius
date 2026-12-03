@@ -22,7 +22,7 @@
   ],
   "updated": "2026-11-08",
   "model_run_recorded": 27,
-  "model_run_note": "27 of 27 have a blind model-run record under evals/e1-runs/: a hashed answer, a lead grade, and an independent blind grade (26 agree; gap-analysis was adjudicated to PARTIAL after the blind grade reversed a PASS). Derived from those records and gated by scripts/e1-model-run.mjs. One run per skill on the subagent harness: a behavioral pilot, not cross-host certification.",
+  "model_run_note": "27 of 27 skills have a blind model-run catalog with three runs each (81 records): a hashed answer per run, a blind grade per run with written evidence, and a lead grade plus independent blind grade on run 1 (runs 2-3 are single-reader). Derived from evals/e1-runs/manifest.json and gated by scripts/e1-model-run.mjs. A behavioral pilot on one harness, not cross-host certification.",
   "must_have_suite": [
     "architectural",
     "artifact-reading",
@@ -51,5 +51,6 @@
     "verifier",
     "vitruvius",
     "vitruvius-help"
-  ]
+  ],
+  "model_run_runs": 81
 }

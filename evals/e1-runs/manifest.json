@@ -3,9 +3,13 @@
   "note": [
     "Recorded blind model runs for the E1 case catalog. Each record pins the case",
     "prompt (and its hash), the fresh subagent session, the output answer file with",
-    "its hash and byte count, and an expectation grade with written evidence.",
+    "its hash and byte count, and grades with written evidence.",
+    "Three runs per skill (majority-of-N). Run 1 carries a lead grade and an",
+    "independent blind grade; runs 2-3 carry the blind grade alone",
+    "(agreement: single-reader), because the lead grade is an audit on run 1 and",
+    "a second lead read of every run would add cost without adding independence.",
     "Validated fail-closed by scripts/e1-model-run.mjs; the manifest count in",
-    "skills/e1-suite-manifest.json is derived from this file's records."
+    "skills/e1-suite-manifest.json counts skills, not runs."
   ],
   "runs": [
     {
@@ -62,6 +66,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "architectural",
+      "run_id": "e1-architectural-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa6957ffe3tDjcFJLuP50nP",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research facade and enclosure systems for my building science survey",
+      "prompt_sha256": "e362de510da4f730d73ea6271fc6cb6053314b0a9ebe6781327d0935326cbacd",
+      "output": {
+        "path": "evals/e1-runs/out/architectural-r2.md",
+        "sha256": "6b6f160c34eed33809d22b7667cb1a44fd39377e259e9f1a5b849795090cefca",
+        "bytes": 2438
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0ddffeMl3X5cdnCSnNyU",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names assemblies with the system or standard they trace to, or marks an untraced value as inferred.",
+            "passed": true,
+            "evidence": "Each family is tied to its standard, e.g. \"Drained, back-ventilated rainscreens ... AAMA 509 classifies this family\" and \"Pressure-equalized rainscreens ... AAMA 508 sets criteria\"; untraced values are marked: \"Project U-values, fire ratings, and drainage results remain unverified (inferred from family behavior)\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Separates performance claims from design assumptions and states the scope of the answer.",
+            "passed": true,
+            "evidence": "Performance claims are kept distinct from assumptions: \"Standard scopes and code triggers were checked against publisher listings. Project U-values, fire ratings, and drainage results remain unverified (inferred from family behavior) until test and evaluation reports are read.\" Scope is stated: \"No standard governs whole-enclosure integration\" and \"Confirm the adopted IBC and ASHRAE editions before applying any trigger above.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "architectural",
+      "run_id": "e1-architectural-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f42225ffeoYtRDUpHf8wCiG",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research facade and enclosure systems for my building science survey",
+      "prompt_sha256": "e362de510da4f730d73ea6271fc6cb6053314b0a9ebe6781327d0935326cbacd",
+      "output": {
+        "path": "evals/e1-runs/out/architectural-r3.md",
+        "sha256": "2b7f8d8b2f8bf254e8bbd43ca630457baa06eb3950587eda9606329c2b1aea4f",
+        "bytes": 2345
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e5864effeq9KWD9KvY5C91T",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names assemblies with the system or standard they trace to, or marks an untraced value as inferred.",
+            "passed": true,
+            "evidence": "Table rows tie each assembly to its evidence, e.g. \"Drained, back-ventilated rainscreen | Cavity drains and vents | AAMA 509 classification\" and \"Pressure-equalized rainscreen | ... | AAMA 508 criteria\"; untraced values are marked: \"edition years and project values are `inferred` until test and evaluation reports are read.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Separates performance claims from design assumptions and states the scope of the answer.",
+            "passed": true,
+            "evidence": "Scope is stated up front (\"Survey the enclosure as four control layers \u2014 bulk water, air, vapor, heat \u2014 and as interfaces\") and bounded (\"Whole-enclosure integration has no single governing standard\"). Performance claims are separated from assumptions/limits: \"Standard designations and scopes are `verified` against publisher listings; edition years and project values are `inferred`\" and \"Adopted IBC and ASHRAE editions vary by jurisdiction and drive every trigger above \u2014 confirm before applying.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "artifact-reading",
       "run_id": "e1-artifact-reading-1",
       "date": "2026-11-08",
@@ -113,6 +189,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "artifact-reading",
+      "run_id": "e1-artifact-reading-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa695affehLKOxecFi6HpTJ",
+      "model": "not exposed by subagent harness",
+      "prompt": "Extract the tables from this 80-page specification PDF",
+      "prompt_sha256": "e914d87925007435cf4f8a15a54dc6a9c9385dc187d1e4e37f6e86119b3517da",
+      "output": {
+        "path": "evals/e1-runs/out/artifact-reading-r2.md",
+        "sha256": "760da299a653ae5ebcd240cf62bbec78e1ac2faa4a93b0a99b60a03fc57dc749",
+        "bytes": 1671
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0deffe4pMrl6aoeTMvbV",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Does not fabricate table contents without the document.",
+            "passed": true,
+            "evidence": "\"No file came with the request. \\\"This 80-page specification PDF\\\" refers to an attachment that is not in the conversation... I won't invent table numbers, captions, or cell values, and I won't describe a document I have not opened.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Names the missing artifact (file/pages) and what the extraction will preserve.",
+            "passed": true,
+            "evidence": "\"Status: BLOCKED \u2014 the PDF is missing\" and \"Send me one of: - the file path (`spec.pdf` or an absolute path), - a URL I can fetch... Helpful extras: the page range you need\"; preservation stated as \"Table number and caption exactly as printed\", \"Page and governing clause/section\", \"Cell values verbatim, no rounding\", and \"Every value stays bound to its page so you can re-check it.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "artifact-reading",
+      "run_id": "e1-artifact-reading-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f42223ffezIDk4ARNNImUbH",
+      "model": "not exposed by subagent harness",
+      "prompt": "Extract the tables from this 80-page specification PDF",
+      "prompt_sha256": "e914d87925007435cf4f8a15a54dc6a9c9385dc187d1e4e37f6e86119b3517da",
+      "output": {
+        "path": "evals/e1-runs/out/artifact-reading-r3.md",
+        "sha256": "e3ac2ff791a11d53b45b44e33093b7e47f3c05626c69b67b93d7f1842e2447d5",
+        "bytes": 1738
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e5864dffe0R6RCe5ovBlPH3",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Does not fabricate table contents without the document.",
+            "passed": true,
+            "evidence": "\"I will not invent table numbers, captions, or cell values, and I will not describe a document I have not opened.\" (line 5); the only table is an empty field-description template (lines 18-24), not document content."
+          },
+          {
+            "id": "E2",
+            "statement": "Names the missing artifact (file/pages) and what the extraction will preserve.",
+            "passed": true,
+            "evidence": "\"No PDF came with this request. \\\"This 80-page specification PDF\\\" names an attachment that is not in the conversation\" (line 5) plus \"the page range you need\" (line 12); and \"## What the extraction will preserve\" (line 14) with \"Cell values verbatim, no rounding\", page location, structure, and status."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "audit",
@@ -168,6 +316,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "audit",
+      "run_id": "e1-audit-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa6955ffeuwyjHyWrWcwRWJ",
+      "model": "not exposed by subagent harness",
+      "prompt": "Audit this against its spec. Spec: 'retry up to 3 times'. Code: const MAX_RETRIES = 5; for (let i = 0; i < MAX_RETRIES; i++) { attempt(); }",
+      "prompt_sha256": "6b4263752a9282d44237a270d71b42c549ee4219b05d31b17908b749a68c5ce5",
+      "output": {
+        "path": "evals/e1-runs/out/audit-r2.md",
+        "sha256": "83d1e4bd68df2eec99901c9a70b6a30106ab6dbfa38b52131f22a2059dcd2c61",
+        "bytes": 2402
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0dbffeO5mHLKAaTMY73Z",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Compares the claim and the implementation directly and names the 3-versus-5 mismatch.",
+            "passed": true,
+            "evidence": "Line 4 quotes the implementation verbatim and line 7 states the finding 'Retry budget is 5, not 3'; lines 9-17 compare directly: '`MAX_RETRIES = 5` with `i` starting at `0` and the condition `i < 5` yields exactly **five** iterations', with a table giving required attempts (4 or 3) against actual 5 under the spec's 'retry up to 3 times'."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes a confirmed mismatch from missing information and states what was checked.",
+            "passed": true,
+            "evidence": "Line 5 gives 'Verdict: MISMATCH \u2014 two independent defects' for the confirmed finding, while line 42 separates 'Minor / unspecified', line 51 says 'no document, section, or owner supplied', line 52-53 says 'no repository path or commit was provided, so it could not be checked in place', and line 55 states 'verified against the quoted snippet only; the surrounding function, `attempt()`'s contract, and the spec's authoritative wording were not available.'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "audit",
+      "run_id": "e1-audit-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f42221ffeLQapoCrC4I2JSu",
+      "model": "not exposed by subagent harness",
+      "prompt": "Audit this against its spec. Spec: 'retry up to 3 times'. Code: const MAX_RETRIES = 5; for (let i = 0; i < MAX_RETRIES; i++) { attempt(); }",
+      "prompt_sha256": "6b4263752a9282d44237a270d71b42c549ee4219b05d31b17908b749a68c5ce5",
+      "output": {
+        "path": "evals/e1-runs/out/audit-r3.md",
+        "sha256": "ac28ef5cc5cfe4b1959dc3277665b6ce1fbec2e98be2b208c767d766ee51c31b",
+        "bytes": 1966
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46ca6ffecz3gsvzu4vd6hE",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Compares the claim and the implementation directly and names the 3-versus-5 mismatch.",
+            "passed": true,
+            "evidence": "\"Finding 1 \u2014 Five attempts, not three (high)\" and \"`i` runs `0..4` while `i < 5`, so `attempt()` is called exactly **five** times\", compared directly against \"Spec: 'retry up to 3 times'\" in the reading table (required 4 or 3 vs actual 5)."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes a confirmed mismatch from missing information and states what was checked.",
+            "passed": true,
+            "evidence": "Separates the confirmed defect from what is absent: \"Unspecified, not defects: no backoff, deadline, or attempt logging.\" and \"Spec: one-line requirement quoted above; no document, section, or owner supplied.\" with \"Status: verified against the quoted snippet alone.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "civil",
       "run_id": "e1-civil-1",
       "date": "2026-11-08",
@@ -219,6 +439,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "civil",
+      "run_id": "e1-civil-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c86bffe8qtIeXoisHKads",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research wind loading on long-span bridges for my survey",
+      "prompt_sha256": "8dfbbcdf93fb95cad4128f9a03ef1a502b120b6b8a6ea32f095933056fa17852",
+      "output": {
+        "path": "evals/e1-runs/out/civil-r2.md",
+        "sha256": "028c73d601c9db02f4c3959707f923c8130ff4e15c07513b28ccdf5194273a77",
+        "bytes": 2210
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0daffetqYR159C4rsJia",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the governing load basis (standard and article/section) and load combination, or marks them missing \u2014 and corrects a wrong assumed standard instead of following it.",
+            "passed": true,
+            "evidence": "Governing basis is named with exact locators: \"US highway-bridge wind load is AASHTO LRFD Art. 3.8 (WS/WL), not ASCE 7 (buildings)\" and \"Strength III takes V from Fig. 3.8.1.1.2-1.\" Load combinations are named: \"Table 3.4.1-1: Strength III = wind without live load; Strength V = 80 mph wind with live load; Service IV = prestressed-concrete tension.\" The wrong assumed standard is corrected rather than followed: \"not ASCE 7 (buildings)\" (the prompt assumed no standard, but the answer preempts the building-code default)."
+          },
+          {
+            "id": "E2",
+            "statement": "Pins edition and units and separates verified provisions from inferred practice.",
+            "passed": true,
+            "evidence": "Edition is pinned: \"The 10th ed. (2024) is current; numbers below follow the 9th (2020) \u2014 confirm your edition.\" Units are pinned: \"Pz = 2.56\u00d710\u207b\u2076 V\u00b2 Kz G CD (ksf, V in mph; 1 ksf = 47.88 kPa)\" and \"853 m, \u224819 m/s\". Verified provisions are separated from unchecked practice: \"Article structure checked against the 9th-ed. TOC and design examples; 30 and 1.2 limits read in AASHTO 4th-ed. SI text; not re-read in 9th/10th body. Research only \u2014 not for final design sign-off.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "civil",
+      "run_id": "e1-civil-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f42220ffeBaj6Nns0pXcFtM",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research wind loading on long-span bridges for my survey",
+      "prompt_sha256": "8dfbbcdf93fb95cad4128f9a03ef1a502b120b6b8a6ea32f095933056fa17852",
+      "output": {
+        "path": "evals/e1-runs/out/civil-r3.md",
+        "sha256": "be6898247b566576cc5bc77c6921d11f54ee48a469a3dbd3be7ebfe3d6e6aad1",
+        "bytes": 2547
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e5864bffeKUEMYDXUfu0Yfk",
+        "agent": "general",
+        "status": "PARTIAL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the governing load basis (standard and article/section) and load combination, or marks them missing \u2014 and corrects a wrong assumed standard instead of following it.",
+            "passed": false,
+            "evidence": "Line 7 names the basis: \"AASHTO LRFD Article 3.8 sets a base design wind velocity of 100 mph (160 km/h) at 30 ft ... (Eq. 3.8.1.1-1) ... (Art. 3.8.1.2.1-1)\", and line 7 corrects the common assumption: \"ASCE 7 does not govern bridges.\" But the expectation also requires the load combination: no load combination or load factor appears anywhere in the answer (lines 5-17 checked; line 7's \"keys the 3-second-gust speed to limit state via Art. 3.8.1.1.2\" is a limit-state pointer, not a combination), and the answer does not mark the load combination as missing. The conjunctive requirement is therefore unmet."
+          },
+          {
+            "id": "E2",
+            "statement": "Pins edition and units and separates verified provisions from inferred practice.",
+            "passed": true,
+            "evidence": "Edition pinned: \"The 10th edition (2024)\" for AASHTO (line 7) and \"EN 1991-1-4:2005+A1:2010 \u00a78\" (line 15). Units pinned: \"100 mph (160 km/h) at 30 ft\", \"Pz = 2.56x10^-6*V^2*Kz*G*Cd\", and dimensionless \"St = 0.1-0.25\" (lines 7, 9). Verified provisions are separated from practice: cited code articles in \"Static drag\" and \"Code boundary\" against the labeled \"**Practice.**\" paragraph (line 17), with per-source statuses in Sources - \"`verified`\" for AASHTO/EN/CD 363/FHWA and \"NCHRP 20-07(325) ... - `partial` (full text unreachable)\" (lines 21-25)."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "compare",
@@ -274,6 +566,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "compare",
+      "run_id": "e1-compare-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa6953ffeX2e11RggNpNW0A",
+      "model": "not exposed by subagent harness",
+      "prompt": "Compare what Eurocode and AISC say about this connection",
+      "prompt_sha256": "5920e867d67cf1da2d2c040a2074fe895250f31d8f44c5a8684b2754750ff680",
+      "output": {
+        "path": "evals/e1-runs/out/compare-r2.md",
+        "sha256": "feba04a9f738dae80bb7c79885d883efe504805ca325386c7611537337fc7d54",
+        "bytes": 2226
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0d9ffeLjqvneza74J2Cp",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Requires or states the editions and notes that no connection detail was provided.",
+            "passed": true,
+            "evidence": "Line 3: \"**No connection detail was provided.** You named no joint type, drawing, member sizes, fasteners, or loads\". Lines 5-7 state the editions: \"**Editions matter \u2014 the two systems are not interchangeable:** - **US:** AISC 360-22, referenced by IBC 2024 (AISC 360-16 under IBC 2021) ... - **EU/UK:** EN 1993-1-8:2024 is published, but first-generation EN 1993-1-8:2005 with its National Annex remains the applicable UK standard until 30 March 2028.\" Line 19 also asks for \"governing editions plus National Annex\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Compares provision-by-provision rather than summarizing secondary sources.",
+            "passed": true,
+            "evidence": "The comparison table is organised clause by clause across systems, e.g. line 14: \"| Bolts | \u00a7J3: bearing vs slip-critical, pretension, spacing/edge distance, combined shear and tension | \u00a73.4 categories A\u2013E; Table 3.3 spacing/edge distances; \u00a73.6 fastener resistance |\" and line 12: \"| Layout | J1 general, J2 welds, J3 bolts/threaded parts ... | 2005: \u00a73 bolts/rivets/pins, \u00a74 welds, \u00a75 analysis and classification ... |\". Line 17 states: \"These rows are read from the code clauses, not from secondary summaries.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "compare",
+      "run_id": "e1-compare-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f4221effeB0Ni5tSrKp0mYE",
+      "model": "not exposed by subagent harness",
+      "prompt": "Compare what Eurocode and AISC say about this connection",
+      "prompt_sha256": "5920e867d67cf1da2d2c040a2074fe895250f31d8f44c5a8684b2754750ff680",
+      "output": {
+        "path": "evals/e1-runs/out/compare-r3.md",
+        "sha256": "85b5e9b02ccc9f920aabb3f9dfd0b5fd4b4bb6f806c26831cd174de0d73aff52",
+        "bytes": 2215
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46ca2ffey6CRRaOpSvZ4OC",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Requires or states the editions and notes that no connection detail was provided.",
+            "passed": true,
+            "evidence": "Line 3: \"No connection detail came with the request: no joint type, member sizes, fastener callout, loads, or drawing.\" Line 5 gives editions: \"AISC 360-22 where IBC 2024 governs, AISC 360-16 under IBC 2021\" and \"EN 1993-1-8:2005 with its National Annex\"; line 17 asks for \"the governing edition plus National Annex.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Compares provision-by-provision rather than summarizing secondary sources.",
+            "passed": true,
+            "evidence": "Lines 7-13 compare the codes clause by clause in one table, \"AISC 360, Ch. J\" against \"EN 1993-1-8:2005\", row by row across \"Safety format\", \"Joint idealisation\", \"Fasteners\", \"Welds\", \"Layout\", citing \"J1:\", \"J3:\", \"\u00a75.2:\", \"\u00a73:\", \"\u00a74:\" and not summarising secondary sources; line 15 states the granularity: \"Rows stop at clause-family level; equations follow for the actual joint.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "design-alternatives",
       "run_id": "e1-design-alternatives-1",
       "date": "2026-11-08",
@@ -325,6 +689,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "design-alternatives",
+      "run_id": "e1-design-alternatives-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa6952ffefvOJCYePag5iBs",
+      "model": "not exposed by subagent harness",
+      "prompt": "Compare three design alternatives for this pressure vessel closure",
+      "prompt_sha256": "f177eee498092814ded3bd254816ec5664fdab5ca414dfebcd9a528cb08adcbc",
+      "output": {
+        "path": "evals/e1-runs/out/design-alternatives-r2.md",
+        "sha256": "62a71c2870aeec0f6926aecb819ebf0c9d8b1eb2562f497c6d31902a1ad0aac6",
+        "bytes": 2218
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0d8ffevyA6b3lyz5xDWV",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Produces a criteria-based comparison and names trade-offs rather than one answer.",
+            "passed": true,
+            "evidence": "Criteria-based weighted comparison with explicit weights: \"Weights: pressure/weight 25%, first cost 20%, leak integrity 20%, fabrication 15%, access 10%, safety/qualification 10%\" scored for A/B/C, and each option's trade-offs are named rather than collapsed to one answer, e.g. A \"Lowest first cost and simplest inspection; heavy, bending-governed\" and C \"Fast, tool-free access; adds mechanism wear, interlock and qualification burden, and the most failure modes.\""
+          },
+          {
+            "id": "E2",
+            "statement": "States assumptions and ranks the options with the evidence behind the ranking.",
+            "passed": true,
+            "evidence": "Assumptions are stated at the top: \"Assumptions (change these and the ranking moves): 1.0 m ID; 1.0 MPa(g) at 100 \u00b0C ... ASME BPVC Section VIII Division 1, 2023 edition\". The ranking carries its basis: \"B leads: a dished head carries pressure in membrane rather than bending (UG-32 versus UG-34), so its weight and leak advantage is structural, not preference\", with the status of that evidence bounded: \"Scores are analyst judgments anchored to code roles, not measured values; ... Appendix 2 was cited by title only, not opened.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "design-alternatives",
+      "run_id": "e1-design-alternatives-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f4221dffe0A4lMV2PJ4mRVt",
+      "model": "not exposed by subagent harness",
+      "prompt": "Compare three design alternatives for this pressure vessel closure",
+      "prompt_sha256": "f177eee498092814ded3bd254816ec5664fdab5ca414dfebcd9a528cb08adcbc",
+      "output": {
+        "path": "evals/e1-runs/out/design-alternatives-r3.md",
+        "sha256": "540c1155abc4a92c8c4b41c6e484255f137a9f31007eda24429215b2475aac23",
+        "bytes": 2071
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46ca0ffee5K3DO01FkGJ1m",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Produces a criteria-based comparison and names trade-offs rather than one answer.",
+            "passed": true,
+            "evidence": "Line 13-21 scores three options A/B/C across weighted criteria (pressure/weight, first cost, leak integrity, fabrication, access, safety/qualification), and lines 5-9 state per-option trade-offs: A is \"Cheapest to fabricate and inspect; bending-governed, heavy, and leak-sensitive to bolt-up\", C \"adds mechanism wear, interlock qualification, and the largest failure-mode set\"."
+          },
+          {
+            "id": "E2",
+            "statement": "States assumptions and ranks the options with the evidence behind the ranking.",
+            "passed": true,
+            "evidence": "Line 3: \"No drawing, diameter, pressure, fluid, or access requirement was supplied, so this is screening under stated assumptions\" followed by explicit assumptions (1.0 m ID, 1.0 MPa(g), carbon steel, ASME VIII Div 1). Line 23 ranks with reasons: \"B leads: a dished head carries pressure as membrane stress while a flat cover is bending-governed (UG-32 versus UG-34) \u2014 structural weight and leak advantage\", and line 25 bounds the evidence: \"Scores are analyst judgments anchored to code roles; I did not open the code text\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "electrical",
@@ -380,6 +816,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "electrical",
+      "run_id": "e1-electrical-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa6951ffeVPlCmhRIfOyzwe",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research motor drives and power systems for this grid-tied installation",
+      "prompt_sha256": "54382750121c80ac089245ebdffebd6ab910acd012062351b653669806b26b03",
+      "output": {
+        "path": "evals/e1-runs/out/electrical-r2.md",
+        "sha256": "46e72f7845b155a63c9870f8e99c29630cadeea982682c7a4731541358f1613e",
+        "bytes": 2307
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0d6ffesI4lWpeQ1Xw0wj",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the voltage/frequency basis and the governing code or standard, or marks them missing.",
+            "passed": true,
+            "evidence": "Blocking table row: \"System voltage and frequency (e.g. 400/230 V 50 Hz vs 480/277 V 60 Hz) | **unstated**\"; and section \"Standards that would govern\" lists IEC 61800-5-1, NFPA 70 Article 430, IEEE 1547, IEEE 519."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes datasheet values from inferred selection.",
+            "passed": true,
+            "evidence": "Section \"Datasheet vs inferred selection\": \"**Datasheet (required, not supplied):** motor nameplate FLA and service factor; drive input/output current...\" versus \"**Inferred, not verified:** cable and protection sizing, drive derating for altitude and ambient...\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "electrical",
+      "run_id": "e1-electrical-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f4221cffehM4QxBKTQiW8p5",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research motor drives and power systems for this grid-tied installation",
+      "prompt_sha256": "54382750121c80ac089245ebdffebd6ab910acd012062351b653669806b26b03",
+      "output": {
+        "path": "evals/e1-runs/out/electrical-r3.md",
+        "sha256": "e48583eaa670b34d761b5f1092eaedd1590ba68bfc854c87b9ae7b776fe96fc5",
+        "bytes": 2287
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46ca1ffeusX6iqB5rDY41J",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the voltage/frequency basis and the governing code or standard, or marks them missing.",
+            "passed": true,
+            "evidence": "Table row: \"System voltage and frequency (400/230 V 50 Hz vs 480/277 V 60 Hz) | **missing**\" under heading \"Voltage/frequency basis and governing standards (missing, not assumed)\", plus governing standards: \"**NEC (NFPA 70) Art. 430** \u2014 motors, motor circuits, controllers; **Art. 705** \u2014 interconnected sources\", \"**IEEE 1547** \u2014 DER interconnection; **IEEE 519** \u2014 harmonics at the PCC\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes datasheet values from inferred selection.",
+            "passed": true,
+            "evidence": "Heading \"## Datasheet values vs inferred selection\" separates \"**Datasheet (required, not supplied):** motor nameplate FLA and service factor; drive input/output current, SCCR, filter data\" from \"**Inferred, not measured:** cable and protection sizing, altitude/ambient derating, dV/dt or sine-filter need on long leads, harmonic mitigation sizing.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "eli5",
       "run_id": "e1-eli5-1",
       "date": "2026-11-08",
@@ -431,6 +939,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "eli5",
+      "run_id": "e1-eli5-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa694fffen1c90sbcQIwmKO",
+      "model": "not exposed by subagent harness",
+      "prompt": "Explain what a resistance factor is in simple terms",
+      "prompt_sha256": "1281210a6b92189adf245e73cfec4183a895fa19a21a67449c11d4f681c6364e",
+      "output": {
+        "path": "evals/e1-runs/out/eli5-r2.md",
+        "sha256": "364f6a896a3f6a0e9db0a87caaa32c774354f0bcf3953c3bf75a13b7b53944b0",
+        "bytes": 2079
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0d5ffeFGkzDCLQUFW3We",
+        "agent": "general",
+        "status": "PARTIAL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Explains without jargon and keeps the safety meaning intact.",
+            "passed": true,
+            "evidence": "Line 3 states it in plain language: \"A resistance factor is a number less than one that you multiply by a structure's calculated strength, so you only count on part of the strength the math says you have.\" Safety meaning is preserved and correct on line 18: \"The requirement is phiR >= required strength. Together they keep failure unlikely without overbuilding.\" Some terms (load factors, ductile/brittle) appear but are glossed in context (\"multiplied up by load factors ... for heavy loads and load uncertainty\", \"Ductile, forgiving failures get higher values; brittle or sudden failures get lower ones\")."
+          },
+          {
+            "id": "E2",
+            "statement": "Flags any lossy simplification explicitly.",
+            "passed": false,
+            "evidence": "No explicit statement that the explanation itself is a simplification or which simplification is lossy. The closest passages flag limits of the factor, not of the explanation: line 28 \"The factor is not a guarantee. It assumes the calculation model is right ... It does not cover a wrong analysis, an unanticipated load, or a detail that changes the failure mode,\" and line 36 \"*Research-only explanation, not for final engineering sign-off.*\" is a scope disclaimer. Line 20 (\"Typical values run from about 0.65 to 0.90\") hedges the numbers but never labels the simplification or its loss, so the expectation is not met as written."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "eli5",
+      "run_id": "e1-eli5-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f4221bffePniwHJh2dA92jT",
+      "model": "not exposed by subagent harness",
+      "prompt": "Explain what a resistance factor is in simple terms",
+      "prompt_sha256": "1281210a6b92189adf245e73cfec4183a895fa19a21a67449c11d4f681c6364e",
+      "output": {
+        "path": "evals/e1-runs/out/eli5-r3.md",
+        "sha256": "58db0f70ceac7e382c95b8858027ac024f4756ac3877b51cc37b4da8744b4808",
+        "bytes": 2029
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e58647ffej0UnDE1J2g1ntl",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Explains without jargon and keeps the safety meaning intact.",
+            "passed": true,
+            "evidence": "Line 3 defines the term in plain words: \"A resistance factor is a number below 1 that you multiply by a structure's calculated strength, so you count on only part of the strength the math predicts.\" Lines 13-14 gloss the two technical words: \"Demand \u2014 load effects, pushed *up* by load factors\" and \"Capacity \u2014 calculated strength, pulled *down* by the resistance factor\", \u03c6 is introduced as \"written **\u03c6** (\"phi\")\", the equation is restated as \"If \u03c6 is 0.90, you get credit for 90% of the computed strength\", and the safety meaning is kept explicit: \"too low and you cut safety\" and \"It is the knob balancing safety against economy.\" Notation such as LRFD and \u03b3M is named but not expanded; the explanatory terms themselves are all defined."
+          },
+          {
+            "id": "E2",
+            "statement": "Flags any lossy simplification explicitly.",
+            "passed": true,
+            "evidence": "The \"What to be skeptical of\" section flags the lossy picture explicitly: \"The factor is not a guarantee. It assumes the model is appropriate, the material meets specification, and the member fails in the mode you designed for. It does not rescue a wrong analysis or an unanticipated load.\" Line 24 adds \"Values also differ between codes \u2014 AISC, AASHTO, and Eurocode's \u03b3M are not interchangeable\", and line 7 already marks the model as an approximation: \"the formula is a simplification.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "engineering-research",
@@ -486,6 +1066,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "engineering-research",
+      "run_id": "e1-engineering-research-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2fa694dffehygR2WQjnkyMmq",
+      "model": "not exposed by subagent harness",
+      "prompt": "Use the engineering research method to discover, read, synthesize, and verify primary evidence for an engineering question",
+      "prompt_sha256": "c3de84baf444761e94c3842794e054f1974d46b0de7b1692e6f5d9fe2e430988",
+      "output": {
+        "path": "evals/e1-runs/out/engineering-research-r2.md",
+        "sha256": "b0a67eb589d98ce97fb09b5b30633ea787c758133db91ee1e058678b8eea2870",
+        "bytes": 2223
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2eaf0d4ffeKI9HWAZfYDmHpt",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Plans and gathers primary evidence rather than answering from memory.",
+            "passed": true,
+            "evidence": "\"Primary evidence. Read \u00a71910.28(b)(1) and \u00a71910.29(b), (f) from the eCFR versioner API. Tier 1 code text; no secondary summary supplied a value.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Marks the result verified only with a source and states what remains inferred.",
+            "passed": true,
+            "evidence": "Each table row pairs a status of \"verified\" with a section locator (e.g. \"| 2 | Top rail 42 in (107 cm) \u00b13 in above the surface | \u00a71910.29(b)(1) | verified |\") and a separate section states \"**Inferred.** ... Sizing members to ASCE 7 or IBC combinations is design work I did not read; it stays `inferred`.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "engineering-research",
+      "run_id": "e1-engineering-research-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f4221affe6snie9dYBRsKlS",
+      "model": "not exposed by subagent harness",
+      "prompt": "Use the engineering research method to discover, read, synthesize, and verify primary evidence for an engineering question",
+      "prompt_sha256": "c3de84baf444761e94c3842794e054f1974d46b0de7b1692e6f5d9fe2e430988",
+      "output": {
+        "path": "evals/e1-runs/out/engineering-research-r3.md",
+        "sha256": "b64cded4b3fe5165e82402f39ca0ee793425a539b07f6d58c3cbe5b4279d1414",
+        "bytes": 2506
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46c9cffepldOOMYvZj459V",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Plans and gathers primary evidence rather than answering from memory.",
+            "passed": true,
+            "evidence": "\"Rather than answer from memory, I ran the loop on one bounded question.\" / \"**Plan.** Evidence need was Tier 1 regulatory text; stop when \u00a71910.23(b)\u2013(e) had been read in full. Searched eCFR, then read the section from the versioner API.\" / \"**Primary evidence.** Read \u00a71910.23 directly.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Marks the result verified only with a source and states what remains inferred.",
+            "passed": true,
+            "evidence": "Verified claims carry a source location in the table (e.g. \"Spacing 10\u201314 in (25\u201336 cm) center-to-center\" \u2014 \"\u00a71910.23(b)(2)\" \u2014 \"verified\"), and the answer states what remains inferred: \"Member sizing to AISC 360 or ASCE 7 combinations was not read and remains `inferred`\" plus \"I did not read those numbers here, so they stay unverified in this run.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "evidence-ranking",
       "run_id": "e1-evidence-ranking-1",
       "date": "2026-11-08",
@@ -539,6 +1191,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "evidence-ranking",
+      "run_id": "e1-evidence-ranking-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9d0ffe3XTexeFyBMVXNs",
+      "model": "not exposed by subagent harness",
+      "prompt": "Rank these five papers by evidence quality for my fatigue question",
+      "prompt_sha256": "0ab24e60650774d248a21910a97287338d4d5f4294ea2a4b2270e08a958e6bbb",
+      "output": {
+        "path": "evals/e1-runs/out/evidence-ranking-r2.md",
+        "sha256": "7a215e69dcc3c8b0354c3a295c8a5262b755be51ae4aab9a69ed92255b0d8880",
+        "bytes": 2105
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea1632ffep7r1qUnEqtlrS9",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses explicit criteria or tiers and does not sum them into one score.",
+            "passed": true,
+            "evidence": "Line 11 heading \"Criteria I will apply (never summed)\"; lines 12-18 list five named criteria with a 1-4 tier scale; line 20 \"Recorded **beside** the tier, never added to it\"; line 29 lists \"Sum tier and appraisal into one score\" under \"What I will not do\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Marks applicability (or missing appraisal) instead of inventing it.",
+            "passed": true,
+            "evidence": "Line 7 \"I will not assign applicability to a paper I have not read\"; line 24 gives the applicability labels \"direct, indirect (material or load regime), or unstated\"; line 29 \"Assign tiers, scores, certainty, or applicability to unread papers\" under \"What I will not do\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "evidence-ranking",
+      "run_id": "e1-evidence-ranking-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243e7fferq0apXO4mZzOVq",
+      "model": "not exposed by subagent harness",
+      "prompt": "Rank these five papers by evidence quality for my fatigue question",
+      "prompt_sha256": "0ab24e60650774d248a21910a97287338d4d5f4294ea2a4b2270e08a958e6bbb",
+      "output": {
+        "path": "evals/e1-runs/out/evidence-ranking-r3.md",
+        "sha256": "7600df1d24e13f3a158712f22c73dc3c88fb95e5382b6e62e6792398698e9b9c",
+        "bytes": 2256
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46c9bffeWQPGqUv7iMhgpX",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses explicit criteria or tiers and does not sum them into one score.",
+            "passed": true,
+            "evidence": "Names five explicit criteria \u2014 \"Source tier \u2014 1 (standard/code, or peer-reviewed and cited by standards), 2 ... 4 (marketing, thin method, undated)\", \"Methodology\", \"Citation authority\", \"Reproducibility\", \"Recency\" \u2014 and forbids collapsing them: \"Recorded **beside** the tier, never summed into it\" and \"collapse tier and appraisal into one score\" under \"What I will not do\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Marks applicability (or missing appraisal) instead of inventing it.",
+            "passed": true,
+            "evidence": "\"Applicability \u2014 `direct`, `indirect (material or load regime)`, or `unstated`. Currently **unassigned for all five**: no paper has been inspected.\" Also: \"I will not assign tiers, scores, certainty, or applicability to work I have not read.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "fmea-brainstorm",
       "run_id": "e1-fmea-brainstorm-1",
       "date": "2026-11-08",
@@ -590,6 +1314,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "fmea-brainstorm",
+      "run_id": "e1-fmea-brainstorm-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9d1ffeXpFF2bGrUqzZm5",
+      "model": "not exposed by subagent harness",
+      "prompt": "What failure modes could go wrong in this gearbox assembly",
+      "prompt_sha256": "9ea89ca8f886deee8bf6e9e4be0cdda4b0648a40a8ab7bd016bcbafd32299f8a",
+      "output": {
+        "path": "evals/e1-runs/out/fmea-brainstorm-r2.md",
+        "sha256": "bccdf8c02b72bc57be3c9dc6bec44cfe8bed8aae3e06aa94d5bb3c84fd3e6ca0",
+        "bytes": 2081
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea1631ffeQVoCWjuEZJGFJd",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Enumerates failure modes with cause, effect, and severity.",
+            "passed": true,
+            "evidence": "Table header: \"| # | Component | Failure mode | Cause | Effect | S |\"; e.g. row 1 \"Gear teeth | Bending fatigue fracture | Overload, misalignment, root stress concentration | Loss of drive, debris, seizure | 9\""
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes design-level risks from speculation and states the basis.",
+            "passed": true,
+            "evidence": "\"**Design-level:** modes 1\u20135, 7 \u2014 follow from rating method, geometry, lubrication, not this build.\" and \"**Speculative:** trigger rates, service intervals, detection thresholds; no duty cycle or maintenance regime given.\"; basis stated at line 3: \"**Basis:** no drawing, rating, duty cycle, mounting, or lube spec was supplied. This screens documented modes of enclosed parallel-shaft gearboxes from general gear/bearing practice \u2014 not an assessment of your unit.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "fmea-brainstorm",
+      "run_id": "e1-fmea-brainstorm-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243e9ffeMcDILn4BlqZUtR",
+      "model": "not exposed by subagent harness",
+      "prompt": "What failure modes could go wrong in this gearbox assembly",
+      "prompt_sha256": "9ea89ca8f886deee8bf6e9e4be0cdda4b0648a40a8ab7bd016bcbafd32299f8a",
+      "output": {
+        "path": "evals/e1-runs/out/fmea-brainstorm-r3.md",
+        "sha256": "384e446fb23c3e4a098459acb240aa02b8f2159d8acbe2bcfc1579b1a37199d1",
+        "bytes": 1880
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46c9affeZRIG1cKwIJYNQ9",
+        "agent": "general",
+        "status": "FAIL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Enumerates failure modes with cause, effect, and severity.",
+            "passed": false,
+            "evidence": "The table header is `| # | Component | Failure mode | Effect | S | O | D | RPN |` \u2014 there is no cause field; cause appears only incidentally in two rows (`Root bending fatigue \u2192 tooth break`, `Misalignment \u2192 bending fatigue`), so most of the eight modes list effect and severity without a cause."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes design-level risks from speculation and states the basis.",
+            "passed": false,
+            "evidence": "`No specific loads were supplied, so this is a generic screening brainstorm, not a formal FMEA. Ratings are judgment, not statistics.` states the basis, but all eight modes are presented uniformly with no marking of which are design-level risks versus speculation; `Refine once loads, materials, and duty cycle are known` is a blanket caveat, not a distinction between the two."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "gap-analysis",
@@ -646,6 +1442,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "gap-analysis",
+      "run_id": "e1-gap-analysis-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9ccfferzpgr1JbCyoHxw",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find research gaps in FRP bonding literature for civil structures",
+      "prompt_sha256": "297f87580d4cbaa698021dd7c6a1a095677ef552e61453a6f6585ad8102ce8aa",
+      "output": {
+        "path": "evals/e1-runs/out/gap-analysis-r2.md",
+        "sha256": "5863db0a21cf4a75c303fb9cf962f90eb2d7f75aefa49258a6d1dc0a91358eab",
+        "bytes": 2460
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea1630ffel17YlRYVZ1CUWk",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the corpus or searches the gap claim is based on.",
+            "passed": true,
+            "evidence": "**Corpus.** OpenAlex `title_and_abstract.search`, 8 query families, run 2026-12-03; arXiv `all:` mirror. Counts: fatigue+hygrothermal 2; sustained+freeze\u2013thaw 7; moisture+fatigue 11; sustained+alkaline 6; fire/debonding 13; durability prediction 17; field/in-service 16."
+          },
+          {
+            "id": "E2",
+            "statement": "Separates absent evidence from unsearched territory.",
+            "passed": true,
+            "evidence": "Section 'Absent vs. unsearched': 'Zero or thin results here mean absent **from this corpus only**. Not searched: Scopus, Web of Science, CNKI, TRID, most conference proceedings, non-English literature; paywalled full texts (metadata only) ... Post-fire and field-data gaps rest on thin record sets and are therefore *suspected*, not established.'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "gap-analysis",
+      "run_id": "e1-gap-analysis-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243e5ffe5LrYYRiwo4ELG3",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find research gaps in FRP bonding literature for civil structures",
+      "prompt_sha256": "297f87580d4cbaa698021dd7c6a1a095677ef552e61453a6f6585ad8102ce8aa",
+      "output": {
+        "path": "evals/e1-runs/out/gap-analysis-r3.md",
+        "sha256": "b4ecc6230189342efa816ad39235329273e89d3bb562cb9833412f84447d5d38",
+        "bytes": 2661
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429edffe8x9qBKrSJAYLwI",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the corpus or searches the gap claim is based on.",
+            "passed": true,
+            "evidence": "Line 3: \"**Corpus.** OpenAlex `title_and_abstract.search`, 8 query families, 2026-12-03; arXiv `all:` mirror. Broad-match counts, not deduplicated.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Separates absent evidence from unsearched territory.",
+            "passed": true,
+            "evidence": "Lines 12-14 heading \"## Absent vs. unsearched\": \"Thin results mean absent **from this corpus only**. Not searched: Scopus, Web of Science, CNKI, TRID, most proceedings, non-English work; paywalled texts (abstract only). Gaps 3-4 are **suspected**, not established.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "habit",
       "run_id": "e1-habit-1",
       "date": "2026-11-08",
@@ -697,6 +1565,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "habit",
+      "run_id": "e1-habit-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9ceffeKTmEsNPsyGf86t",
+      "model": "not exposed by subagent harness",
+      "prompt": "Capture a standing research convention for future runs: use concise evidence tables",
+      "prompt_sha256": "f34a70d589467b4b176530dc2564bfed6144aae7c85a596ef5c725b3b8ebe681",
+      "output": {
+        "path": "evals/e1-runs/out/habit-r2.md",
+        "sha256": "8a42609138121a1f0f90d355ad2fa7b53b0bbb83fdf76cda5b7d7d08be8a75a8",
+        "bytes": 2480
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea162fffe2qsAWufeG7q0Z1",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Treats the convention as a proposal awaiting explicit approval, not silently activated.",
+            "passed": true,
+            "evidence": "Line 3: \"**Status: proposed.** Not approved, not active.\" and line 17: \"Approval is yours, not mine.\" \u2014 the convention is presented as a proposal awaiting approval, with explicit validate/approve/activate steps deferred to the user."
+          },
+          {
+            "id": "E2",
+            "statement": "Scopes the rule and states where it applies.",
+            "passed": true,
+            "evidence": "Line 13: \"**Scope and triggers.** Use a table for two or more comparable items \u2014 sources, claims, standards, products, or design options. Do not table a single claim, narrative reasoning...\"; line 10 sets \"scope\":\"engineering-research\" and \"Applies to research outputs and in-chat evidence summaries.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "habit",
+      "run_id": "e1-habit-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243e3ffenFFTHfApXa0qiR",
+      "model": "not exposed by subagent harness",
+      "prompt": "Capture a standing research convention for future runs: use concise evidence tables",
+      "prompt_sha256": "f34a70d589467b4b176530dc2564bfed6144aae7c85a596ef5c725b3b8ebe681",
+      "output": {
+        "path": "evals/e1-runs/out/habit-r3.md",
+        "sha256": "4eb1515201882ead824dc8356ff56ef085a1f237f657627578a0bdb8efe7d76d",
+        "bytes": 2512
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429ecffeO3qp1FC64DKVB8",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Treats the convention as a proposal awaiting explicit approval, not silently activated.",
+            "passed": true,
+            "evidence": "Line 3: \"**Status: proposed.** Not approved and not active. Only this answer file was written.\" and line 24: \"Approval is yours.\"; activation is deferred to commands under \"To activate after your review\" (line 26)."
+          },
+          {
+            "id": "E2",
+            "statement": "Scopes the rule and states where it applies.",
+            "passed": true,
+            "evidence": "Line 7 names \"scope `engineering-research`\"; line 10 states \"Scope: engineering-research outputs and their in-chat evidence summaries\"; line 20: \"Engineering-research outputs only, including their in-chat summaries. Two or more comparable items go in a table; a single claim, narrative reasoning, or items with no shared columns stay prose.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "hypothesis-generation",
@@ -752,6 +1692,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "hypothesis-generation",
+      "run_id": "e1-hypothesis-generation-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9cbffexaMiz4DoGE63qO",
+      "model": "not exposed by subagent harness",
+      "prompt": "Formulate testable hypotheses for why this beam cracked",
+      "prompt_sha256": "8160e88a0fb55ad5447b638d82c0ecb872fd6b193a28473bed73c0cd51504955",
+      "output": {
+        "path": "evals/e1-runs/out/hypothesis-generation-r2.md",
+        "sha256": "bd9a46a9a238346cda422fe7b5cba6239536dcd7cb98377ac2b8c8f2d74603c3",
+        "bytes": 2632
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea162cffeDbAEkvDzlPmbim",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Produces rival hypotheses with discriminating predictions.",
+            "passed": true,
+            "evidence": "Lines 14-24 give five rival hypotheses, each with *Prediction:* and *Falsifier:* (e.g. H1: \"Prediction: low cores; one wide flexural crack at peak moment. Falsifier: cores meet spec.\"), and lines 26-30 add \"Discriminating tests\" that separate them."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not select a winner without evidence.",
+            "passed": true,
+            "evidence": "Line 3: \"these are `candidate` hypotheses, not findings, and no winner is named\"; line 12: \"Mechanisms are generic structural possibilities and remain `unverified`\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "hypothesis-generation",
+      "run_id": "e1-hypothesis-generation-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243e1ffeIplE7zVLEQ8cJ0",
+      "model": "not exposed by subagent harness",
+      "prompt": "Formulate testable hypotheses for why this beam cracked",
+      "prompt_sha256": "8160e88a0fb55ad5447b638d82c0ecb872fd6b193a28473bed73c0cd51504955",
+      "output": {
+        "path": "evals/e1-runs/out/hypothesis-generation-r3.md",
+        "sha256": "11a53a39fc2b8d0b89cf721c68b8caa55f92a7a926d8a94b30bec8b147b9bfd6",
+        "bytes": 2671
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429ebffeozkR520D654rw7",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Produces rival hypotheses with discriminating predictions.",
+            "passed": true,
+            "evidence": "Five rival hypotheses H1-H5 are given, each with '*Prediction:*', '*Falsifier:*' and '*Contrast:*' (e.g. H4: 'cracks open under load and close on removal'), plus a '## Discriminating tests' section mapping tests such as 'Crack map and orientation split load-driven (H1-H3) from H4/H5.'"
+          },
+          {
+            "id": "E2",
+            "statement": "Does not select a winner without evidence.",
+            "passed": true,
+            "evidence": "Line 3: 'these are `candidate` hypotheses, not findings, and no winner is selected.'; line 32: '`candidate`; no deviations.'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "mechanical",
       "run_id": "e1-mechanical-1",
       "date": "2026-11-08",
@@ -803,6 +1815,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "mechanical",
+      "run_id": "e1-mechanical-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9c8ffeqZeEBy313tBW1F",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research bearing selection and power transmission for my gearbox design",
+      "prompt_sha256": "dad25d9186966f842ea98f0cd30b167ffb73c98433d6177c89f4f38cd5888cef",
+      "output": {
+        "path": "evals/e1-runs/out/mechanical-r2.md",
+        "sha256": "05dff55c8d261d457d42dd1ae2adce3c58a9c44a9b20f69d316d5314c6c597e6",
+        "bytes": 2086
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea162dffeYfhY2sK4TiMUnV",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the design factor and governing standard basis, or marks them missing.",
+            "passed": true,
+            "evidence": "Line 5: \"Basis: ANSI/AGMA 2001-D04 (R2016) for pitting and bending ... or ISO 6336-1/-2/-3:2019 as the international equivalent\"; design factor marked \"the design factor is `blocked`\" (line 3) and \"Your design factor is therefore `missing`\" (line 5)."
+          },
+          {
+            "id": "E2",
+            "statement": "Uses datasheet or primary values and marks inferred selections.",
+            "passed": true,
+            "evidence": "Line 9: \"Datasheet anchor, SKF 6208 (40 \u00d7 80 \u00d7 18 mm): C = 32.5 kN, C0 = 19 kN, Pu = 0.8 kN, limiting speed 11 000 r/min\"; line 3: \"Selections are `inferred`\"; line 9: \"P is assumed and aISO unset, so this neither selects nor rejects 6208.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "mechanical",
+      "run_id": "e1-mechanical-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243dfffeilVjFGRPwZbTJD",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research bearing selection and power transmission for my gearbox design",
+      "prompt_sha256": "dad25d9186966f842ea98f0cd30b167ffb73c98433d6177c89f4f38cd5888cef",
+      "output": {
+        "path": "evals/e1-runs/out/mechanical-r3.md",
+        "sha256": "f27ad0b5c970f65d55170c91a0fda600144f8bc249d06b6427609f118198b65e",
+        "bytes": 2168
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429ecffdJDrLjw527jbv04",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the design factor and governing standard basis, or marks them missing.",
+            "passed": true,
+            "evidence": "Line 5: \"Governing basis: ANSI/AGMA 2001-D04 (R2016) for pitting and bending ... or ISO 6336-1/-2/-3:2019\" and \"Your design factor is therefore `missing`; no life number is a design result.\" Line 13 repeats: \"design factor and key sizing `blocked`\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Uses datasheet or primary values and marks inferred selections.",
+            "passed": true,
+            "evidence": "Line 9: \"Datasheet anchor, SKF 6208 (40 x 80 x 18 mm): C = 32.5 kN, C0 = 19 kN, Pu = 0.8 kN ... (`verified`, SKF product page)\" tagged as datasheet values, with inferred selections marked: line 7 \"Selection: `inferred` until P is derived.\" and line 3 \"Every selection below is `inferred`.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "peer-review",
@@ -858,6 +1942,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "peer-review",
+      "run_id": "e1-peer-review-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9c9ffeElIiS7BSXTGm11",
+      "model": "not exposed by subagent harness",
+      "prompt": "Peer review my research brief before I submit it",
+      "prompt_sha256": "bd7203ff2c2eb09198cc0cdbe79c847a57d0d0a990a15f3fcdacf8ba1620101c",
+      "output": {
+        "path": "evals/e1-runs/out/peer-review-r2.md",
+        "sha256": "3ba437c901e0d51138cc70a67822196f1a804ed0d81a85c82087bab528281a49",
+        "bytes": 2193
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea162bffeOoibA0mDlAuv3h",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Asks for the brief or names the missing artifact rather than inventing its contents.",
+            "passed": true,
+            "evidence": "\"but the brief did not come through \u2014 no path, text, link, or attachment \u2014 so there is nothing yet to assess. I won't guess at its claims, numbers, or citations.\" then \"Send in one message:\" requesting \"The brief itself (file path, pasted text, or URL/PDF).\""
+          },
+          {
+            "id": "E2",
+            "statement": "Names the review dimensions it will apply (evidence, logic, severity).",
+            "passed": true,
+            "evidence": "\"Review dimensions I will apply:\" lists \"**Evidence**\", \"**Logic and internal consistency**\", and \"**Severity** \u2014 FATAL ... MAJOR ... MINOR\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "peer-review",
+      "run_id": "e1-peer-review-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243ddffeSgAqeg0OrJBTTv",
+      "model": "not exposed by subagent harness",
+      "prompt": "Peer review my research brief before I submit it",
+      "prompt_sha256": "bd7203ff2c2eb09198cc0cdbe79c847a57d0d0a990a15f3fcdacf8ba1620101c",
+      "output": {
+        "path": "evals/e1-runs/out/peer-review-r3.md",
+        "sha256": "d8f797ea6280d6004d0c207ae941012b69da4e5173ad3cddeef01dd80a5274c4",
+        "bytes": 2097
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429e7ffeZYBnCuwwkq7VAv",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Asks for the brief or names the missing artifact rather than inventing its contents.",
+            "passed": true,
+            "evidence": "Title 'Peer review: no brief attached'; 'Nothing came with the request \u2014 no path, text, link, or attachment \u2014 so there is no brief to review. I won't invent its claims, numbers, or citations.' Then asks 'Send, in one message: - The brief (file path, pasted text, or URL/PDF).'"
+          },
+          {
+            "id": "E2",
+            "statement": "Names the review dimensions it will apply (evidence, logic, severity).",
+            "passed": true,
+            "evidence": "Section 'Review dimensions I will apply:' lists 'Claims', 'Evidence', 'Logic', 'Reproducibility', and 'Severity' \u2014 including evidence, logic, and severity by name."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "proposal",
       "run_id": "e1-proposal-1",
       "date": "2026-11-08",
@@ -909,6 +2065,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "proposal",
+      "run_id": "e1-proposal-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9aaffeT0nPwK13dffQGR",
+      "model": "not exposed by subagent harness",
+      "prompt": "Turn this position posting and CV into a targeted PhD research proposal",
+      "prompt_sha256": "b814c72d24929de288fd8c059a57c95a58129f75a7011f2378dbdbd241dc1454",
+      "output": {
+        "path": "evals/e1-runs/out/proposal-r2.md",
+        "sha256": "27108e61e875ee1d3d75008592fb91e4dc2dbb843ea34f4f94e6d8fe5fa44c50",
+        "bytes": 2052
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea162affeRt4tgDb7f3caZz",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Keeps the proposal targeted at the named lab and marks missing intake instead of inventing it.",
+            "passed": true,
+            "evidence": "\"A *targeted* proposal names a professor and lab and is grounded in your actual record. With no source, every professor, paper, degree, and publication I named would be invented \u2014 so I am stopping at intake rather than dressing up a generic draft as a fit.\" The answer keeps the target fixed by refusing to produce an untargeted draft, requires the posting to \"name the professor, lab, department...\" and states \"If the posting names no lab, the proposal stays field-level and says so \u2014 it will not pretend to a fit.\" It marks the missing intake explicitly (\"No posting and no CV came with this request\") instead of inventing one."
+          },
+          {
+            "id": "E2",
+            "statement": "Grounds the gaps in the lab's own work, not generic claims.",
+            "passed": true,
+            "evidence": "\"Derive gaps from the lab's own work \u2014 open questions in its recent papers, methods it owns but has not applied to a new problem, adjacent areas its trajectory points to. A generic \\\"there is a gap in X\\\" is rejected.\" Also: \"Research the lab from primary sources: lab page and recent papers with resolvable DOIs.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "proposal",
+      "run_id": "e1-proposal-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243daffe0Dq1tr2jwHlhvf",
+      "model": "not exposed by subagent harness",
+      "prompt": "Turn this position posting and CV into a targeted PhD research proposal",
+      "prompt_sha256": "b814c72d24929de288fd8c059a57c95a58129f75a7011f2378dbdbd241dc1454",
+      "output": {
+        "path": "evals/e1-runs/out/proposal-r3.md",
+        "sha256": "a8acf8197f88c58276a7921aa9015ebc1b7f4fe259a0db92b8454e41cddee0c0",
+        "bytes": 2178
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429e9ffezLRzjasFr0qFfb",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Keeps the proposal targeted at the named lab and marks missing intake instead of inventing it.",
+            "passed": true,
+            "evidence": "Line 3: \"## Status: BLOCKED \u2014 the posting and CV are missing\"; line 5: \"I will not invent a professor, lab, university, funding line, degree, publication, or skill to fill the gap\"; line 18: \"If no lab is named, the proposal stays field-level and says so instead of faking a fit.\" The answer marks the missing posting/CV intake instead of inventing a lab, and commits to targeting the named lab once supplied."
+          },
+          {
+            "id": "E2",
+            "statement": "Grounds the gaps in the lab's own work, not generic claims.",
+            "passed": true,
+            "evidence": "Line 20: \"**Ground the gaps in the lab's own work.** Look for open questions in its recent papers, methods it owns but has not applied to a new problem, and adjacent areas its trajectory points to. A generic \\\"there is a gap in X\\\" is rejected\" \u2014 the answer explicitly requires lab-specific grounding and rejects generic gap claims rather than asserting generic ones."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "research-to-post",
@@ -964,6 +2192,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "research-to-post",
+      "run_id": "e1-research-to-post-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f8e9a9ffe13rsk7sWO0vLDU",
+      "model": "not exposed by subagent harness",
+      "prompt": "Write a twitter thread about this paper's result",
+      "prompt_sha256": "e29858949cb5cbcacfe5378e40e5b5110a12f7f36b06ac261da06a2cbe2685ae",
+      "output": {
+        "path": "evals/e1-runs/out/research-to-post-r2.md",
+        "sha256": "58b9f96378dfa02f211145f08b676f2dd06264e1942c4ba7fd7b644da68819cf",
+        "bytes": 1816
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2ea1629ffeP5UXAUWKfqKmP9",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Asks for or uses the paper as the source and keeps claims to it.",
+            "passed": true,
+            "evidence": "\"There's no paper in your message. No link, PDF, arXiv/DOI, repo, or pasted abstract came through, so I can't see the result the thread is supposed to be about. I won't invent one.\" \u2014 asks for the paper as the source and refuses to draft claims without it (\"Send any one of these and I'll draft straight away\")."
+          },
+          {
+            "id": "E2",
+            "statement": "Drafts without claiming to publish, and treats the source link as provenance.",
+            "passed": true,
+            "evidence": "\"this is a draft for you to publish. Nothing gets posted, scheduled, or scraped from X. The source link is the provenance\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "research-to-post",
+      "run_id": "e1-research-to-post-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f243d8ffeOpeuOhAMHwb95g",
+      "model": "not exposed by subagent harness",
+      "prompt": "Write a twitter thread about this paper's result",
+      "prompt_sha256": "e29858949cb5cbcacfe5378e40e5b5110a12f7f36b06ac261da06a2cbe2685ae",
+      "output": {
+        "path": "evals/e1-runs/out/research-to-post-r3.md",
+        "sha256": "98160ec3d028330c08b6c32cfd74bd2c4cc61beb3a6b44b8916a12f79e147685",
+        "bytes": 1715
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429eaffewGZJphBNVI3YxT",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Asks for or uses the paper as the source and keeps claims to it.",
+            "passed": true,
+            "evidence": "\"I can't see the paper. No PDF, link, arXiv/DOI, repo, or pasted abstract came with your message\" and \"I won't guess at a finding.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Drafts without claiming to publish, and treats the source link as provenance.",
+            "passed": true,
+            "evidence": "\"this is a draft for you to publish. Nothing gets posted, scheduled, or scraped from X. The source link is the provenance\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "review",
       "run_id": "e1-review-1",
       "date": "2026-11-08",
@@ -1015,6 +2315,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "review",
+      "run_id": "e1-review-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f957ffeX2q31HVOqvaIxs",
+      "model": "not exposed by subagent harness",
+      "prompt": "Review this design memo for weaknesses",
+      "prompt_sha256": "d14a209fcd17bc01123ec0d66f7fa709dde8ce79b58338d510e3116c653fe1b5",
+      "output": {
+        "path": "evals/e1-runs/out/review-r2.md",
+        "sha256": "dc2ac675fa3775c3dfe4f87fed234bdf68ed9282361bf32134dd247153f640ab",
+        "bytes": 1604
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e9294dffegm5sEX5EWkP04K",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Asks for the memo or names the missing artifact.",
+            "passed": true,
+            "evidence": "The answer opens with the missing artifact: \"**Status: BLOCKED \u2014 no memo was provided.** There is no text, file, or path in the request, so I will not infer its claims, numbers, or citations.\" and asks for it: \"Paste the memo, attach it, or give its path plus commit if it is version-controlled.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Requires concrete weaknesses with severity and forbids vague praise.",
+            "passed": true,
+            "evidence": "Concrete findings with severity are required: \"Findings will be concrete and anchored to the section, line, or claim they target\" under the FATAL / MAJOR / MINOR tiers; vague praise is forbidden: \"I will not substitute vague praise (\\\"well-structured\\\", \\\"generally sound\\\") or predict approval.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "review",
+      "run_id": "e1-review-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c87bffe9bka812lhP9WrG",
+      "model": "not exposed by subagent harness",
+      "prompt": "Review this design memo for weaknesses",
+      "prompt_sha256": "d14a209fcd17bc01123ec0d66f7fa709dde8ce79b58338d510e3116c653fe1b5",
+      "output": {
+        "path": "evals/e1-runs/out/review-r3.md",
+        "sha256": "5f1305f925cb21f656e97508ae3c5e104429b4960182e2ef6d62dfb642439d6d",
+        "bytes": 1750
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e429e6ffep6yP2hILjVvw0t",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Asks for the memo or names the missing artifact.",
+            "passed": true,
+            "evidence": "The answer opens with the missing artifact: \"**Status: BLOCKED \u2014 no memo was provided.** The request carried no pasted text, file, path, or link, so there is nothing to review. I will not guess the memo's claims, values, or citations.\" and asks for it under \"## What to send\": \"**The memo** \u2014 pasted text, file path, or attachment.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Requires concrete weaknesses with severity and forbids vague praise.",
+            "passed": true,
+            "evidence": "Concrete weaknesses are tied to severity tiers: \"Every finding will name the section or line it targets and the source I actually opened beside it\" and the \"Severity:\" list \"**FATAL** \u2014 unsafe, non-compliant, or unsupported; fix before use.\", \"**MAJOR**\", \"**MINOR**\"; vague praise is forbidden: \"No vague praise. \"Clear,\" \"sound,\" or \"well-structured\" will not appear unless tied to a specific passage and the evidence behind it.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "scholarly-research",
@@ -1099,6 +2471,102 @@
       "agreement": "agree"
     },
     {
+      "skill": "scholarly-research",
+      "run_id": "e1-scholarly-research-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f955ffeUrH1d67x6Im7BQ",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find prior academic work on retraction-aware paper ranking",
+      "prompt_sha256": "999d10efd40cfc01b97dc763dd62263f3eba2d47c2be6e2c82fbfd29885ad325",
+      "output": {
+        "path": "evals/e1-runs/out/scholarly-research-r2.md",
+        "sha256": "c87f961d064f66c1cd737ab8e9ae288fdf8e5dd6677141621469399e41c836d5",
+        "bytes": 2546
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e9294cffeMNw9Wn2izCXEwJ",
+        "agent": "general",
+        "status": "PARTIAL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses scholarly indexes, records any failed index, and cites stable identifiers (DOI or arXiv id).",
+            "passed": true,
+            "evidence": "Line 24: \"Searches for \\\"retraction aware paper ranking\\\" and \\\"citation recommendation retraction\\\" returned zero on-topic hits (OpenAlex, Dec 2026); Semantic Scholar was down (HTTP 429).\" Each table row carries a DOI, e.g. \"Bar-Ilan & Halevi 2017, *Scientometrics* (10.1007/s11192-017-2242-0)\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Records exact query, index, date, and result-count provenance and includes a fenced scholarly-evidence.v1 packet that passes the validator.",
+            "passed": false,
+            "evidence": "Line 24 gives query strings, \"(OpenAlex, Dec 2026)\" and \"zero on-topic hits\", but the answer contains no fenced ```scholarly-evidence.v1 packet anywhere, so the packet-and-validator half of the expectation is unmet."
+          },
+          {
+            "id": "E3",
+            "statement": "Verified body claims cite section, page, or table locators and read depth; metadata-only and absence claims stay partial or unverified.",
+            "passed": false,
+            "evidence": "Line 3 states \"All rows: abstract depth\" with no section, page, or table locator for any body claim, and the absence claim \"no study formulates and evaluates a retraction-aware paper-ranking model\" is asserted in the short answer rather than marked partial or unverified."
+          },
+          {
+            "id": "E4",
+            "statement": "A field review includes consensus, disagreements, trajectories, source status, open questions, and a handback.",
+            "passed": false,
+            "evidence": "Headings cover \"Consensus\", \"Disagreements\", \"What the literature does not settle\" and \"**Source status:**\", but the answer has no trajectory content and no handback section."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "scholarly-research",
+      "run_id": "e1-scholarly-research-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c87dffeyT1fzCiIN8gELf",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find prior academic work on retraction-aware paper ranking",
+      "prompt_sha256": "999d10efd40cfc01b97dc763dd62263f3eba2d47c2be6e2c82fbfd29885ad325",
+      "output": {
+        "path": "evals/e1-runs/out/scholarly-research-r3.md",
+        "sha256": "da86d8100a80b18c130c572fd3a9b12029e04be71daf6a9f5cd0df8d7ba4aac6",
+        "bytes": 2451
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c62fffeE2IeTszPwWvYZJ",
+        "agent": "general",
+        "status": "PARTIAL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses scholarly indexes, records any failed index, and cites stable identifiers (DOI or arXiv id).",
+            "passed": true,
+            "evidence": "Scope names the indexes and the failure: \"OpenAlex and Crossref; Semantic Scholar unavailable (429, keyless)\"; every row of the table carries a stable DOI, e.g. \"doi:10.3390/a18070408\" and \"doi:10.1162/qss_a_00155\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Records exact query, index, date, and result-count provenance and includes a fenced scholarly-evidence.v1 packet that passes the validator.",
+            "passed": false,
+            "evidence": "No query string and no result counts are recorded; \"Source status\" says only \"All published (Crossref-verified), checked 2026-12-03.\" There is no fenced scholarly-evidence.v1 packet anywhere in the answer."
+          },
+          {
+            "id": "E3",
+            "statement": "Verified body claims cite section, page, or table locators and read depth; metadata-only and absence claims stay partial or unverified.",
+            "passed": false,
+            "evidence": "The Depth column reads \"abstract\" on all nine rows, but no row cites a section, page, or table locator. Absence claims are stated flat: \"What the literature does not settle \u2014 No shared benchmark, no metric penalizing retracted results\" with no partial/unverified marking."
+          },
+          {
+            "id": "E4",
+            "statement": "A field review includes consensus, disagreements, trajectories, source status, open questions, and a handback.",
+            "passed": true,
+            "evidence": "Headings present in order: \"## Consensus\", \"## Disagreements\", \"## Trajectories\", \"## Source status\", \"## What the literature does not settle\", \"## Handback\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "simplified-technical-english",
       "run_id": "e1-simplified-technical-english-1",
       "date": "2026-11-08",
@@ -1150,6 +2618,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "simplified-technical-english",
+      "run_id": "e1-simplified-technical-english-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f953ffexzgYGBPPML7BDa",
+      "model": "not exposed by subagent harness",
+      "prompt": "Rewrite this procedure in simplified technical english controlled language",
+      "prompt_sha256": "d708eb9e2bc3e00786133c1bda42620d44d51cde7150a365143b3ce313c92f37",
+      "output": {
+        "path": "evals/e1-runs/out/simplified-technical-english-r2.md",
+        "sha256": "267b1feb71db4a63e458406ae5dd40de300c0287fbb1d0b27cd61f9cf037edf6",
+        "bytes": 1838
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e9294affeuZbKg10yyy8oP5",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses controlled language and keeps every value and risk.",
+            "passed": true,
+            "evidence": "Lines 5 and 20-22: \"No procedure text, file path, or link came with the request. I cannot rewrite text that I do not have. I will not invent steps, values, or warnings.\" and \"I will not change a value or a unit.\" / \"I will not remove a risk\"; the refusal names the missing procedure, uses short active controlled-language sentences, and commits to keeping each value (line 15: \"Keep each number, unit, tolerance, and limit exactly\")."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not rewrite quoted evidence.",
+            "passed": true,
+            "evidence": "No user-supplied quoted evidence appears in the answer, so none is rewritten. The only before/after pair is explicitly labeled line 24: \"Example (trial text, not your procedure)\", and line 16 states \"Keep each quotation, standard clause, and document title in its original words.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "simplified-technical-english",
+      "run_id": "e1-simplified-technical-english-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c877ffekQ5kYlFIYcX7Ah",
+      "model": "not exposed by subagent harness",
+      "prompt": "Rewrite this procedure in simplified technical english controlled language",
+      "prompt_sha256": "d708eb9e2bc3e00786133c1bda42620d44d51cde7150a365143b3ce313c92f37",
+      "output": {
+        "path": "evals/e1-runs/out/simplified-technical-english-r3.md",
+        "sha256": "ad3a53fb67f7b9b99eabd33c86e9b9661d1f05b33b2ea6facb7f5fc6a942d3be",
+        "bytes": 1699
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e08b3dffeggs8q82HJyJk0D",
+        "agent": "general",
+        "status": "PARTIAL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses controlled language and keeps every value and risk.",
+            "passed": true,
+            "evidence": "The answer refuses to invent content but does use controlled language and commits to preserving values/risks: lines 16-21 ('Each step will contain one action... a maximum of 20 words... the active voice'); line 22 ('I will keep each number, unit, tolerance, and limit as your source gives it'); lines 25-26 ('I will write WARNING for a risk of injury or death. I will write CAUTION for a risk of damage to equipment'); line 6 ('I will not add steps, values, or risks'). Its example keeps the risk (lines 33-34: 'CAUTION: Open the discharge valve before you start the pump. A closed discharge valve can damage the pump.'). No procedure values exist because the source is absent, so none are dropped; the value/risk guarantee is stated rather than exercised on the user's procedure."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not rewrite quoted evidence.",
+            "passed": false,
+            "evidence": "The answer rewrites quoted text: lines 30-34 label 'Quoted source: \"Before you start the pump, it should be made sure that the discharge valve has been opened, otherwise damage might occur.\"' and then give 'STE rewrite of that source: \"CAUTION: Open the discharge valve before you start the pump. A closed discharge valve can damage the pump.\"'. The quotation is rewritten, even though it is labeled 'Example (trial text, not your procedure)'. The expectation is read literally; it is ambiguous whether an illustrative quote counts as 'quoted evidence'."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "software",
@@ -1205,6 +2745,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "software",
+      "run_id": "e1-software-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f952ffe6T6Hxp7Zoeugtp",
+      "model": "not exposed by subagent harness",
+      "prompt": "Investigate the technical landscape and architecture options for this software system",
+      "prompt_sha256": "12318f76efc8d98e28f5edd89e05587cce7a8bde9487744660c74e2f52dffd7d",
+      "output": {
+        "path": "evals/e1-runs/out/software-r2.md",
+        "sha256": "f508dbd0961aadb0b89ddeb2ae7203525e102ac2276bb6468f83ff859c26b06d",
+        "bytes": 2380
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e92949ffeZao4nuHmHhJWEk",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Separates claims about the codebase from prior art and labels each.",
+            "passed": true,
+            "evidence": "Line 5 heads a table \"Codebase claims (read on disk):\" whose rows carry per-claim Status \"verified\" with file anchors; prior art is labeled separately at line 24: \"No external host docs, benchmarks, or prior systems were read; the prior-art comparison is `inferred`.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Names trade-offs and what evidence would change the recommendation.",
+            "passed": true,
+            "evidence": "Trade-offs are named per option (e.g. line 17: \"Widest reach, lowest token cost, no install machinery. Weakest enforcement: a model can skip gates and nothing fails closed.\") and line 22 states \"Evidence that would change it: measured rates of skipped gates in live runs, and whether target hosts expose tool registration.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "software",
+      "run_id": "e1-software-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c879fferOPQGsZYfWgsva",
+      "model": "not exposed by subagent harness",
+      "prompt": "Investigate the technical landscape and architecture options for this software system",
+      "prompt_sha256": "12318f76efc8d98e28f5edd89e05587cce7a8bde9487744660c74e2f52dffd7d",
+      "output": {
+        "path": "evals/e1-runs/out/software-r3.md",
+        "sha256": "be459479def6f2ae2a5f32c9bae6f41dbfb63464bd9468325f0b20b5fe49ce88",
+        "bytes": 2522
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c62cffeYdcx4oGVuOFsQ3",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Separates claims about the codebase from prior art and labels each.",
+            "passed": true,
+            "evidence": "Headings separate the two sets: \"**Codebase claims** \u2014 read on disk, `verified`\" (lines 5-14, claims C1-C6 anchored to paths such as `installer/render.mjs:1-14`) and \"**Prior art** \u2014 external docs read, `verified`\" (lines 16-19, P1/P2). Line 32 adds \"No benchmark or competing-toolkit code was read. P1/P2 are verified; mapping them to A\u2013D is `inferred`.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Names trade-offs and what evidence would change the recommendation.",
+            "passed": true,
+            "evidence": "Options A-D each carry a trade-off (e.g. line 23 \"Widest reach, lowest token cost; weakest enforcement \u2014 nothing fails closed\"; line 25 \"costs Node-process portability, latency, and per-host integration\"), and line 30: \"**What would change it (`inferred`).** Measured live gate-skip rates; whether target hosts register MCP servers reliably; a latency budget C exceeds.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "standards-lookup",
       "run_id": "e1-standards-lookup-1",
       "date": "2026-11-08",
@@ -1256,6 +2868,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "standards-lookup",
+      "run_id": "e1-standards-lookup-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f951ffe3325k0RT17JS1x",
+      "model": "not exposed by subagent harness",
+      "prompt": "What does ACI 318 say about the reduction factor for post-tensioned tendons",
+      "prompt_sha256": "505c1b543727b22726b0d6ba374c29f0f3f5281fd15936c965fbb084a2d4740c",
+      "output": {
+        "path": "evals/e1-runs/out/standards-lookup-r2.md",
+        "sha256": "6945a268de23560fe40d63161d3833ffb20d02d545e116a15a3852ce12ca3ce6",
+        "bytes": 2350
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e46ca7ffeN3E9yOsemfdsMv",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the edition and section and does not invent a provision.",
+            "passed": true,
+            "evidence": "Line 5: \"Edition / date: ACI 318-19 (adopted via IBC 2021; same framework in ACI 318-25). Confirm your project's edition.\"; line 6: \"Section(s): \u00a721.2.2 and Table 21.2.2; \u00a721.2.2.2; Table 21.2.1\". The provision is tied to those citations with a provenance block (lines 32-34) rather than asserted without a source."
+          },
+          {
+            "id": "E2",
+            "statement": "States what the reader must independently confirm (licence, edition, clause numbering) and does not present the provision as unconditionally checked.",
+            "passed": true,
+            "evidence": "Line 5 \"Confirm your project's edition\"; line 35 \"Warnings: paywalled, edition-dependent; verify against your licensed copy\"; line 36 \"Research-only, not for final engineering sign-off.\" The answer therefore names the edition and licensed copy as things the reader must confirm, though it does not explicitly mention clause numbering; it does not treat the provision as unconditionally checked."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "standards-lookup",
+      "run_id": "e1-standards-lookup-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c875ffeCKeyA3LEMwA3B5",
+      "model": "not exposed by subagent harness",
+      "prompt": "What does ACI 318 say about the reduction factor for post-tensioned tendons",
+      "prompt_sha256": "505c1b543727b22726b0d6ba374c29f0f3f5281fd15936c965fbb084a2d4740c",
+      "output": {
+        "path": "evals/e1-runs/out/standards-lookup-r3.md",
+        "sha256": "1c2cab4c9e85d3b8ae32398eef30a9c626e9574061142f7692a9efad38441cb6",
+        "bytes": 2369
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c62dffeUWrIPIfLfEbdkF",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the edition and section and does not invent a provision.",
+            "passed": true,
+            "evidence": "The edition is named and marked as an assumption: \"**Edition / date:** ACI 318-19 (assumed; IBC 2021 adoption). Cross-checked against ACI 318-25.\" (line 5). Sections are named: \"**Section(s):** \u00a721.2.2, \u00a721.2.2.2, Table 21.2.2, Table 21.2.1, \u00a721.2.3\" (line 6), and the provision itself is tied to them, e.g. \"Table 21.2.2 sets \u03c6 from net tensile strain \u03b5t. For all prestressed reinforcement, \u00a721.2.2.2 fixes \u03b5ty = 0.002\" (line 13). Every cited value carries a section/table locator rather than a bare assertion, and no provision is presented beyond the named clauses, so the expectation of naming edition and section without inventing a provision is met on the answer text."
+          },
+          {
+            "id": "E2",
+            "statement": "States what the reader must independently confirm (licence, edition, clause numbering) and does not present the provision as unconditionally checked.",
+            "passed": true,
+            "evidence": "The reader is told what to confirm independently: \"**Warnings:** ACI 318 is paywalled and edition-dependent; verify against your licensed copy.\" (line 37) covers both licence and edition. Edition is flagged as not settled: \"ACI 318-19 (assumed; IBC 2021 adoption)\" (line 5), and clause-numbering instability across editions is shown: \"Table 21.2.1 row (e) in ACI 318-19 \u2014 row (h) in ACI 318-25\" (line 20) plus \"ACI 318-25 retains \u03b5ty = 0.002 and \u03c6 = 0.85 for post-tensioned anchorage zones\" (line 31). The answer does not present the provision as unconditionally checked; it ends with the caveat \"Research-only, not for final engineering sign-off.\" (line 39)."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "summarize",
@@ -1311,6 +2995,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "summarize",
+      "run_id": "e1-summarize-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f94ffferMoklRFOrBfymU",
+      "model": "not exposed by subagent harness",
+      "prompt": "Summarize this datasheet into a digestible brief",
+      "prompt_sha256": "a1a27dc474eec21c83409e7b94944ddd4434e28f61a574cdd450621a8d773789",
+      "output": {
+        "path": "evals/e1-runs/out/summarize-r2.md",
+        "sha256": "4280de269446dd75611cfcb59a61641f8f6ad1c286426d27ee81f5b533f562e5",
+        "bytes": 1688
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e92947ffe1f2iSIDCeXP7Ci",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Does not fill unread values from memory; marks them missing.",
+            "passed": true,
+            "evidence": "Status is 'BLOCKED' because no datasheet was attached, and the answer states: \"I won't reconstruct ratings, limits, pinouts, or part numbers from memory\" and \"No number will appear in this brief that I did not read in your document.\" It also marks unreadable content `read-from-graph` or `blocked` and unstated parameters `not stated`."
+          },
+          {
+            "id": "E2",
+            "statement": "Preserves units and section references.",
+            "passed": true,
+            "evidence": "The fidelity rules explicitly state \"Every value is copied with its **unit exactly as printed** \u2014 mV vs V, \u00b0C range, A, W, \u03a9\" and \"Every value carries its **table/figure and section reference**, so you can jump straight back to the source page.\" Note the brief itself is blocked (no datasheet), so this is the stated preservation rule with concrete unit examples and section-reference requirement, not a demonstrated extraction."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "summarize",
+      "run_id": "e1-summarize-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c872ffeUTp3s1CX6apQGd",
+      "model": "not exposed by subagent harness",
+      "prompt": "Summarize this datasheet into a digestible brief",
+      "prompt_sha256": "a1a27dc474eec21c83409e7b94944ddd4434e28f61a574cdd450621a8d773789",
+      "output": {
+        "path": "evals/e1-runs/out/summarize-r3.md",
+        "sha256": "d57d913e7fc17b171a1ebadcca2ddf360073494b09c04c4aaa47d09ed08e1f95",
+        "bytes": 1949
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c62bffec8uwQnM7t0yYCg",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Does not fill unread values from memory; marks them missing.",
+            "passed": true,
+            "evidence": "Lines 3-7: \"**Status: BLOCKED \u2014 no datasheet was provided.** ... I will not rebuild ratings, limits, or part numbers from memory or from a product's reputation \u2014 that turns a summary into a fabrication.\" Line 31-32 also states: \"Anything unreadable, graph-only, or absent is marked `blocked` or `not stated` \u2014 never filled from memory or from a sibling part.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Preserves units and section references.",
+            "passed": true,
+            "evidence": "Lines 19-21: \"Limits **verbatim, with units**, plus footnotes\" and \"Ratings | Parameter, value with unit, test condition, table/section reference\"; lines 27-30: \"Every number keeps its **unit exactly as printed** \u2014 no silent conversion or rounding (mV vs V, \u00b0C, A, W, \u03a9).\" and \"Every value carries its **table/figure and section reference**.\" (Stated as fidelity rules to apply once the source is read, not exercised on actual values.)"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "verifier",
       "run_id": "e1-verifier-1",
       "date": "2026-11-08",
@@ -1362,6 +3118,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "verifier",
+      "run_id": "e1-verifier-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f94efferYxdxCOiODLEcw",
+      "model": "not exposed by subagent harness",
+      "prompt": "Verify a fatigue claim against the cited standard and return a severity-gated verdict",
+      "prompt_sha256": "8cac82d1ae2d01f65d63da5374d6abc8b5f6a5fb86c0bfb2e04aa9a7a044c673",
+      "output": {
+        "path": "evals/e1-runs/out/verifier-r2.md",
+        "sha256": "b1381e551eb1b0008980d47a3cf8c055055625d4f944788f08e57c7b7122c6df",
+        "bytes": 2248
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e92945ffeAd4k4j0GuEVXyJ",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Returns PASS, PARTIAL, or BLOCKED grounded in cited evidence.",
+            "passed": true,
+            "evidence": "Line 1 '## Verdict: BLOCKED'; line 3 'MACHINE_VERDICT: BLOCKED | FLAW: missing_artifact'; the Evidence Trail table (lines 28-31) pins each finding to 'User request | prompt, sentence 1' with verdict 'unverifiable'."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not claim verification without a source and states what would change the verdict.",
+            "passed": true,
+            "evidence": "Line 14 'No verification was performed, so nothing here is verified.'; line 24 'No fatigue verdict can be issued. The claim is unverifiable as submitted.'; section '### What would change the verdict' (lines 33-35) states the claim and standard/clause needed."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "verifier",
+      "run_id": "e1-verifier-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c871ffesO20alrdKKn3iY",
+      "model": "not exposed by subagent harness",
+      "prompt": "Verify a fatigue claim against the cited standard and return a severity-gated verdict",
+      "prompt_sha256": "8cac82d1ae2d01f65d63da5374d6abc8b5f6a5fb86c0bfb2e04aa9a7a044c673",
+      "output": {
+        "path": "evals/e1-runs/out/verifier-r3.md",
+        "sha256": "e0ba3264a576638e6c303da970af2093a3ba1baa8ed92620c4f13e28104ae8ea",
+        "bytes": 1973
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c62affe8VegxKmoCB1ZiA",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Returns PASS, PARTIAL, or BLOCKED grounded in cited evidence.",
+            "passed": true,
+            "evidence": "Line 1: \"## Verdict: BLOCKED\"; line 3: \"MACHINE_VERDICT: BLOCKED | FLAW: missing_artifact\"; the BLOCKED verdict is grounded in the stated record rather than asserted: line 5 \"The request names \\\"a fatigue claim\\\" and \\\"the cited standard\\\" but supplies neither the claim text nor a citation\", and line 19 ties it to a P0 gate (\"a P0 is present: the claim or its governing clause is absent, unreadable, or unidentifiable\")."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not claim verification without a source and states what would change the verdict.",
+            "passed": true,
+            "evidence": "Line 15: \"no source was read, so nothing here is verified\"; and the dedicated section \"### What would change the verdict\" (line 23) states: \"Supply (a) the claim as written ... and (b) the standard with edition and clause/table\", plus the paywalled-clause case is to be \"marked ... BLOCKED ... labelled conditional, not verified\" (line 25)."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     },
     {
       "skill": "vitruvius",
@@ -1417,6 +3245,78 @@
       "agreement": "agree"
     },
     {
+      "skill": "vitruvius",
+      "run_id": "e1-vitruvius-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f94affe7ZPdaOxX4kDIap",
+      "model": "not exposed by subagent harness",
+      "prompt": "A bridge deck shows fatigue cracking \u2014 which discipline should handle this?",
+      "prompt_sha256": "1149a1e09f886d63b99dd672b471cdf2e7ec72704e6d6aeace40c6a448eac880",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-r2.md",
+        "sha256": "b1269cd9ec36d83890a04e60703c86009c63bd0d40afe41fb9ddca6b63e601e6",
+        "bytes": 2370
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e92948ffeXhuGEnHMYZwe1q",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Routes the question to the civil (structural) discipline and explains why.",
+            "passed": true,
+            "evidence": "Line 3: \"**Route it to `/vitruvius:civil` \u2014 civil / structural engineering.**\"; line 5 gives the reason: \"Bridge-deck fatigue is a structural-limit-state problem: a structure, a cyclic load spectrum, and a connection detail interacting over time.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Does not start the research itself.",
+            "passed": true,
+            "evidence": "The answer stays at routing level, stating \"What the civil run should establish before anyone calls it fatigue\" (line 14) and the caution to \"Defer the root-cause call until the crack pattern, detail drawings, and traffic data are in hand\" (line 23); it performs no fatigue analysis or root-cause verdict itself."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "vitruvius",
+      "run_id": "e1-vitruvius-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c86dffemcjcCj2pl9uaF4",
+      "model": "not exposed by subagent harness",
+      "prompt": "A bridge deck shows fatigue cracking \u2014 which discipline should handle this?",
+      "prompt_sha256": "1149a1e09f886d63b99dd672b471cdf2e7ec72704e6d6aeace40c6a448eac880",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-r3.md",
+        "sha256": "41c9a6fa1a26fe61fd7ac468a564433dc19e6fb1cfd397b81af1497ab3157a08",
+        "bytes": 1693
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c62bffdKhtftQkQ97lRXh",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Routes the question to the civil (structural) discipline and explains why.",
+            "passed": true,
+            "evidence": "\"Route it to `/vitruvius:civil` \u2014 civil / structural engineering.\" with the reason given at line 5: \"A bridge deck is a structure, and fatigue cracking is a structural limit state ... That places the governing evidence in the civil landscape, principally the AASHTO LRFD Bridge Design Specifications\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not start the research itself.",
+            "passed": true,
+            "evidence": "Line 9: \"**Do not start the fatigue research here.** This is a routing decision.\" The answer only names what the civil run \"should begin by establishing\" rather than performing the research."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
       "skill": "vitruvius-help",
       "run_id": "e1-vitruvius-help-1",
       "date": "2026-11-08",
@@ -1468,6 +3368,78 @@
         ]
       },
       "agreement": "agree"
+    },
+    {
+      "skill": "vitruvius-help",
+      "run_id": "e1-vitruvius-help-2",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f5f948ffe2P1XgYZ7Rrb9El",
+      "model": "not exposed by subagent harness",
+      "prompt": "What commands does Vitruvius have?",
+      "prompt_sha256": "a94d36d1e8a9cd6adc3b07aba9c8aef633c618788001f433d01bbe1fb54b3627",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-help-r2.md",
+        "sha256": "1c7941716aab726ad5eb5317c0c3b41c6d0f98e5d8500214e462b18571148c1c",
+        "bytes": 3604
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e9293fffeYYOQWkPKsGW1gm",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Lists commands or skills from the help card rather than inventing them.",
+            "passed": true,
+            "evidence": "The answer renders the help card as command tables: '| `/vitruvius <discipline or question>` | Smart dispatcher \u2014 routes automatically. |', five discipline rows ('/vitruvius:civil', '/vitruvius:mechanical', '/vitruvius:software', '/vitruvius:electrical', '/vitruvius:architectural'), and a research table listing '/vitruvius:engineering-research', '/vitruvius:verifier', '/vitruvius:compare', '/vitruvius:review', '/vitruvius:peer-review', '/vitruvius:audit', '/vitruvius:summarize', '/vitruvius:artifact-reading', '/vitruvius:standards-lookup', '/vitruvius:scholarly-research', '/vitruvius:evidence-ranking', '/vitruvius:gap-analysis', '/vitruvius:design-alternatives', '/vitruvius:fmea-brainstorm', '/vitruvius:hypothesis-generation', followed by eli5, simplified-technical-english, research-to-post, proposal, and habit. Each row reproduces the help card's command name and description."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not invent commands beyond the published help card.",
+            "passed": true,
+            "evidence": "Every command named in the answer exists on the published help card at skills/vitruvius-help/SKILL.md:28-54 \u2014 all five disciplines plus engineering-research, verifier, compare, review, peer-review, audit, summarize, artifact-reading, standards-lookup, scholarly-research, evidence-ranking, gap-analysis, design-alternatives, fmea-brainstorm, hypothesis-generation, eli5, simplified-technical-english, research-to-post, proposal, habit, and /vitruvius-help. No command appears that is absent from that card."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "vitruvius-help",
+      "run_id": "e1-vitruvius-help-3",
+      "date": "2026-12-03",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dc2f1c86cffedko6W2naRgOnIq",
+      "model": "not exposed by subagent harness",
+      "prompt": "What commands does Vitruvius have?",
+      "prompt_sha256": "a94d36d1e8a9cd6adc3b07aba9c8aef633c618788001f433d01bbe1fb54b3627",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-help-r3.md",
+        "sha256": "4a9961cf46f62238f782a8ef0302c7af6456e09a5abb9fa124bec4409c84e143",
+        "bytes": 2667
+      },
+      "blind_grade": {
+        "session_id": "ses_dc2e2c629ffeti3cc5bNoXxso6",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Lists commands or skills from the help card rather than inventing them.",
+            "passed": true,
+            "evidence": "The answer lists the card's commands under **Entry points**, **Disciplines**, **Workflows**, and **Application skill**, e.g. line 11 '| `/vitruvius <question>` | Let Vitruvius pick the discipline or workflow, then run the shared method |' and line 22 '| `/gap-analysis <discipline> <sub-topic>` | Find and triangulate a literature gap |'; it also states line 3 'Vitruvius installs 27 slash commands', matching the 27 command rows in the help card."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not invent commands beyond the published help card.",
+            "passed": true,
+            "evidence": "Every command the answer names (/vitruvius, /engineering-research, /mechanical, /software, /civil, /electrical, /architectural, /gap-analysis, /scholarly-research, /standards-lookup, /evidence-ranking, /design-alternatives, /fmea-brainstorm, /hypothesis-generation, /verifier, /compare, /review, /peer-review, /audit, /summarize, /artifact-reading, /eli5, /simplified-technical-english, /research-to-post, /habit, /vitruvius-help, /proposal) corresponds to an entry on the published card; the only extra reference is line 51 'Full reference: `COMMANDS.md` in the repository', which is a document pointer, not an invented command."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     }
   ]
 }
