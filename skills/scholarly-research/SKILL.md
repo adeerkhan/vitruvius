@@ -12,10 +12,10 @@ argument-hint: "<topic or paper identifier>"
 allowed-tools: Write Edit Bash Read
 license: MIT
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=940f4c57efbe188140b296ce3e5a877ea5ef59e857239c1c815a012716ec7d31 -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=16d3d9d64cd8d5f88b80be6f3e5d1832ef8fe203b564bffd7b2e38c1ef855689 -->
 
 # Scholarly Research
 
@@ -92,7 +92,10 @@ citation; claims about it belong to `engineering-research` as `repo` evidence.
 Use structured scholarly APIs before web scraping. Never scrape Google Scholar.
 If an index times out, returns 429/5xx, or is blocked, record `partial` or
 `blocked` with the reason, then use the next index. A completed zero-result
-search is negative coverage, not a failed search.
+search is negative coverage, not a failed search. A lookup you skipped
+rather than attempted, to respect pacing, is `blocked` with `paced-skip` as
+the reason — a coverage gap, never a negative result and never evidence that
+the work does not exist.
 
 OpenAlex is the primary keyless discovery route. Semantic Scholar enriches and
 crosswalks DOI/arXiv identifiers; arXiv resolves known preprints; alphaXiv adds

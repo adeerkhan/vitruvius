@@ -29,6 +29,13 @@ checked, the negative claim is `unverified`. Record the boundary: what was
 searched, what was read, and what was not reached. An unread portion is not
 evidence of absence.
 
+## A skip is not a failure
+
+A lane you deliberately did not attempt — to respect pacing or a quota, or on a
+scope decision — is a coverage gap: record it as skipped with the reason, not
+as a failed search and not as negative coverage. Only an attempted search whose
+scope was read can support an absence claim.
+
 ## Query intent
 
 Match the search shape to the question. One query style for every question is
