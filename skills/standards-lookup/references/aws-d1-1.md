@@ -5,7 +5,7 @@
 The US standard for structural welding of carbon and low-alloy steel. Covers
 welded connections for buildings, bridges, and other structures. Specifies
 welding processes, filler metals, preheat, weld quality, inspection, and
-welder qualification. Referenced by AISC 360, AASTO LRFD, and most US
+welder qualification. Referenced by AISC 360, AASHTO LRFD, and most US
 structural designs.
 
 ## Access
@@ -42,7 +42,7 @@ Misidentifying the required joint type is a common structural welding error.
 | Conflicts with | Issue |
 |---|---|
 | AISC 360 Ch. J | Connection design. AISC 360 references AWS D1.1 for weld procedures. |
-| AASTO LRFD | Bridge welding. AASTO may have additional requirements beyond AWS D1.1. |
+| AASHTO LRFD | Bridge welding. AASHTO may have additional requirements beyond AWS D1.1. |
 | AWS D1.5 | Bridge welding code. Do not mix D1.1 (buildings) and D1.5 (bridges). |
 | AISC 341 | Seismic welding. Additional toughness and prequalification requirements for seismic. |
 

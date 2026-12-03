@@ -11,10 +11,10 @@ argument-hint: "<research question> [--deep | --quick]"
 allowed-tools: Write Edit Bash
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=f02f77b041a2fe307291599138c1d881e0793508c84e75aaed1f86a758c8fca5 -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=5c06ec4836e73760817ca09e284e62a1612d019c88eb008a70f42493721d4ac0 -->
 
 # Electrical / Electronics Engineering Research
 
@@ -24,7 +24,9 @@ domain payload. Do not restate the research loop here.
 ## Evidence landscape
 
 - **Standards/codes:** IEEE, IEC, UL, NEC (NFPA 70), NFPA 79, IPC, CISPR.
-  When a standard governs, cite the exact clause or section.
+  Motor circuits are NEC Art. 430; grid interconnection is IEEE 1547;
+  harmonics are IEEE 519; drives are IEC 61800. When a standard governs,
+  cite the exact clause or section.
 - **Primary sources:** component datasheets and errata from the manufacturer,
   official standards portals, application notes, reference designs, peer-
   reviewed literature, grid/utility interconnection rules.

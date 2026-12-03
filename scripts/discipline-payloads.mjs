@@ -10,7 +10,7 @@
 export const disciplines = [
   {
     name: "mechanical",
-    version: "0.1.0",
+    version: "0.1.1",
     title: "Mechanical Engineering Research",
     description: [
       "Mechanical engineering research. Use when the user invokes /mechanical,",
@@ -22,7 +22,8 @@ export const disciplines = [
     ],
     evidence: [
       "- **Standards/codes:** ASME (BPVC, B31 piping), ASTM, ISO, SAE, AWS, AGMA,",
-      "  API. When a code governs the question, cite the exact section.",
+      "  API. Gear rating is AGMA 2001/ISO 6336; bearing life is ISO 281 — name",
+      "  the basis and the design factor. When a code governs, cite the exact section.",
       "- **Handbooks:** Machinery's Handbook, Marks', Shigley's, ASME/ASM",
       "  handbooks — use only when a direct primary read is possible.",
       "- **Primary sources:** manufacturer datasheets, bearing/coupling catalogs,",
@@ -121,7 +122,7 @@ export const disciplines = [
   },
   {
     name: "electrical",
-    version: "0.1.0",
+    version: "0.1.1",
     title: "Electrical / Electronics Engineering Research",
     description: [
       "Electrical and electronics engineering research. Use when the user invokes",
@@ -133,7 +134,9 @@ export const disciplines = [
     ],
     evidence: [
       "- **Standards/codes:** IEEE, IEC, UL, NEC (NFPA 70), NFPA 79, IPC, CISPR.",
-      "  When a standard governs, cite the exact clause or section.",
+      "  Motor circuits are NEC Art. 430; grid interconnection is IEEE 1547;",
+      "  harmonics are IEEE 519; drives are IEC 61800. When a standard governs,",
+      "  cite the exact clause or section.",
       "- **Primary sources:** component datasheets and errata from the manufacturer,",
       "  official standards portals, application notes, reference designs, peer-",
       "  reviewed literature, grid/utility interconnection rules.",
@@ -229,7 +232,7 @@ export const disciplines = [
   },
   {
     name: "architectural",
-    version: "0.1.0",
+    version: "0.1.1",
     title: "Architectural Research",
     description: [
       "Architectural research. Use when the user invokes /architectural or asks",
@@ -242,7 +245,9 @@ export const disciplines = [
     evidence: [
       "- **Codes/standards:** IBC, local adopted building codes, ADA/ABA, NFPA",
       "  (life safety), ASHRAE (comfort/envelope), ASTM (materials), AIA",
-      "  documents. Cite section + edition, and check which edition the",
+      "  documents. Enclosure evidence names its test: AAMA 508/509 (rainscreen),",
+      "  ASTM E2273 (EIFS drainage), ASTM E2357 (air barrier), ASTM E331 (water",
+      "  penetration), NFPA 285 (fire). Cite section + edition, and check which edition the",
       "  jurisdiction has adopted.",
       "- **Primary sources:** code text and commentary, manufacturer data sheets and",
       "  ICC-ES/Product-specific evaluation reports for assemblies, material",

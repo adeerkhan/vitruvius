@@ -11,10 +11,10 @@ argument-hint: "<research question> [--deep | --quick]"
 allowed-tools: Write Edit Bash
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=9a376774ea8fb5ca87264250b5215962dc26160206a9b47a11e48de84ca13277 -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=0457a317b3a225dce33025dc1c3da3e485e7964892a10bd9c47230df1ba64f19 -->
 
 # Architectural Research
 
@@ -25,7 +25,9 @@ domain payload. Do not restate the research loop here.
 
 - **Codes/standards:** IBC, local adopted building codes, ADA/ABA, NFPA
   (life safety), ASHRAE (comfort/envelope), ASTM (materials), AIA
-  documents. Cite section + edition, and check which edition the
+  documents. Enclosure evidence names its test: AAMA 508/509 (rainscreen),
+  ASTM E2273 (EIFS drainage), ASTM E2357 (air barrier), ASTM E331 (water
+  penetration), NFPA 285 (fire). Cite section + edition, and check which edition the
   jurisdiction has adopted.
 - **Primary sources:** code text and commentary, manufacturer data sheets and
   ICC-ES/Product-specific evaluation reports for assemblies, material

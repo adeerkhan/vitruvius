@@ -72,7 +72,7 @@ Chapters by limit state:
 
 | Conflicts with | Issue |
 |---|---|
-| AASTO LRFD | Bridge steel design uses different load factors, fatigue categories, and resistance factors. AISC governs buildings; AASTO governs bridges. |
+| AASHTO LRFD | Bridge steel design uses different load factors, fatigue categories, and resistance factors. AISC governs buildings; AASHTO governs bridges. |
 | AISC 341 | Seismic provisions supplement AISC 360 for high-seismic regions. When both apply, AISC 341 governs seismic detailing. |
 | ASCE 7 | AISC 360 references ASCE 7 for load combinations. Do not use ASCE 7-16 loads with AISC 360-22 without checking the reference edition. |
 | Eurocode 3 (EN 1993) | Different design philosophy (buckling curves vs. AISC equations). Not interchangeable. |
@@ -83,7 +83,7 @@ Chapters by limit state:
   The applicable edition is the one adopted by the local building code cycle
   (IBC 2021 references AISC 360-16; IBC 2024 references AISC 360-22).
 - **California:** CBC adopts AISC 360 with California amendments. Caltrans
-  uses AASTO for state bridges.
+  uses AASHTO for state bridges.
 - **Canada:** CSA S16 governs, not AISC. Do not substitute.
 - **Seismic regions:** AISC 341 (or AISC 370 for stainless) supplements AISC
   360. Both apply.

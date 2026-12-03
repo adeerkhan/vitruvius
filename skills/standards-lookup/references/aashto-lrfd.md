@@ -1,4 +1,4 @@
-# AASTO LRFD — Bridge Design Specifications
+# AASHTO LRFD — Bridge Design Specifications
 
 ## Scope
 
@@ -11,14 +11,14 @@ modifications).
 
 ## Access
 
-- **Paywalled:** Full document requires AASTO purchase.
+- **Paywalled:** Full document requires AASHTO purchase.
 - **Free companions:** Many state DOTs publish free bridge design manuals
-  that parallel AASTO (e.g., Caltrans BDM, TxDOT BDM, WSDOT BDM). FHWA
+  that parallel AASHTO (e.g., Caltrans BDM, TxDOT BDM, WSDOT BDM). FHWA
   publishes free bridge manuals.
 - **No API.**
 - **Citation fallback:** Cite by section + edition.
 
-## Organization (AASTO LRFD 9th Ed.)
+## Organization (AASHTO LRFD 9th Ed.)
 
 | Section | Title | What it covers |
 |---|---|---|
@@ -40,17 +40,17 @@ modifications).
 
 ## Key differences from building design (AISC 360 / ACI 318)
 
-| Topic | Buildings (AISC/ACI) | Bridges (AASTO) | Why it matters |
+| Topic | Buildings (AISC/ACI) | Bridges (AASHTO) | Why it matters |
 |---|---|---|---|
 | Live load | ASCE 7 occupancy loads | HL-93 (design truck + lane load) | Bridge live load is heavier and different pattern |
 | Load factors | 1.2D + 1.6L | Different factors per limit state | Do not mix building and bridge load factors |
-| Fatigue | AISC App. 3 (limited) | AASTO Section 6.6 (extensive) | Bridge girders see millions of load cycles |
-| Resistance factors | AISC/ACI φ-factors | AASTO resistance factors (different values) | Do not mix φ-factors across codes |
-| Bearings | AISC 360 (basic) | AASTO Section 11 (extensive) | Bridge bearings are critical and complex |
+| Fatigue | AISC App. 3 (limited) | AASHTO Section 6.6 (extensive) | Bridge girders see millions of load cycles |
+| Resistance factors | AISC/ACI φ-factors | AASHTO resistance factors (different values) | Do not mix φ-factors across codes |
+| Bearings | AISC 360 (basic) | AASHTO Section 11 (extensive) | Bridge bearings are critical and complex |
 
 ## HL-93 live load
 
-The standard AASTO bridge live load consists of:
+The standard AASHTO bridge live load consists of:
 - **Design truck:** 8 kips–32 kips–32 kips axles (spacing varies)
 - **Design tandem:** Two 25-kip axles at 4 ft spacing
 - **Design lane load:** 0.64 klf uniform load
@@ -62,17 +62,17 @@ component.
 
 | Conflicts with | Issue |
 |---|---|
-| AISC 360 | Steel bridge design uses AASTO Section 6, not AISC 360. AISC 360 governs buildings; AASTO governs bridges. |
-| ACI 318 | Concrete bridge design uses AASTO Section 5, not ACI 318. |
-| State DOT specs | State DOTs modify AASTO (Caltrans, TxDOT, etc.). State specs govern for state projects. |
-| FHWA manuals | FHWA bridge manuals (free) often parallel AASTO and are acceptable for research. |
+| AISC 360 | Steel bridge design uses AASHTO Section 6, not AISC 360. AISC 360 governs buildings; AASHTO governs bridges. |
+| ACI 318 | Concrete bridge design uses AASHTO Section 5, not ACI 318. |
+| State DOT specs | State DOTs modify AASHTO (Caltrans, TxDOT, etc.). State specs govern for state projects. |
+| FHWA manuals | FHWA bridge manuals (free) often parallel AASHTO and are acceptable for research. |
 
 ## Jurisdiction notes
 
-- **US (federal):** AASTO LRFD is mandatory for federally funded bridges.
-- **State DOTs:** All 50 states adopt AASTO, often with state-specific
+- **US (federal):** AASHTO LRFD is mandatory for federally funded bridges.
+- **State DOTs:** All 50 states adopt AASHTO, often with state-specific
   modifications. Check the state DOT bridge design manual.
-- **Canada:** CSA S6 (Canadian Highway Bridge Design Code) governs, not AASTO.
+- **Canada:** CSA S6 (Canadian Highway Bridge Design Code) governs, not AASHTO.
 - **International:** Eurocode 3 (steel) and Eurocode 2 (concrete) for bridges
   in Europe.
 

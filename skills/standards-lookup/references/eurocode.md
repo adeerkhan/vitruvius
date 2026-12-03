@@ -100,4 +100,4 @@ Use this reference when the research question involves:
 - National Annex parameters (partial factors, maps)
 
 Do NOT use for: US building design (use AISC/ACI/ASCE 7), US bridge design
-(use AASTO), or when the project specification designates US standards.
+(use AASHTO), or when the project specification designates US standards.

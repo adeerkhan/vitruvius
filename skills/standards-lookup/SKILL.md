@@ -3,7 +3,7 @@ name: standards-lookup
 description: >
   Find, retrieve, and cite engineering standards provisions reproducibly.
   Use when a claim, design check, or research question requires a specific
-  provision from AISC, ACI, ASCE, IEEE, NFPA, ASME, AASTO, Eurocode, IBC, or
+  provision from AISC, ACI, ASCE, IEEE, NFPA, ASME, AASHTO, Eurocode, IBC, or
   other engineering standard. Examples: ACI 318 strength-reduction factors,
   ASCE 7 load combinations, AISC 360 bolt shear values. Selects the authoritative standard, locates the
   section, resolves conflicts between overlapping standards, and returns the
@@ -14,9 +14,9 @@ description: >
 argument-hint: "<standard or topic to look up>"
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=a6ac9fe52d3a5932b64aeb8630734ad9d70d06b016f45990075213ea0e08718e -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=39ce704079802d14b3dcf512941f1bdea4437cdfe5134545f70ed7003e565795 -->
 
 # Standards Lookup
 
@@ -63,7 +63,7 @@ See `references/input-gate.md`.
 
 | Domain | Primary US standards | Cross-check / alternate |
 |---|---|---|
-| Structural steel | AISC 360 (specification), AISC 341 (seismic), AISC 358 (connections) | AASTO LRFD (bridges), AWS D1.1 (welding) |
+| Structural steel | AISC 360 (specification), AISC 341 (seismic), AISC 358 (connections) | AASHTO LRFD (bridges), AWS D1.1 (welding) |
 | Structural concrete | ACI 318 (buildings), ACI 350 (environmental) | ACI 349 (nuclear), Eurocode 2 (EU) |
 | Cold-formed steel | AISI S100 | — |
 | Masonry | TMS 402/602 | ACI 530 (equivalent) |
@@ -71,7 +71,7 @@ See `references/input-gate.md`.
 | Aluminum | ADM (Aluminum Design Manual) | — |
 | Loads (general) | ASCE 7 (minimum design loads) | IBC (adopts ASCE 7 by reference), state-specific amendments |
 | Geotechnical | ASCE 7 Ch. 18 (soils/foundations), state DOT specs | ACI 336 (deep foundations), FHWA manuals |
-| Bridges | AASTO LRFD Bridge Design Specs | AISC 360 (steel bridges), ACI 318 (concrete bridges), state DOT |
+| Bridges | AASHTO LRFD Bridge Design Specs | AISC 360 (steel bridges), ACI 318 (concrete bridges), state DOT |
 | Fire protection | NFPA 1 (Fire Code), NFPA 101 (Life Safety), IBC Ch. 7-9 | NFPA 5000 (building code), FM Global data sheets |
 | Electrical | NEC (NFPA 70), IEEE 1547 (interconnection), IEEE 519 (harmonics) | UL standards, IEC (international), state amendments |
 | Mechanical | ASME B31 (pressure piping), ASME BPVC (boilers/pressure vessels) | API (petroleum), AWS D15 (railroad welding) |
@@ -111,7 +111,7 @@ not an afterthought.
    — this is how dangerous errors creep in. If you cannot retrieve the
    provision, say so and provide the citation.
 4. **Offer a free alternative** if one answers the same question (e.g., a
-   FHWA manual provision that parallels an AASTO clause).
+   FHWA manual provision that parallels an AASHTO clause).
 
 ## Provision Types and Mandatory Language
 
@@ -215,7 +215,7 @@ Read the relevant reference file before attempting any lookup.
 ### Bridges and Transportation
 | Standard | Reference File | Access | What it covers |
 |---|---|---|---|
-| AASTO LRFD | `references/aasto-lrfd.md` | Paywalled (some manuals free) | Bridge design — steel, concrete, fatigue |
+| AASHTO LRFD | `references/aashto-lrfd.md` | Paywalled (some manuals free) | Bridge design — steel, concrete, fatigue |
 
 ### Fire and Life Safety
 | Standard | Reference File | Access | What it covers |

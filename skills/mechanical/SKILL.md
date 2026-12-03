@@ -11,10 +11,10 @@ argument-hint: "<research question> [--deep | --quick]"
 allowed-tools: Write Edit Bash
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=4b2a4fbbb76aaf1ca75464a01fb201b82555e114c2421b2d64ad449a007b180d -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=236374567b78d7e588bd7bf408ec8a18ca9c9b4766cfa4a7bf571e167969fd53 -->
 
 # Mechanical Engineering Research
 
@@ -24,7 +24,8 @@ domain payload. Do not restate the research loop here.
 ## Evidence landscape
 
 - **Standards/codes:** ASME (BPVC, B31 piping), ASTM, ISO, SAE, AWS, AGMA,
-  API. When a code governs the question, cite the exact section.
+  API. Gear rating is AGMA 2001/ISO 6336; bearing life is ISO 281 — name
+  the basis and the design factor. When a code governs, cite the exact section.
 - **Handbooks:** Machinery's Handbook, Marks', Shigley's, ASME/ASM
   handbooks — use only when a direct primary read is possible.
 - **Primary sources:** manufacturer datasheets, bearing/coupling catalogs,
