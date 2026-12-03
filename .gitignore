@@ -63,3 +63,5 @@ docs/*
 !docs/EVIDENCE.md
 !docs/INSTALL.md
 !docs/ARCHITECTURE.md
+# OpenChamber session artifacts (screenshots and local state).
+.openchamber/
