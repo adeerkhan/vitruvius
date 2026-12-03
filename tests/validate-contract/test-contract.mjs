@@ -162,6 +162,26 @@ console.log("\n[Test] A frontmatter value opening with a YAML indicator is refus
     writeSkill("good-quoted", 'description: "`other-skill` does things. Use when testing."');
     const goodQuoted = runValidator();
     check(goodQuoted.status === 0, "a quoted value starting with a backtick is accepted");
+
+    // A quote that closes before the value ends: `"quoted" trailing` passes a
+    // line-based parser and is rejected by strict YAML. Ported from src-02 #826.
+    writeSkill("bad-early-close", 'description: "quoted start" trailing text');
+    const badEarly = runValidator();
+    check(badEarly.status !== 0, "a quotation that closes before the value ends is refused");
+    check(
+      /closes its quotation before the value ends/.test(badEarly.stderr + badEarly.stdout),
+      "the refusal names the early close",
+    );
+    rmSync(join(skills, "bad-early-close"), { recursive: true, force: true });
+
+    writeSkill("bad-unterminated", 'description: "never closed');
+    const badOpen = runValidator();
+    check(badOpen.status !== 0, "an unterminated quotation is refused");
+    check(
+      /never closes it/.test(badOpen.stderr + badOpen.stdout),
+      "the refusal names the unterminated quote",
+    );
+    rmSync(join(skills, "bad-unterminated"), { recursive: true, force: true });
   } finally {
     removeTempDir(temp);
   }

@@ -124,7 +124,46 @@ function frontmatterProblems(skill) {
     if (!lineMatch) continue;
     const rawValue = lineMatch[2].trim();
     if (rawValue === "" || /^[|>][+-]?$/.test(rawValue)) continue;
-    if (rawValue.startsWith('"') || rawValue.startsWith("'")) continue;
+    if (rawValue.startsWith('"') || rawValue.startsWith("'")) {
+      // A quote that closes before the value ends (or never closes) is
+      // accepted by this line-based parser but rejected by strict YAML. Ported
+      // from src-02 #826, which added the same rule after a value like
+      // `"quoted" trailing text` passed its linter. Our parser also keeps a
+      // trailing comment inside the quoted value, so anything after the close
+      // is refused rather than silently carried.
+      const quote = rawValue[0];
+      let closed = -1;
+      let escaped = false;
+      for (let i = 1; i < rawValue.length; i++) {
+        const ch = rawValue[i];
+        if (escaped) {
+          escaped = false;
+          continue;
+        }
+        if (quote === '"' && ch === "\\") {
+          escaped = true;
+          continue;
+        }
+        if (ch === quote) {
+          if (quote === "'" && rawValue[i + 1] === "'") {
+            i++;
+            continue;
+          }
+          closed = i;
+          break;
+        }
+      }
+      if (closed === -1) {
+        problems.push(
+          `${relative(SKILLS_DIR, skill)}: frontmatter key \`${lineMatch[1]}\` opens with ${quote} but never closes it — strict YAML parsers reject the value`,
+        );
+      } else if (rawValue.slice(closed + 1).trim() !== "") {
+        problems.push(
+          `${relative(SKILLS_DIR, skill)}: frontmatter key \`${lineMatch[1]}\` closes its quotation before the value ends \`${rawValue.slice(closed + 1).trim()}\` — strict YAML parsers reject the trailing content`,
+        );
+      }
+      continue;
+    }
     if (/^[`@%*,]/.test(rawValue)) {
       problems.push(
         `${relative(SKILLS_DIR, skill)}: frontmatter key \`${lineMatch[1]}\` has a value starting with YAML indicator \`${rawValue[0]}\` — strict YAML parsers reject it; wrap the value in quotes`,
