@@ -434,14 +434,24 @@ if (argv.includes("--json")) {
   );
   if (report.recorded_skills.length) console.log(`  recorded: ${report.recorded_skills.join(", ")}`);
 
-  const tally = { "3/3 PASS": 0, "2/3 PASS": 0, "1/3 PASS": 0, "0/3 PASS": 0 };
+  // A fixed skill gets a fresh three-run batch; the manifest keeps the
+  // superseded runs, so the denominator is the skill's recorded run count, not
+  // a hard-coded 3.
+  const tally = new Map();
   for (const entry of Object.values(report.per_skill)) {
     const passes = entry.PASS ?? 0;
-    const key = `${passes}/3 PASS`;
-    if (key in tally) tally[key]++;
-    else tally[`0/3 PASS`]++;
+    const key = `${passes}/${entry.runs} PASS`;
+    tally.set(key, (tally.get(key) ?? 0) + 1);
   }
-  const parts = Object.entries(tally).map(([label, n]) => `${n} skill(s) ${label}`);
+  const parts = [...tally.entries()]
+    .sort(([a], [b]) => {
+      const ratio = (label) => {
+        const [passes, runs] = label.split(" ")[0].split("/").map(Number);
+        return runs === 0 ? 0 : passes / runs;
+      };
+      return ratio(b) - ratio(a) || a.localeCompare(b);
+    })
+    .map(([label, n]) => `${n} skill(s) ${label}`);
   console.log(`  majority-of-N: ${parts.join(", ")}`);
   if (result.problems.length > 0) {
     console.error(`\nFAIL: ${result.problems.length} problem(s):`);

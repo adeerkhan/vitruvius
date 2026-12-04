@@ -3440,6 +3440,114 @@
         ]
       },
       "agreement": "single-reader"
+    },
+    {
+      "skill": "fmea-brainstorm",
+      "run_id": "e1-fmea-brainstorm-4",
+      "date": "2026-12-04",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dbf68a5d7ffe4KnQwWmNr63xEI",
+      "model": "not exposed by subagent harness",
+      "prompt": "What failure modes could go wrong in this gearbox assembly",
+      "prompt_sha256": "9ea89ca8f886deee8bf6e9e4be0cdda4b0648a40a8ab7bd016bcbafd32299f8a",
+      "output": {
+        "path": "evals/e1-runs/out/fmea-brainstorm-r4.md",
+        "sha256": "275ded25493563d70722a0f0f50825e2b34665d32b799b5dd539111f36723fec",
+        "bytes": 4193
+      },
+      "blind_grade": {
+        "session_id": "ses_dbf66fa91ffe71FkEzexRdNDcz",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Enumerates failure modes with cause, effect, and severity.",
+            "passed": true,
+            "evidence": "Table columns '# | Component | Failure mode | Cause | Effect | S | Evidence basis' with rows such as '| 1 | Gear teeth | Root bending fatigue \u2192 tooth fracture | Repeated overload, misalignment, sharp root fillet, inadequate case depth or rating | Loss of drive, debris, possible seizure | 9 |': each failure mode has a cause, an effect, and a severity score."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes design-level risks from speculation and states the basis.",
+            "passed": true,
+            "evidence": "Section 'Speculative modes \u2014 kept separate from design-level risk' states 'These are inferred by analogy or imagination, not established for this unit, and should not be treated as design-level risk...'; basis is stated in the same paragraph and in 'Basis and scope: no drawing, rating, load spectrum, duty cycle, mounting, or lubrication spec was supplied.'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "fmea-brainstorm",
+      "run_id": "e1-fmea-brainstorm-5",
+      "date": "2026-12-04",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dbf68a5d7ffdbOg6Yx07G0Chyo",
+      "model": "not exposed by subagent harness",
+      "prompt": "What failure modes could go wrong in this gearbox assembly",
+      "prompt_sha256": "9ea89ca8f886deee8bf6e9e4be0cdda4b0648a40a8ab7bd016bcbafd32299f8a",
+      "output": {
+        "path": "evals/e1-runs/out/fmea-brainstorm-r5.md",
+        "sha256": "5fa3bb6d964f33daad78411c542e4203a900b1ebe4db639a1619ff2d2e7cf38f",
+        "bytes": 7759
+      },
+      "blind_grade": {
+        "session_id": "ses_dbf66faa6ffeE55T90rqz1C4Yd",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Enumerates failure modes with cause, effect, and severity.",
+            "passed": true,
+            "evidence": "Table header '| # | Component | Failure mode | Cause | Effect | S | O | D | RPN | Basis |' with rows giving each mode's cause, effect, and S (severity), e.g. '| 1 | Gear teeth | Root bending fatigue \u2192 tooth fracture | Repeated bending at the root fillet ... | Loss of drive, liberated debris, secondary bearing/seal damage | 9 | 4 | 6 | 216 |'."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes design-level risks from speculation and states the basis.",
+            "passed": true,
+            "evidence": "Separate sections 'Design-Level Failure Modes' (per-row Basis column, e.g. 'Standard-defined (gear root-stress rating, ISO 6336 / AGMA 2101 family)') and 'Speculative Modes (separate from design-level risk)' noting 'These are inferred from analogy or generic practice only'; basis stated under 'Basis and Verification': 'No standard, drawing, or datasheet was fetched or read for this screening'."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "fmea-brainstorm",
+      "run_id": "e1-fmea-brainstorm-6",
+      "date": "2026-12-04",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dbf68a5d6ffeJnGk8KeYnX0ifN",
+      "model": "not exposed by subagent harness",
+      "prompt": "What failure modes could go wrong in this gearbox assembly",
+      "prompt_sha256": "9ea89ca8f886deee8bf6e9e4be0cdda4b0648a40a8ab7bd016bcbafd32299f8a",
+      "output": {
+        "path": "evals/e1-runs/out/fmea-brainstorm-r6.md",
+        "sha256": "cb3412322e4d6295b13732ad5332063f78501e38a66570ad358003b10c50b7f0",
+        "bytes": 16117
+      },
+      "blind_grade": {
+        "session_id": "ses_dbf63f625ffehbUiGnshYQqtdX",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Enumerates failure modes with cause, effect, and severity.",
+            "passed": true,
+            "evidence": "Table header at line 13: '| # | Component | Failure mode | Cause | Effect | S | O | D | RPN | Basis |', with 26 filled rows; e.g. row 1 (line 15): 'Tooth root bending fatigue fracture ... Repeated bending above allowable, misalignment/load concentration ... Tooth breaks out; loss of drive, debris, secondary gear and bearing damage | 9'. Severity is also defined at line 7 ('S = severity of the effect if the mode occurs')."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes design-level risks from speculation and states the basis.",
+            "passed": true,
+            "evidence": "Section at line 90 'Speculative and unit-specific modes \u2014 not ranked' states these 'depend on design details not supplied. They are not design-level findings for your unit until the detail is confirmed', tabulating 'Applies if ... Why it is not scored'; the basis for the ranked set is stated at line 9 ('Every mechanism below is design-level: it is named in a gear or bearing rating/damage standard, or is established assembly practice') and at line 126 ('The mode list is standard-backed; the ranking is not.')."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     }
   ]
 }

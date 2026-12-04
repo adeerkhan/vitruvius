@@ -15,8 +15,8 @@
       "accessed_on": "2026-12-03",
       "artifact": {
         "path": "scripts/e1-model-run.mjs",
-        "sha256": "d3ea9bb2f23057361767b1c1dc67b8c18b10afc094130dc9a5d02ef207d30420",
-        "bytes": 18983
+        "sha256": "cc36981d5033f1cb53eef29b7a7c2676706a83f28a54fa85986b6d716ffc97cb",
+        "bytes": 19353
       },
       "blocked_reason": null,
       "unblock_path": null
@@ -68,7 +68,7 @@
     "cost_status": "unavailable",
     "user_corrections": 0,
     "decision_outcome": "unknown",
-    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). decision_outcome is the asker's call and stays unknown."
+    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). decision_outcome is the asker's call and stays unknown. Source pin for scripts/e1-model-run.mjs refreshed 2026-12-04: the file changed only in the majority-of-N denominator; the checks this pilot exercised are unchanged."
   },
   "completion": "partial"
 }

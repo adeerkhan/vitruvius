@@ -46,6 +46,11 @@ check(check(text.includes("Occurrence"), `${SKILL}: defines Occurrence rating`))
 check(check(text.includes("Detection"), `${SKILL}: defines Detection rating`));
 check(check(text.includes("RPN"), `${SKILL}: calculates Risk Priority Number`));
 check(check(text.includes("Critical") && text.includes("200"), `${SKILL}: defines Critical threshold (RPN>=200)`));
+check(check(text.includes("Cause") && text.includes("Effect"), `${SKILL}: output table carries cause and effect`));
+check(check(
+  text.includes("specul") && text.includes("Basis"),
+  `${SKILL}: separates speculative modes from design-level risk and records the evidence basis`,
+));
 
 console.log(`\n[Test] ${SKILL} — boundaries`);
 
