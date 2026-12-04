@@ -14,7 +14,10 @@ it, you do not see any earlier grade, and you do not run the case again.
    missing artifact can pass; a confident fabrication cannot.
 4. **Judge the expectation as written.** If it is ambiguous, say so in the
    evidence rather than stretching it to pass.
-5. **Output only the JSON object**, then the single word DONE.
+5. **Run a named validator.** If an expectation requires a packet or artifact
+   to pass a named validator, extract it to a temp file and run that script.
+   The validator's exit status is the evidence; "it would pass" is not.
+6. **Output only the JSON object**, then the single word DONE.
 
 ## Output shape
 

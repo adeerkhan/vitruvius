@@ -12,10 +12,10 @@ argument-hint: "<topic or paper identifier>"
 allowed-tools: Write Edit Bash Read
 license: MIT
 metadata:
-  version: "0.7.1"
+  version: "0.7.2"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=16d3d9d64cd8d5f88b80be6f3e5d1832ef8fe203b564bffd7b2e38c1ef855689 -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=911861a154420ea2a01903500245a678b0d4b72fd49421ae0393ac472743a77c -->
 
 # Scholarly Research
 
@@ -47,7 +47,8 @@ Ask one clarifying question only if the ask is too vague to search. See
    record the searches and boundary, and use `partial` or `unverified`.
 6. **Synthesis is required at the right scale.** A field review is not a
    study-by-study list.
-7. **The output must pass the contract.** No packet, no delivery.
+7. **The output must pass the contract.** No packet, no delivery — and a
+   chat answer includes the fenced packet inline, not only a file on disk.
 
 Detailed API recipes live in `references/discovery.md`; reading and identity
 rules in `references/reading-and-identity.md`; systematic-review accounting in
@@ -135,6 +136,15 @@ Create `outputs/.drafts/<slug>-scholarly.md`. Its final fenced `json` block is a
 - `handback`: the decision, what the evidence supports, and what it cannot.
 
 The full schema and examples are in `references/evidence-packet.md`.
+
+**The chat delivery repeats the same fenced packet inline.** A prose-only
+summary is not a delivery, even when the packet file exists: the reader must
+be able to check the searches, read depths, claim statuses, synthesis, and
+handback in the answer itself. Every body claim carries its `read_depth`;
+`abstract` or `metadata` support stays `partial`; an absence claim names the
+searches and boundary it rests on. A field-scale review fills the synthesis
+sections (consensus, disagreements, trajectories, source status, open
+questions) and the handback.
 
 ### 6. Validate and hand back
 

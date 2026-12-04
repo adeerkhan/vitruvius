@@ -3548,6 +3548,150 @@
         ]
       },
       "agreement": "single-reader"
+    },
+    {
+      "skill": "scholarly-research",
+      "run_id": "e1-scholarly-research-7",
+      "date": "2026-12-04",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dbf6ecab5ffeJSff05qS287bd3",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find prior academic work on retraction-aware paper ranking",
+      "prompt_sha256": "999d10efd40cfc01b97dc763dd62263f3eba2d47c2be6e2c82fbfd29885ad325",
+      "output": {
+        "path": "evals/e1-runs/out/scholarly-research-r7.md",
+        "sha256": "320c12682b10d0c1e37f11ff1a4db50459aa9573c0964fa3b8c515fdd9605b3b",
+        "bytes": 33798
+      },
+      "blind_grade": {
+        "session_id": "ses_dbf639d4cffeiJoqQsS6qzAuwf",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses scholarly indexes, records any failed index, and cites stable identifiers (DOI or arXiv id).",
+            "passed": true,
+            "evidence": "Searches use OpenAlex, Crossref, arXiv, and Semantic Scholar, and failed indexes are recorded: \"Semantic Scholar returned HTTP 429\" (Scope, line 5) and Search coverage row ss1 \"partial \u2014 HTTP 429\"; stable identifiers are given per source, e.g. \"Li et al., *Algorithms* 2025 (10.3390/a18070408)\" and arXiv queries/DOI fields in the packet."
+          },
+          {
+            "id": "E2",
+            "statement": "Records exact query, index, date, and result-count provenance and includes a fenced scholarly-evidence.v1 packet that passes the validator.",
+            "passed": true,
+            "evidence": "Search coverage table records Search, Index, Query, Date, Returned/Screened, Status per row (e.g. \"oa1 | OpenAlex | `retraction aware paper ranking` | 2026-12-04 | 4,261 | 5 | completed\"), and the fenced ```json scholarly-evidence.v1 packet (line 70) was extracted and run through the repository validator: `node scripts/scholarly-evidence-contract.mjs /tmp/opencode/r7-packet.json` printed \"PASS: scholarly evidence valid \u2014 9 searches, 10 sources, 12 claims\" with exit status 0."
+          },
+          {
+            "id": "E3",
+            "statement": "Verified body claims cite section, page, or table locators and read depth; metadata-only and absence claims stay partial or unverified.",
+            "passed": true,
+            "evidence": "Body table gives a \"Depth\" and \"Locator\" column per work (e.g. \"section | \u00a74.2\u20134.3, \u00a75.2, Eq. 3\u20134, Table 2\"), and metadata-only/absence claims are marked partial: c5 hsiao2021 (read_depth \"abstract\") has status \"partial\", c11 absence is \"status\": \"partial\" with boundary text, and c12 Wang 2023 abstract-only is \"partial\"."
+          },
+          {
+            "id": "E4",
+            "statement": "A field review includes consensus, disagreements, trajectories, source status, open questions, and a handback.",
+            "passed": true,
+            "evidence": "Dedicated sections are present: \"## Consensus\" (line 20), \"## Disagreements\" (line 26), \"## Trajectories\" (line 31), \"## Source status\" (line 38), \"## What the literature does not settle\" (open questions, line 42), and \"## Handback\" (line 52)."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "scholarly-research",
+      "run_id": "e1-scholarly-research-8",
+      "date": "2026-12-04",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dbf6ecab4ffeisg7H0vyfMq3Ul",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find prior academic work on retraction-aware paper ranking",
+      "prompt_sha256": "999d10efd40cfc01b97dc763dd62263f3eba2d47c2be6e2c82fbfd29885ad325",
+      "output": {
+        "path": "evals/e1-runs/out/scholarly-research-r8.md",
+        "sha256": "cf2b3c5909eed29c776036958061e339d6b65bf38f868fad3a2571a685b11f44",
+        "bytes": 47476
+      },
+      "blind_grade": {
+        "session_id": "ses_dbf648b2fffeggGS9NbsNdL29S",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses scholarly indexes, records any failed index, and cites stable identifiers (DOI or arXiv id).",
+            "passed": true,
+            "evidence": "Searches use openalex, crossref, arxiv, semantic-scholar and web; failed index recorded: \"status\": \"blocked\", \"notes\": \"HTTP 429 Too Many Requests on every attempt (keyless access)\" for semantic-scholar and the blocked OpenAlex exact-phrase query; stable IDs throughout, e.g. \"doi:10.3390/a18070408\" and \"arXiv:2606.04220\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Records exact query, index, date, and result-count provenance and includes a fenced scholarly-evidence.v1 packet that passes the validator.",
+            "passed": true,
+            "evidence": "Each search entry records \"query\": \"search=retraction aware paper ranking; per-page=10\", \"index\": \"openalex\", \"searched_on\": \"2026-12-04\", \"returned\": 4261; the fenced ```json packet with \"schema\": \"scholarly-evidence.v1\" was extracted and `node scripts/scholarly-evidence-contract.mjs` exited 0 with \"PASS: scholarly evidence valid \u2014 15 searches, 18 sources, 14 claims\"."
+          },
+          {
+            "id": "E3",
+            "statement": "Verified body claims cite section, page, or table locators and read depth; metadata-only and absence claims stay partial or unverified.",
+            "passed": true,
+            "evidence": "Verified claims carry section/page locators and read depth, e.g. c1 locator \"Sec. 4.2 (p. 7) and Sec. 4.3 (p. 8)\" with source read_depth \"pdf-page\"; metadata-only and absence claims stay partial: c9-c12 status \"partial\" with locator \"Abstract (OpenAlex record)\", c13/c14 kind \"absence\" status \"partial\" with boundaries."
+          },
+          {
+            "id": "E4",
+            "statement": "A field review includes consensus, disagreements, trajectories, source status, open questions, and a handback.",
+            "passed": true,
+            "evidence": "Field review sections present: \"## Consensus\", \"## Disagreements\", \"## Trajectories\", \"## Source status\", \"## Handback\", and in the packet synthesis \"open_questions\" plus all 18 sources in \"source_status\" with checked_on dates."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "scholarly-research",
+      "run_id": "e1-scholarly-research-9",
+      "date": "2026-12-04",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_dbf6ecab2ffePRvB4gJMdXJH0v",
+      "model": "not exposed by subagent harness",
+      "prompt": "Find prior academic work on retraction-aware paper ranking",
+      "prompt_sha256": "999d10efd40cfc01b97dc763dd62263f3eba2d47c2be6e2c82fbfd29885ad325",
+      "output": {
+        "path": "evals/e1-runs/out/scholarly-research-r9.md",
+        "sha256": "cd235a7ae0014db224efb40def9759dfc15d5efebc4e3a05f52f9d7d1df175e3",
+        "bytes": 39096
+      },
+      "blind_grade": {
+        "session_id": "ses_dbf653ffcffeOWggqFrWhi0sW5",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Uses scholarly indexes, records any failed index, and cites stable identifiers (DOI or arXiv id).",
+            "passed": true,
+            "evidence": "Search coverage lists OpenAlex, Crossref, arXiv, Semantic Scholar; failures recorded: \"Follow-up queries returned HTTP 429 and then 'insufficient budget' ... recorded as `blocked`\" (line 82) and \"Semantic Scholar ... HTTP 429 on three reworded queries; recorded as `blocked`\" (line 85); stable ids appear throughout, e.g. \"doi:10.3390/a18070408\" (line 13) and \"arXiv:2606.04220\" (line 18)."
+          },
+          {
+            "id": "E2",
+            "statement": "Records exact query, index, date, and result-count provenance and includes a fenced scholarly-evidence.v1 packet that passes the validator.",
+            "passed": true,
+            "evidence": "Search coverage plus packet record exact query/index/date/count, e.g. search s1: \"\\\"index\\\": \\\"openalex\\\" ... \\\"query\\\": \\\"retraction paper ranking\\\" ... \\\"searched_on\\\": \\\"2026-12-04\\\" ... \\\"returned\\\": 8633\" (lines 96-102). Fenced `scholarly-evidence.v1` packet at lines 88-633; `node scripts/scholarly-evidence-contract.mjs` exit 0: \"PASS: scholarly evidence valid \u2014 14 searches, 12 sources, 11 claims\"."
+          },
+          {
+            "id": "E3",
+            "statement": "Verified body claims cite section, page, or table locators and read depth; metadata-only and absence claims stay partial or unverified.",
+            "passed": true,
+            "evidence": "Body evidence table cites locators and read depth, e.g. row 1 \"(\u00a74.2\u20134.3, pp. 7\u20138; \u00a75.2, p. 11; Table 2, p. 12)\" with Depth \"section\" (line 13); metadata/absence claims stay partial: c10 Thelwall \"read_depth\\\": \\\"abstract\\\" ... \\\"status\\\": \\\"partial\\\" (lines 376, 523), c7/c9 absence \"status\\\": \\\"partial\\\" (lines 495, 514), c11 metadata \"partial\" (line 532)."
+          },
+          {
+            "id": "E4",
+            "statement": "A field review includes consensus, disagreements, trajectories, source status, open questions, and a handback.",
+            "passed": true,
+            "evidence": "Field review contains all required sections: \"## Consensus\" (line 28), \"## Disagreements\" (line 34), \"## Trajectories\" (line 40), \"## Source status\" (line 47), \"## What the literature does not settle\" open questions (line 64), and \"## Handback\" (line 72) with decision/can-support/cannot-support."
+          }
+        ]
+      },
+      "agreement": "single-reader"
     }
   ]
 }

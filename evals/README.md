@@ -38,9 +38,26 @@ owner-negative results. Model calls are never made by these checks.
   prompt per skill with **three runs** (majority-of-N): a hashed answer and a
   blind grade per run, plus a lead grade and a second independent grade on run
   1. Runs 2–3 are `single-reader` on purpose — the lead grade audits run 1 and
-  a second lead read of every run adds cost, not independence. Evidence about
-  model behavior, validated fail-closed by `scripts/e1-model-run.mjs`; it never
-  runs in `npm test`.
+  a second lead read of every run adds cost, not independence. A skill changed
+  after triage gets a fresh three-run batch; the superseded runs stay in the
+  manifest and the rate report uses the recorded run count as its denominator.
+  Evidence about model behavior, validated fail-closed by
+  `scripts/e1-model-run.mjs`; it never runs in `npm test`.
+
+### Dispatch preconditions
+
+A run must dispatch the case prompt unchanged (`node scripts/e1-model-run.mjs
+--prompt <skill>`) against the skill version under test. Hosts load skills from
+their install root, not from `skills/` in the working tree, so refresh the
+install before dispatching:
+
+```bash
+node installer/install.mjs --global --host <host> --scope full --force
+```
+
+Confirm the installed `SKILL.md` carries the same `metadata.version` as the
+working tree. A run against a stale install measures the old skill; discard it
+rather than recording it as evidence about the change.
 
 ### Grading and regrading
 
