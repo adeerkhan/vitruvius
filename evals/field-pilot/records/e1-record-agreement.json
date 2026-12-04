@@ -67,8 +67,8 @@
     "cost_usd": null,
     "cost_status": "unavailable",
     "user_corrections": 0,
-    "decision_outcome": "unknown",
-    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). decision_outcome is the asker's call and stays unknown. Source pin for scripts/e1-model-run.mjs refreshed 2026-12-04: the file changed only in the majority-of-N denominator; the checks this pilot exercised are unchanged."
+    "decision_outcome": "useful",
+    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). On 2026-12-04 the asker judged this answer useful (decision_outcome: useful); the process findings stand. Source pin for scripts/e1-model-run.mjs refreshed 2026-12-04: the file changed only in the majority-of-N denominator; the checks this pilot exercised are unchanged."
   },
   "completion": "partial"
 }

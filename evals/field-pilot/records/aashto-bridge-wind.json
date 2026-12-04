@@ -67,8 +67,8 @@
     "cost_usd": null,
     "cost_status": "unavailable",
     "user_corrections": 0,
-    "decision_outcome": "unknown",
-    "notes": "Process pilot on a standards-shaped question against a summary reference, not the standard. Verifier PARTIAL (free companions and edition omitted); goal-check NOT-DONE (provenance binding, craft record, and an absence claim anchored to paywall lines). decision_outcome is the asker's call and stays unknown."
+    "decision_outcome": "useful",
+    "notes": "Process pilot on a standards-shaped question against a summary reference, not the standard. Verifier PARTIAL (free companions and edition omitted); goal-check NOT-DONE (provenance binding, craft record, and an absence claim anchored to paywall lines). On 2026-12-04 the asker judged this answer useful (decision_outcome: useful); the process findings stand."
   },
   "completion": "partial"
 }
