@@ -19,6 +19,15 @@ is the minimum for every other research output.
 - **Plan:** [path, or "none — direct run"]
 ```
 
+The engineering-research template's binding fields are filled mechanically:
+
+```bash
+node scripts/provenance-bind.mjs <final> <provenance> --goal-check <record> --craft "<text>"
+```
+
+It writes exactly one Final artifact / SHA-256 / bytes, GOAL-CHECK, and Craft
+pass line; `--check` refuses a missing or stale field.
+
 A sidecar is not a badge: list what was actually checked, accepted, and
 rejected. If verification could not be completed, mark the output `blocked` or
 `partial` and name the missing checks.

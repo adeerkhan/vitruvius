@@ -15,10 +15,10 @@ argument-hint: "<research question or artifact to review> [--deep | --quick]"
 allowed-tools: Write Edit Bash Read
 license: MIT
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=f99b2924394996f3b7e24bb4901894425ad120236df3c00059f902c78d521a59 -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=6ef2835585af5a535aff94393f8ef7bc8cc448cc12416e5c51386641eda27418 -->
 
 # Engineering Research
 
@@ -211,6 +211,16 @@ Write the final artifact and provenance beside it:
 - **GOAL-CHECK:** E2E: scope=<pass|gap> prompt=<pass|gap> gates=G1:<pass|gap>,G2:<pass|gap>,G3:<pass|gap> flaws=<n> resolved=<n> unresolved=<n> ran=<phrase>
 - **Craft pass:** [direction; audit; changes; swap-test result]
 ```
+
+Fill the binding fields mechanically:
+
+```bash
+node scripts/provenance-bind.mjs <final> <provenance> --goal-check <record> --craft "<text>"
+```
+
+`--check` refuses a missing or stale field. Run it before delivery: the
+goal-check contract validates the binding fields, and the checker treats a
+missing craft line as a G3 gap.
 
 Run logging, the evidence ledger, labels, and evidence tiers follow
 `references/delivery-and-ledgers.md`. A validator pass proves shape and hashes,

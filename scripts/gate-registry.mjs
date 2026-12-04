@@ -165,6 +165,9 @@ export const REGISTRY = {
   "extract-document.mjs": { kind: "test" },
   "extract-pdf.mjs": { kind: "test" },
   "retrieval-bridge.mjs": { kind: "test" },
+  // Fills and verifies the sidecar binding block; reached by
+  // tests/engineering-research/test-provenance-bind.mjs.
+  "provenance-bind.mjs": { kind: "test" },
 
   // --- Reached by tests as spawned CLIs ---------------------------------
   "semantic-near-dup.mjs": { kind: "test" },
