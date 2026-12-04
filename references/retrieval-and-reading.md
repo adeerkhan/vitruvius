@@ -36,6 +36,15 @@ scope decision — is a coverage gap: record it as skipped with the reason, not
 as a failed search and not as negative coverage. Only an attempted search whose
 scope was read can support an absence claim.
 
+## A repository-absence claim needs a repository search
+
+"The repository does not contain X" is a claim about the repository, so it
+needs a repository search: name the pattern and the scope searched, and its
+result. A document that merely fails to mention the subject is not evidence of
+absence from the repository — that absence is `inferred` at best, never
+`verified`. (A paywall note, a title, or a summary that omits the topic proves
+only that the document omits it.)
+
 ## Query intent
 
 Match the search shape to the question. One query style for every question is
