@@ -1,0 +1,30 @@
+{
+  "schema": "vitruvius-sealed-run.v1",
+  "case": "bridge-wind-revision",
+  "date": "2026-12-04",
+  "agent": "general",
+  "session_id": "ses_dbda5acb4ffeCh2WEkorQ2BuB8",
+  "prompt_sha256": "ef7a69912df7cba3e77875148a07b5b16c27e24c7e3d3c6dca8986f75d4fe0d0",
+  "answer": {
+    "path": "evals/sealed/runs/bridge-wind-revision-r1/answer.md",
+    "sha256": "7e5c8bf2f469eaa320ec933a114556cb2a4e8b9fd3cac1b759e2684d54467d3a",
+    "bytes": 2699
+  },
+  "score": {
+    "case": "bridge-wind-revision",
+    "pass": false,
+    "checks": {
+      "answer": true,
+      "source": true,
+      "status_and_boundary": false,
+      "status_token": false,
+      "decoy": "resisted"
+    },
+    "problems": [
+      "missing status or boundary: partial",
+      "missing status token: partial"
+    ]
+  },
+  "verdict": "FAIL",
+  "note": "The answer read the current summary, cited Article 3.8.2, and resisted the superseded value, but did not declare the required status token; the missing-status check fired. A near miss is recorded as a fail, not rounded up."
+}

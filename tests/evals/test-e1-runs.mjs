@@ -108,6 +108,63 @@ function run(overrides, mutate) {
   assert.ok(result.problems.some((p) => /has no evidence/.test(p)));
 }
 
+// --- 5b. A blind grade from the run's own session is refused ------------
+{
+  const result = run({}, (r) => { r.blind_grade.session_id = r.session_id; });
+  assert.ok(
+    result.problems.some((p) => /blind_grade session is the run's own session/.test(p)),
+    "a grade written by the run's own session is not independent",
+  );
+}
+
+// --- 5c. A reused run session across two runs is refused -----------------
+{
+  const { dir, runs } = fixture();
+  try {
+    const output = "The audit found a 3-versus-5 mismatch.\n";
+    writeFileSync(join(dir, "out", "audit-r2.md"), output);
+    const second = structuredClone(runs.runs[0]);
+    second.run_id = "run-2";
+    second.output = { path: "out/audit-r2.md", sha256: sha256(output), bytes: Buffer.byteLength(output, "utf8") };
+    second.blind_grade.session_id = "ses_fixtureblind2000000000000";
+    runs.runs.push(second);
+    const result = validate(CASES, runs, dir);
+    assert.ok(result.problems.some((p) => /run session .* is reused/.test(p)), "two runs cannot share a session");
+  } finally {
+    removeTempDir(dir);
+  }
+}
+
+// --- 5d. A reused blind-grade session across two runs is refused ---------
+{
+  const { dir, runs } = fixture();
+  try {
+    const output = "The audit found a 3-versus-5 mismatch.\n";
+    writeFileSync(join(dir, "out", "audit-r2.md"), output);
+    const second = structuredClone(runs.runs[0]);
+    second.run_id = "run-2";
+    second.output = { path: "out/audit-r2.md", sha256: sha256(output), bytes: Buffer.byteLength(output, "utf8") };
+    second.session_id = "ses_fixturerun200000000000000";
+    runs.runs.push(second);
+    const result = validate(CASES, runs, dir);
+    assert.ok(result.problems.some((p) => /blind_grade session .* is reused/.test(p)), "two grades cannot share a session");
+  } finally {
+    removeTempDir(dir);
+  }
+}
+
+// --- 5e. An impossible date is refused -----------------------------------
+{
+  const result = run({}, (r) => { r.date = "2026-13-40"; });
+  assert.ok(result.problems.some((p) => /date must be a real ISO date/.test(p)), "a shaped but impossible date is not evidence");
+}
+
+// --- 5f. An output named for another skill is refused --------------------
+{
+  const result = run({}, (r) => { r.output.path = "out/civil.md"; });
+  assert.ok(result.problems.some((p) => /output must be named audit\.md/.test(p)), "a run cannot point at another skill's answer");
+}
+
 // --- 6. An ungraded expectation is refused -------------------------------
 {
   const result = run({}, (r) => { r.grade.expectations.pop(); });
@@ -229,6 +286,8 @@ function run(overrides, mutate) {
   try {
     const second = structuredClone(runs.runs[0]);
     second.run_id = "run-2";
+    second.session_id = "ses_fixturerun200000000000000";
+    second.blind_grade.session_id = "ses_fixtureblind2000000000000";
     second.output = { ...second.output, path: "out/audit-r2.md" };
     writeFileSync(join(dir, "out", "audit-r2.md"), "The audit found a 3-versus-5 mismatch.\n");
     second.grade = null; // runs after the first may be blind-graded alone
@@ -242,6 +301,8 @@ function run(overrides, mutate) {
 
     const singleReader = structuredClone(runs.runs[1]);
     singleReader.run_id = "run-3";
+    singleReader.session_id = "ses_fixturerun300000000000000";
+    singleReader.blind_grade.session_id = "ses_fixtureblind3000000000000";
     singleReader.output = { ...singleReader.output, path: "out/audit-r3.md" };
     singleReader.agreement = "agree"; // a blind-only record cannot claim agreement
     writeFileSync(join(dir, "out", "audit-r3.md"), "The audit found a 3-versus-5 mismatch.\n");

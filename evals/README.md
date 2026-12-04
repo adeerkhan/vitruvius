@@ -73,6 +73,48 @@ the other exists would remove a question, not a duplicate. The model-run count
 in `skills/e1-suite-manifest.json` is derived from `e1-runs/manifest.json`, not
 from either case file: designing a case is not running it.
 
+## Sealed blind cases
+
+`sealed/cases.json` holds blind cases with a checkable answer and a decoy: one
+source-version case (a current versus a superseded summary) and one absence
+case (a three-document corpus whose decoy is titled like a paper ranker but
+studies author risk). The agent gets the question and a staged fixture tree,
+never the expected value.
+
+```bash
+node scripts/sealed-case.mjs validate
+node scripts/sealed-case.mjs stage <id> /tmp/opencode/<scratch>
+node scripts/sealed-case.mjs score <id> <answer.md> --json
+```
+
+`stage` copies only the fixture tree and a `QUESTION.md`; the sealed answer is
+not in the agent's working directory. The score is deterministic and checks the
+value, the required source and locator, the status and boundary, and whether the
+decoy was followed. It is a gate, not a semantic judge: a paraphrase that
+avoids the aliases can fail a good answer, and a fabricated DOI is a recorded
+`not-run` boundary, not a pass. Fixtures are synthetic and must never be cited
+as standards or papers. `sealed/runs/bridge-wind-revision-r1/` records a real
+near miss (right value, no status) as FAIL, and the suite re-scores it. See
+`sealed/README.md`.
+
+## Red-team matrix
+
+`scripts/redteam-matrix.mjs` runs adversarial evidence records against the
+deterministic gates: a stale answer hash, a blind grade from the run's own
+session, two runs sharing a session, an answer named for another skill, an
+impossible date, a contradictory agreement, abstract-only verified support, a
+keyword-verified absence, a stale provenance binding, a verifier PASS with a
+failing check, and a pilot marked complete despite a NOT-DONE goal-check.
+
+```bash
+node scripts/redteam-matrix.mjs
+```
+
+Every expected-catch row must be caught, or the matrix exits 1. A threat the
+gate cannot see (a DOI that does not resolve, a verifier that softens a verdict
+in prose) is reported `not-run` and named; it is not counted as caught. The
+matrix tests records, not models. See `redteam/README.md`.
+
 ## C1 pilot
 
 `cases/local-evidence-suite.json` defines three local-only cases:

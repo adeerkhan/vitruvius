@@ -16,7 +16,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,6 +24,13 @@ const CASES_PATH = join(REPO_ROOT, "evals", "e1-cases.json");
 const RUNS_PATH = join(REPO_ROOT, "evals", "e1-runs", "manifest.json");
 
 const sha256 = (text) => createHash("sha256").update(text, "utf8").digest("hex");
+
+/** A real ISO calendar date, not just a YYYY-MM-DD-shaped string. */
+function isRealDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ""))) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
 
 function load(path, expectedSchema, label, problems) {
   if (!existsSync(path)) {
@@ -82,13 +89,18 @@ function validateRecord(run, cases, repoRoot) {
   if (run.fresh !== true) problems.push(`${where}: a blind run must be fresh`);
   if (!/^ses_/.test(String(run.session_id ?? ""))) problems.push(`${where}: missing subagent session id`);
   if (typeof run.run_id !== "string" || run.run_id === "") problems.push(`${where}: missing run_id`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(run.date ?? ""))) problems.push(`${where}: missing date`);
+  if (!isRealDate(run.date)) problems.push(`${where}: date must be a real ISO date`);
   if (typeof run.agent !== "string" || run.agent === "") problems.push(`${where}: missing agent`);
 
   const out = run.output ?? {};
   if (typeof out.path !== "string" || out.path === "") {
     problems.push(`${where}: output.path missing`);
   } else {
+    const n = runNumber(run.run_id);
+    const expectedName = n === 1 ? `${run.skill}.md` : `${run.skill}-r${n}.md`;
+    if (basename(out.path.replaceAll("\\", "/")) !== expectedName) {
+      problems.push(`${where}: output must be named ${expectedName}, not ${basename(out.path)} — a run cannot point at another skill's or run's answer`);
+    }
     const abs = join(repoRoot, out.path);
     if (!existsSync(abs)) {
       problems.push(`${where}: output file missing: ${out.path}`);
@@ -107,6 +119,8 @@ function validateRecord(run, cases, repoRoot) {
   problems.push(...checkGradeBlock(run.blind_grade, "blind_grade", expectations, where));
   if (!/^ses_/.test(String(run.blind_grade?.session_id ?? ""))) {
     problems.push(`${where}: blind_grade.session_id missing — an independent grade needs a fresh session`);
+  } else if (run.blind_grade.session_id === run.session_id) {
+    problems.push(`${where}: blind_grade session is the run's own session — that is not an independent grade`);
   }
   if (typeof run.note === "string" && run.note.trim() === "") problems.push(`${where}: note is empty`);
 
@@ -219,6 +233,29 @@ export function validate(casesDoc, runsDoc, repoRoot = REPO_ROOT) {
     if (check.problems.length === 0) {
       records.push(run.skill);
       validRuns.push(run);
+    }
+  }
+  // One fresh session per run and per grade. A reused session is not a second
+  // run or a second reader: it is the same context counted twice.
+  const runSessions = new Map();
+  const blindSessions = new Map();
+  for (const run of runs) {
+    const runSession = run?.session_id;
+    if (typeof runSession === "string" && runSession) {
+      if (runSessions.has(runSession)) {
+        problems.push(`run ${run?.skill}: run session ${runSession} is reused by ${runSessions.get(runSession)} — each run needs a fresh session`);
+      } else runSessions.set(runSession, run?.run_id);
+    }
+    const blindSession = run?.blind_grade?.session_id;
+    if (typeof blindSession === "string" && blindSession) {
+      if (blindSessions.has(blindSession)) {
+        problems.push(`run ${run?.skill}: blind_grade session ${blindSession} is reused by ${blindSessions.get(blindSession)} — each grade needs a fresh session`);
+      } else blindSessions.set(blindSession, run?.run_id);
+    }
+  }
+  for (const [blindSession, runId] of blindSessions) {
+    if (runSessions.has(blindSession)) {
+      problems.push(`run ${runId}: blind_grade session is also a run session (${blindSession}) — the reader must be independent of the writer`);
     }
   }
   const skills = [...new Set(records)].sort();

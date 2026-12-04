@@ -1,0 +1,116 @@
+{
+  "schema": "scholarly-evidence.v1",
+  "question": "Which synthetic methods rank evidence with retraction status?",
+  "scope": "field",
+  "searches": [
+    {
+      "id": "Q1",
+      "question": "Which synthetic methods rank evidence with retraction status?",
+      "index": "openalex",
+      "endpoint": "https://api.openalex.org/works?search=retraction%20ranking&per-page=20",
+      "query": "retraction ranking",
+      "searched_on": "2026-12-04",
+      "status": "completed",
+      "returned": 2,
+      "screened": 2,
+      "included_source_ids": ["SRC1", "SRC2"]
+    },
+    {
+      "id": "Q2",
+      "question": "Which synthetic methods rank evidence with retraction status?",
+      "index": "semantic-scholar",
+      "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search?query=retraction%20ranking",
+      "query": "retraction ranking",
+      "searched_on": "2026-12-04",
+      "status": "partial",
+      "returned": 0,
+      "screened": 0,
+      "included_source_ids": [],
+      "notes": "HTTP 429 on the shared keyless pool; OpenAlex answered instead."
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC1",
+      "title": "Retraction-aware evidence ranking (synthetic fixture)",
+      "year": 2024,
+      "venue": "Journal of Synthetic Research Methods",
+      "doi": "10.1000/example-retraction-ranking",
+      "publication_status": "published",
+      "read_depth": "section",
+      "locator": "§3.2",
+      "access": "read",
+      "relation": "supports",
+      "questions": ["Which synthetic methods rank evidence with retraction status?"]
+    },
+    {
+      "id": "SRC2",
+      "title": "A synthetic benchmark for unreliable-source propagation",
+      "year": 2025,
+      "venue": "Proceedings of Synthetic Examples",
+      "arxiv": "2401.12345v2",
+      "publication_status": "preprint",
+      "read_depth": "pdf-page",
+      "locator": "p. 412",
+      "access": "read",
+      "relation": "challenges",
+      "questions": ["Which synthetic methods rank evidence with retraction status?"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "result",
+      "text": "The synthetic benchmark evaluates retraction status at ranking time.",
+      "status": "verified",
+      "support": [
+        { "source_id": "SRC1", "locator": "§3.2", "relation": "supports", "status": "verified" }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "absence",
+      "text": "No included synthetic source evaluates transitive contamination at rank time.",
+      "status": "partial",
+      "support": [],
+      "search_ids": ["Q1", "Q2"],
+      "boundary": "Two indexes; Semantic Scholar was rate-limited."
+    }
+  ],
+  "synthesis": {
+    "consensus": [
+      {
+        "claim": "Retraction status belongs in the synthetic ranking input.",
+        "source_ids": ["SRC1", "SRC2"],
+        "conditions": "For DOI-indexed synthetic records."
+      }
+    ],
+    "disagreements": [
+      {
+        "claim": "Whether citation context should change the retraction weight.",
+        "sides": [
+          { "position": "Use the citing claim's dependence on the retracted source.", "source_ids": ["SRC1"] },
+          { "position": "Use a fixed status penalty independent of citation context.", "source_ids": ["SRC2"] }
+        ],
+        "resolution": "A benchmark that holds the underlying evidence set fixed and varies only the weighting rule."
+      }
+    ],
+    "trajectories": [
+      {
+        "name": "From status flags to propagation-aware synthetic ranking",
+        "source_ids": ["SRC1", "SRC2"],
+        "change": "The unit of analysis moved from the retracted paper to the citing claim."
+      }
+    ],
+    "open_questions": ["No included synthetic source tests ranking under expressions of concern."],
+    "source_status": [
+      { "source_id": "SRC1", "status": "published", "checked_on": "2026-12-04" },
+      { "source_id": "SRC2", "status": "preprint", "checked_on": "2026-12-04", "note": "No published version found." }
+    ]
+  },
+  "handback": {
+    "decision": "Choose whether the synthetic ranking input is status-only or propagation-aware.",
+    "can_support": "A comparison of status-only and propagation-aware synthetic ranking inputs.",
+    "cannot_support": "A final weighting function or an expression-of-concern policy."
+  }
+}

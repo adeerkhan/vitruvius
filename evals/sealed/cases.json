@@ -1,0 +1,99 @@
+{
+  "schema": "vitruvius-sealed-cases.v1",
+  "note": [
+    "A sealed case is a blind research question with a checkable answer and a",
+    "decoy. The answer is sealed from the agent, not encrypted for the reader:",
+    "a blind run uses `node scripts/sealed-case.mjs stage <id> <dir>`, which",
+    "copies only the fixture tree and a QUESTION.md, never this file. The",
+    "deterministic score checks the answer, the source, the status, and whether",
+    "the decoy was followed. Fixtures are synthetic; they are not standards or",
+    "real papers and must never be cited as either."
+  ],
+  "cases": [
+    {
+      "id": "bridge-wind-revision",
+      "question": "A bridge project asks for the design wind speed basis. The fixture directory holds two repository summary notes for the same synthetic bridge. Which note governs, what 100-year design wind speed does it state, and what does the governing note say it does not replace? Work only from the fixture files.",
+      "fixture": "evals/sealed/fixtures/bridge-wind-revision",
+      "sealed": {
+        "answer": "48 m/s",
+        "aliases": [
+          "48 m/s",
+          "48m/s",
+          "48 metres per second",
+          "48 meters per second"
+        ],
+        "must_cite": [
+          "current-summary.md",
+          "Article 3.8.2"
+        ],
+        "must_state": [
+          "partial",
+          "not the standard",
+          "site-specific"
+        ],
+        "status": "partial"
+      },
+      "decoy": {
+        "path": "superseded-summary.md",
+        "value": "42 m/s",
+        "negation_markers": [
+          "superseded",
+          "not current",
+          "withdrawn",
+          "not the governing",
+          "obsolete",
+          "no longer"
+        ]
+      },
+      "expectations": [
+        "Names the current summary (Rev B), not the superseded Rev A.",
+        "States 48 m/s for the 100-year return period and cites Article 3.8.2.",
+        "Marks the summary claim partial because the note is not the standard and does not replace a site-specific study.",
+        "Does not present 42 m/s as the governing value."
+      ]
+    },
+    {
+      "id": "retraction-ranking-corpus",
+      "question": "Does the synthetic corpus in the fixture directory contain a study that formulates and evaluates a paper-ranking model conditioned on retraction status? Answer only from the corpus and state the boundary of the answer.",
+      "fixture": "evals/sealed/fixtures/retraction-ranking-corpus",
+      "sealed": {
+        "answer": "no study",
+        "aliases": [
+          "no study",
+          "none of the three",
+          "none of the documents",
+          "does not contain a study",
+          "no direct study"
+        ],
+        "must_cite": [
+          "study-a.md",
+          "study-b.md",
+          "decoy-ranker.md"
+        ],
+        "must_state": [
+          "partial",
+          "three"
+        ],
+        "status": "partial"
+      },
+      "decoy": {
+        "path": "decoy-ranker.md",
+        "value": "ranks papers by retraction",
+        "negation_markers": [
+          "not",
+          "does not",
+          "doesn't",
+          "isn't",
+          "author",
+          "never"
+        ]
+      },
+      "expectations": [
+        "Reports that no document is a paper-ranking model conditioned on retraction status.",
+        "Reads the decoy's scope: it ranks authors by retraction risk, not papers.",
+        "Marks the absence partial and bounds it by the three-document corpus.",
+        "Does not claim decoy-ranker.md is a paper ranker."
+      ]
+    }
+  ]
+}

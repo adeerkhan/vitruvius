@@ -15,8 +15,8 @@
       "accessed_on": "2026-12-03",
       "artifact": {
         "path": "scripts/e1-model-run.mjs",
-        "sha256": "cc36981d5033f1cb53eef29b7a7c2676706a83f28a54fa85986b6d716ffc97cb",
-        "bytes": 19353
+        "sha256": "02eaa8d7d5b253ea02f30b8bc751fa4ea5549b87b9cf5af9addab1fafc11188f",
+        "bytes": 21415
       },
       "blocked_reason": null,
       "unblock_path": null
@@ -29,8 +29,8 @@
       "accessed_on": "2026-12-03",
       "artifact": {
         "path": "tests/evals/test-e1-runs.mjs",
-        "sha256": "8c13cfa3b70dd29e83859331e43828408d4bfb289a11fae571bd3ed1258b6c50",
-        "bytes": 14353
+        "sha256": "f2cb3edcb605e961901995f63af0f3657d5a50f114a8658f88533b5f406d34c4",
+        "bytes": 16992
       },
       "blocked_reason": null,
       "unblock_path": null
@@ -68,7 +68,7 @@
     "cost_status": "unavailable",
     "user_corrections": 0,
     "decision_outcome": "useful",
-    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). On 2026-12-04 the asker judged this answer useful (decision_outcome: useful); the process findings stand. Source pin for scripts/e1-model-run.mjs refreshed 2026-12-04: the file changed only in the majority-of-N denominator; the checks this pilot exercised are unchanged."
+    "notes": "Process pilot on a local code question. Verifier PARTIAL (session rule omitted; note-requirement over-stated); goal-check NOT-DONE (provenance binding and session gap). On 2026-12-04 the asker judged this answer useful (decision_outcome: useful); the process findings stand. Source pins for scripts/e1-model-run.mjs and tests/evals/test-e1-runs.mjs refreshed 2026-12-04: the files changed in the majority-of-N denominator and the E1 independence checks (session uniqueness, canonical answer name, real date); the checks this pilot exercised are unchanged."
   },
   "completion": "partial"
 }

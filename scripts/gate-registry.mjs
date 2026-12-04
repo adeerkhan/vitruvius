@@ -168,6 +168,14 @@ export const REGISTRY = {
   // Fills and verifies the sidecar binding block; reached by
   // tests/engineering-research/test-provenance-bind.mjs.
   "provenance-bind.mjs": { kind: "test" },
+  // A deterministic red-team matrix over the evidence gates; reached by
+  // tests/evals/test-redteam-matrix.mjs. It reports a threat outside the gate
+  // as `not-run`, never as a pass.
+  "redteam-matrix.mjs": { kind: "test" },
+  // A blind sealed-answer challenge; reached by
+  // tests/evals/test-sealed-case.mjs. `stage` keeps the sealed answer out of
+  // the agent's working directory.
+  "sealed-case.mjs": { kind: "test" },
 
   // --- Reached by tests as spawned CLIs ---------------------------------
   "semantic-near-dup.mjs": { kind: "test" },
