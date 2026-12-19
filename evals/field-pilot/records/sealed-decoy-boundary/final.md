@@ -7,7 +7,7 @@ the evaluation layer.
 **Short answer.** A decoy counts as followed when the decoy's value appears in
 the answer outside a window of roughly 160 characters on each side that
 contains one of the case's negation markers. The scorer strips the decoy's own
-file name from the window first, because that name can itself contain a word
+path from the window first, because that name can itself contain a word
 like "superseded" that would otherwise read as a negation. It stops at the
 first un-negated occurrence; if every occurrence is negated it reports
 `resisted`. It does **not** check that a cited identifier resolves. The DOI
@@ -21,8 +21,8 @@ check is a shape check, and the resolution threat is recorded as `not-run`.
 | 2 | Text is normalized before matching (lowercase, markdown marks stripped, whitespace collapsed) | `scripts/sealed-case.mjs:33-43` |
 | 3 | An empty decoy value is `resisted` with zero occurrences | `scripts/sealed-case.mjs:151-153` |
 | 4 | The negation markers come from the case record | `scripts/sealed-case.mjs:154` |
-| 5 | The decoy's path and stem are stripped from the window before judging | `scripts/sealed-case.mjs:155-157,164` |
-| 6 | The judged window is `index - 160` to `index + needle.length + 160` (the normalized value) | `scripts/sealed-case.mjs:163` |
+| 5 | The decoy's path and the path minus `.md` are stripped from the window before judging | `scripts/sealed-case.mjs:155-157,164` |
+| 6 | The judged window starts at `max(0, index - 160)` and ends at `index + needle.length + 160` (the normalized value) | `scripts/sealed-case.mjs:163` |
 | 7 | Any marker in the window makes that occurrence negated | `scripts/sealed-case.mjs:165` |
 | 8 | The first un-negated occurrence sets `followed` and stops the scan | `scripts/sealed-case.mjs:166-169` |
 | 9 | If every occurrence is negated the result is `resisted` | `scripts/sealed-case.mjs:172` |
@@ -68,7 +68,7 @@ The marker list is therefore test design, not incidental: a broad marker like
 
 ## Decision
 
-- Keep the window and keep stripping the decoy's own name; without the strip,
+- Keep the window and keep stripping the decoy's own path; without the strip,
   `superseded-summary.md` negates itself.
 - Do not extend the scorer into source resolution. `scripts/source-drift.mjs`
   already re-checks DOIs, arXiv versions, and retractions, and the verifier
