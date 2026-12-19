@@ -16,7 +16,11 @@ missingArtifact.metrics[0].artifacts.push("tasks/benchmark/does-not-exist.md");
 assert.ok(validateEvidenceRegistry(missingArtifact, root).errors.some((error) => /artifact does not exist/.test(error)));
 
 const hiddenBlocker = structuredClone(registry);
-hiddenBlocker.metrics.at(-1).model = "unknown";
+// Find the blocked metric by status, not by position: appending a verified
+// metric must not quietly turn this check into a no-op.
+const blockedMetric = hiddenBlocker.metrics.find((metric) => metric.status === "blocked");
+assert.ok(blockedMetric, "the registry has a blocked metric to mutate");
+blockedMetric.model = "unknown";
 assert.ok(validateEvidenceRegistry(hiddenBlocker, root).errors.some((error) => /blocked metric must say which user input/.test(error)));
 
 const privateClaim = structuredClone(registry);
