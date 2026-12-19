@@ -53,6 +53,8 @@ assert.match(methodSurface, /Direction: five lines/i, "the method requires the f
 assert.match(methodSurface, /swap test/i, "the method requires the swap test");
 assert.match(methodSurface, /Claim preservation/i, "the method requires claim preservation");
 assert.match(methodSurface, /No craft findings/i, "an empty craft audit is a valid result");
+assert.match(methodSurface, /no word-count\s+target/i, "the craft contract has no word-count target");
+assert.match(methodSurface, /re-derive it from the original numbers/i, "the craft contract re-derives arithmetic after an edit");
 assert.match(methodSurface, /lead finding or exhibit/i, "the method requires one lead exhibit");
 assert.match(methodSurface, /Summary contract/i, "the draft contract requires a decision-first summary");
 assert.match(methodSurface, /One finding appears once/i, "the draft contract requires finding dedup");

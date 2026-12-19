@@ -134,7 +134,9 @@ A lone weak tell in otherwise human prose is not a reason to rewrite it.
 Lowercase sentences, `lmk`, fragments, and emphatic repetition are register,
 not defects when they carry the writer's meaning. Two unrelated tells in the
 same passage make it a rewrite target; one tell does not. With no tell, return
-the file byte-identical.
+the file byte-identical. Identify what sounds off before changing a passage: a
+different verb or word order may be the whole fix. There is no word-count
+target; length is an output, not a goal.
 
 Preserve the writer's voice: blunt wording, deliberate informality, stated
 uncertainty, and asides that carry meaning stay unless they change a claim. A
@@ -241,6 +243,9 @@ The craft pass may change how the report says it, never what it claims.
 - If a change would alter meaning, stop: go back to the evidence step, fix the
   claim, and re-verify. A changed number is a verification event, not a style
   edit.
+- When an edit touches a count, total, percentage, or unit conversion,
+  re-derive it from the original numbers and units. A figure that no longer
+  adds up is a verification failure, not a wording choice.
 - Run the deterministic craft audit before and after:
   `node scripts/check-output-quality.mjs <file> --craft`. In strict mode, it
   fails on the mechanical signs; the judgment calls stay with the reader.
