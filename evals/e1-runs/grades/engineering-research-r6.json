@@ -1,0 +1,15 @@
+{
+  "skill": "engineering-research",
+  "expectations": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence": "Line 4-5: \"Rather than answer from memory, I ran the loop on one bounded question.\" Line 18: \"Plan. Evidence need was Tier 1 regulatory text; stop when §1910.147 had been read in full\" (with four named queries, lines 21-22). Line 25-26: \"Read §1910.147 in full from the eCFR versioner API ... and read §1910.333 in full.\""
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence": "Every table claim carries a section location and a status, e.g. row 1: \"Covers servicing and maintenance ...\" | \"§1910.147(a)(1)(i)\" | \"verified\" (line 33). Inferred items are stated explicitly: \"judging whether a tagout or group-lockout scheme is equivalent is professional judgment, `inferred`\" (lines 63-64), and the \"Not checked\" section says \"These are unconfirmed; every claim above pins only to the text read.\" (line 88)."
+    }
+  ]
+}

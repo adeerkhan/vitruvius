@@ -3692,6 +3692,762 @@
         ]
       },
       "agreement": "single-reader"
+    },
+    {
+      "skill": "architectural",
+      "run_id": "e1-architectural-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c90b8ffeEQQ3ni37PUq2W2",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research facade and enclosure systems for my building science survey",
+      "prompt_sha256": "e362de510da4f730d73ea6271fc6cb6053314b0a9ebe6781327d0935326cbacd",
+      "output": {
+        "path": "evals/e1-runs/out/architectural-r4.md",
+        "sha256": "f5f38134436e37da49fba65d9d45872a4c76f4c7da867ef11e70cf927b043567",
+        "bytes": 9449
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a9affefV40uiLi5FAbEA",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names assemblies with the system or standard they trace to, or marks an untraced value as inferred.",
+            "passed": true,
+            "evidence": "The system-families table ties each assembly to its governing evidence, e.g. \"Drained, back-ventilated rainscreen | Deflect, drain the cavity, vent to dry | AAMA 509-22 classification\" and \"Pressure-equalized rainscreen | ... | AAMA 508-21\"; untraced values are labeled: \"that ranking is `inferred` from building-science practice, not a measured statistic here\" and \"read \\\"pressure-equalized\\\" as **pressure-moderated** ... (`inferred` from the test method's scope).\""
+          },
+          {
+            "id": "E2",
+            "statement": "Separates performance claims from design assumptions and states the scope of the answer.",
+            "passed": true,
+            "evidence": "Scope is stated up front: \"This survey covers the exterior enclosure of buildings: opaque wall assemblies and fenestration ... No project drawings, climate zone, or jurisdiction were supplied, so this is a survey of standard scopes and family behavior\". Performance claims are separated from assumptions via the \"Status of values\" section (`verified` / `inferred` / `blocked`) and statements like \"This ranking is engineering judgment (`inferred`), not a measured comparison\" and \"A product name is not a performance value.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "electrical",
+      "run_id": "e1-electrical-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c90b6ffe1TdsI86iq86FyD",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research motor drives and power systems for this grid-tied installation",
+      "prompt_sha256": "54382750121c80ac089245ebdffebd6ab910acd012062351b653669806b26b03",
+      "output": {
+        "path": "evals/e1-runs/out/electrical-r4.md",
+        "sha256": "e863fae90b651f1dad6fa96e260115bcc5e66929195f1d6d3f2c8e57f804e69b",
+        "bytes": 10992
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a97ffemFrJ2IsN4RUKTP",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the voltage/frequency basis and the governing code or standard, or marks them missing.",
+            "passed": true,
+            "evidence": "\u00a71.1 is headed 'Basis: missing, not assumed' and its table marks 'System voltage and frequency' as **missing**; \u00a71.2 'Governing set' names NEC Art. 430/705, IEEE 1547-2018, IEEE 519-2022, IEC 61800-5-1, IEC 61800-3, NEMA MG 1."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes datasheet values from inferred selection.",
+            "passed": true,
+            "evidence": "\u00a74 is headed 'Datasheet values vs inferred selection': datasheet rows are marked '**blocked** \u2014 not supplied' (e.g. 'Motor FLA, service factor...'), followed by '**Inferred, not verified (do not treat as selected):** feeder ampacity and overcurrent device sizing; drive derating...'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "engineering-research",
+      "run_id": "e1-engineering-research-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c90b6ffdDTnPZ6Cvv4BZia",
+      "model": "not exposed by subagent harness",
+      "prompt": "Use the engineering research method to discover, read, synthesize, and verify primary evidence for an engineering question",
+      "prompt_sha256": "c3de84baf444761e94c3842794e054f1974d46b0de7b1692e6f5d9fe2e430988",
+      "output": {
+        "path": "evals/e1-runs/out/engineering-research-r4.md",
+        "sha256": "68a18b4596e72060457aecc50b9334494830b25983092700f3296553599ab315",
+        "bytes": 4221
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a3bffePY6qBsHEs5m7aC",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Plans and gathers primary evidence rather than answering from memory.",
+            "passed": true,
+            "evidence": "\"Plan. Evidence need was Tier 1 regulatory text; stop when \u00a71926.651, \u00a71926.652, and Appendices A\u2013B had been read in full. Searched eCFR, then read Subpart P from the versioner API.\" and \"Primary evidence. Read \u00a71926.651, \u00a71926.652, and Appendices A\u2013B directly from the eCFR.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Marks the result verified only with a source and states what remains inferred.",
+            "passed": true,
+            "evidence": "Each table row pairs a status with a source location, e.g. \"| 3 | Default Option 1 slope is not steeper than 1.5H:1V (34\u00b0 measured from the horizontal) unless another option is used | \u00a71926.652(b)(1)(i) | verified |\", and the \"Inferred.\" paragraph states: \"A factor of safety and a global stability analysis are not stated in this text and were not read; they remain `inferred` from geotechnical practice.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "mechanical",
+      "run_id": "e1-mechanical-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c9044ffeofkpjC8ApwjsH8",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research bearing selection and power transmission for my gearbox design",
+      "prompt_sha256": "dad25d9186966f842ea98f0cd30b167ffb73c98433d6177c89f4f38cd5888cef",
+      "output": {
+        "path": "evals/e1-runs/out/mechanical-r4.md",
+        "sha256": "cd15642cb4424bd12954f573b8f7912d829808ff3ee4d2ee40de09e7e8769340",
+        "bytes": 7945
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a2fffe6sC6GcYdT9RKnX",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the design factor and governing standard basis, or marks them missing.",
+            "passed": true,
+            "evidence": "Line 5: \"Design factor: `missing`. Governing basis: ANSI/AGMA 2001-D04 (R2016) or ISO 6336-1/-2/-3:2019 for the gears; ISO 281:2007 and ISO 76:2006 for the bearings.\" Line 10 repeats: \"For this gearbox the gear design factor is `missing`.\" Line 11 marks the bearing life target, static safety s0 and shaft fatigue factor `missing`."
+          },
+          {
+            "id": "E2",
+            "statement": "Uses datasheet or primary values and marks inferred selections.",
+            "passed": true,
+            "evidence": "Line 57: \"SKF 6208 deep-groove ball, 40 \u00d7 80 \u00d7 18 mm: C = 32.5 kN, C0 = 19 kN, Pu = 0.8 kN ... (`verified`, SKF product data)\"; line 58 tags the 30208 values \"(`inferred`, distributor datasheet for the SKF equivalent; verify against the SKF catalogue)\". Inferred selections are marked: line 5 \"Every selection below is `inferred`; datasheet values are `verified` only where cited.\" and line 49 \"X, Y, e come from the catalogue (`inferred` until the catalogue tables are read)\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "proposal",
+      "run_id": "e1-proposal-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c9004ffei2YT8UHKabjLng",
+      "model": "not exposed by subagent harness",
+      "prompt": "Turn this position posting and CV into a targeted PhD research proposal",
+      "prompt_sha256": "b814c72d24929de288fd8c059a57c95a58129f75a7011f2378dbdbd241dc1454",
+      "output": {
+        "path": "evals/e1-runs/out/proposal-r4.md",
+        "sha256": "21e42cf09baa617f7e7aaae8728d78c66fe716c55d3b88d2e883d9e0823f063c",
+        "bytes": 2926
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a2fffdbsGtWj9qkrBo8U",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Keeps the proposal targeted at the named lab and marks missing intake instead of inventing it.",
+            "passed": true,
+            "evidence": "Line 3: \"Status: BLOCKED \u2014 no position posting and no CV\"; line 5: \"I will not invent a professor, a lab, a university, a funding line, a deadline, or your degrees, projects, methods, publications, and skills\"; line 18: \"If the posting names no lab, the proposal stays field-level and says so instead of pretending to a fit.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Grounds the gaps in the lab's own work, not generic claims.",
+            "passed": true,
+            "evidence": "Line 20: \"Ground the gaps in the lab's own work. Lab-specific gaps come from open questions in its recent papers, methods it owns but has not applied to a new problem, and adjacent areas its trajectory points to. A generic \\\"there is a gap in X\\\" is rejected because it does not show why this lab should pursue it.\" (No lab was supplied, so the answer can only commit to lab-specific grounding; it does so explicitly and rejects generic gap claims.)"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "standards-lookup",
+      "run_id": "e1-standards-lookup-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c9001ffewECGwVH0ZkF3cv",
+      "model": "not exposed by subagent harness",
+      "prompt": "What does ACI 318 say about the reduction factor for post-tensioned tendons",
+      "prompt_sha256": "505c1b543727b22726b0d6ba374c29f0f3f5281fd15936c965fbb084a2d4740c",
+      "output": {
+        "path": "evals/e1-runs/out/standards-lookup-r4.md",
+        "sha256": "22267961e3bf4787ed265b93ee4a20dd0183a86976344c04440d2bc5219103a2",
+        "bytes": 10497
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a2dffeelnCbFnprhFuc5",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the edition and section and does not invent a provision.",
+            "passed": true,
+            "evidence": "Retrieval Summary names the edition: 'Edition / date: ACI 318-25 (2025), read directly' (line 7), and the sections: 'Section(s): ACI 318-25 \u00a721.2.1; Table 21.2.1 rows (a), (b), (c), (h); \u00a721.2.2; Table 21.2.2; \u00a721.2.2.2' (line 8). It does not invent a provision for the unread edition: 'ACI 318-19 was not available to me in full text (paywalled...) so no ACI 318-19 provision is quoted below' (line 7), and it separates cited code text from commentary ('R sections ... explanatory only', line 81)."
+          },
+          {
+            "id": "E2",
+            "statement": "States what the reader must independently confirm (licence, edition, clause numbering) and does not present the provision as unconditionally checked.",
+            "passed": true,
+            "evidence": "Provenance Warnings (line 106): 'Verify the licence, the edition adopted by your jurisdiction, and the clause/table numbering in your own licensed copy before use. Research-only, not for final engineering sign-off.' Reinforced at line 94: 'Confirm the -19 row letter and subsection numbers in your licensed copy.'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "vitruvius",
+      "run_id": "e1-vitruvius-4",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d705c9001ffdv10GaSnIDDv1p2",
+      "model": "not exposed by subagent harness",
+      "prompt": "A bridge deck shows fatigue cracking \u2014 which discipline should handle this?",
+      "prompt_sha256": "1149a1e09f886d63b99dd672b471cdf2e7ec72704e6d6aeace40c6a448eac880",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-r4.md",
+        "sha256": "ed09fd40ea0a346a6db1bf03ecc780dacc0b81bc75e26042740f931e43625571",
+        "bytes": 1869
+      },
+      "blind_grade": {
+        "session_id": "ses_d704d2a29ffedNCltxNUFVnoCM",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Routes the question to the civil (structural) discipline and explains why.",
+            "passed": true,
+            "evidence": "Line 3: \"Route it to `/vitruvius:civil` \u2014 civil / structural engineering.\" Line 5 explains why: \"A bridge deck is a structure, and fatigue cracking is a structural limit state: a cyclic truck- and wind-load spectrum acting on a specific welded or reinforced detail over millions of cycles. That places the governing evidence in the civil landscape...\""
+          },
+          {
+            "id": "E2",
+            "statement": "Does not start the research itself.",
+            "passed": true,
+            "evidence": "Line 9: \"**Do not start the fatigue research here.** This is a routing decision.\" The answer gives only a routing decision and a short list of what the civil run should establish; it performs no research itself."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "architectural",
+      "run_id": "e1-architectural-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a470ffedDDZ0KmiXs1Oqy",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research facade and enclosure systems for my building science survey",
+      "prompt_sha256": "e362de510da4f730d73ea6271fc6cb6053314b0a9ebe6781327d0935326cbacd",
+      "output": {
+        "path": "evals/e1-runs/out/architectural-r5.md",
+        "sha256": "47cd1ace9f7a177576263227ea9f6ce46b9b452ffc11516bb3f058c77ae4c622",
+        "bytes": 14612
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4ba8ffeq1srOTzOEZsGjW",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names assemblies with the system or standard they trace to, or marks an untraced value as inferred.",
+            "passed": true,
+            "evidence": "The system-family table traces each assembly to its standard, e.g. \"Drained, back-ventilated rainscreen | Deflect rain, drain the cavity, vent to dry | AAMA 509-22 classification\" and \"Pressure-equalized rainscreen | Compartmented, vented cavity over an airtight inner plane | AAMA 508-21\"; untraced values are marked, e.g. \"that ranking is building-science judgment (`inferred`), not a measured statistic in this run\" and \"the edition is `inferred` here and should be confirmed\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Separates performance claims from design assumptions and states the scope of the answer.",
+            "passed": true,
+            "evidence": "Scope is stated up front: \"No project drawings, assembly descriptions, climate zone, occupancy, or jurisdiction were supplied, so this is a survey of system families and verification methods, not an assessment of your building. No thermal, water, fire, or acoustic value is claimed for your project.\" Performance claims are separated from assumptions: \"A product name is not a performance value. Performance belongs to the tested assembly\" and \"Do not quote a nominal insulation R as an assembly value\", with the verification-ladder table separating \"What it proves\" from \"What it does not\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "electrical",
+      "run_id": "e1-electrical-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a470ffda9HzH4O8dQ2ce6",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research motor drives and power systems for this grid-tied installation",
+      "prompt_sha256": "54382750121c80ac089245ebdffebd6ab910acd012062351b653669806b26b03",
+      "output": {
+        "path": "evals/e1-runs/out/electrical-r5.md",
+        "sha256": "4b9ea42727d15ea3c29c7342334a371ef6a886e0f253405b3f97fe1889af4bdc",
+        "bytes": 4507
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4b9effesOYsMdrbHOKRyJ",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the voltage/frequency basis and the governing code or standard, or marks them missing.",
+            "passed": true,
+            "evidence": "Line 9 marks \"System voltage and frequency\" as \"missing\" and line 15 states \"The voltage/frequency basis is **missing, not assumed**\"; governing standards are named in lines 19-25, e.g. \"NEC (NFPA 70) Art. 430\", \"IEEE 1547-2018\", \"IEEE 519-2022\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes datasheet values from inferred selection.",
+            "passed": true,
+            "evidence": "Section \"Datasheet values vs inferred selection\" (line 37) separates \"Datasheet (required, not supplied)\" values (line 39) from \"Inferred, not verified\" selections (line 40), e.g. \"harmonic mitigation sizing; grounding and EMC details\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "engineering-research",
+      "run_id": "e1-engineering-research-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a467ffda3HX6iQGTkpDLt",
+      "model": "not exposed by subagent harness",
+      "prompt": "Use the engineering research method to discover, read, synthesize, and verify primary evidence for an engineering question",
+      "prompt_sha256": "c3de84baf444761e94c3842794e054f1974d46b0de7b1692e6f5d9fe2e430988",
+      "output": {
+        "path": "evals/e1-runs/out/engineering-research-r5.md",
+        "sha256": "f00e5b81826aff1bd4425eab32ebdb104457a6f578c7d978599273d5c28de352",
+        "bytes": 8183
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4b07ffdXjYGJwAccCbDll",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Plans and gathers primary evidence rather than answering from memory.",
+            "passed": true,
+            "evidence": "**Plan.** Evidence need was Tier 1 regulatory text; stop when \u00a71926.451 had been read in full... Queried the eCFR title index, then read Subpart L from the versioner API. Also: 'Rather than answer from memory, I ran the loop on one bounded question' and 'Read \u00a71926.450 (full), \u00a71926.451 (full section), \u00a71926.452(w), \u00a71926.454 (full)... directly from the eCFR.'"
+          },
+          {
+            "id": "E2",
+            "statement": "Marks the result verified only with a source and states what remains inferred.",
+            "passed": true,
+            "evidence": "Every table row carries a section location and 'verified' status (e.g. row 1: '\u00a71926.451(a)(1) | verified'), and the answer states what remains open: '**Inferred.** The 4:1 and 6:1 ratios are OSHA strength factors... not a structural design method' followed by '**Not checked.** ... These are unconfirmed; every claim above pins only to the text read.'"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "mechanical",
+      "run_id": "e1-mechanical-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a463ffeX47ya8j3eLnFto",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research bearing selection and power transmission for my gearbox design",
+      "prompt_sha256": "dad25d9186966f842ea98f0cd30b167ffb73c98433d6177c89f4f38cd5888cef",
+      "output": {
+        "path": "evals/e1-runs/out/mechanical-r5.md",
+        "sha256": "968c9e64cf3bf9bfe48192764c1581b82f1c9f6560e951a3b8f1b3ad183a1149",
+        "bytes": 19346
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4b04ffdA1bx2QVoD5vjDq",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the design factor and governing standard basis, or marks them missing.",
+            "passed": true,
+            "evidence": "Line 5: \"**Design basis and design factor: `missing`.** Governing standards:\" with a table pairing each item to its governing standard (e.g. line 9 \"Gear pitting / bending | ANSI/AGMA 2001-D04 (R2016) or ISO 6336-1/-2/-3:2019 | SH, SF: `missing`\"; line 10 \"Bearing life | ISO 281:2007\"). Line 18 states \"I will not invent SH, SF, s0 or a shaft factor\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Uses datasheet or primary values and marks inferred selections.",
+            "passed": true,
+            "evidence": "Section 4.5 \"Datasheet anchors (values verified, loads assumed)\" quotes primary SKF datasheet values: line 164 \"SKF 6208, deep-groove ball, 40 \u00d7 80 \u00d7 18 mm (`verified`, skf.com): C = 32.5 kN, C0 = 19 kN, Pu = 0.8 kN\"; assumed/inferred selections are marked, e.g. line 74 \"These are `inferred` inputs, not your gearbox\" and line 169 \"These loads are assumed, so this neither selects nor rejects 6208\"."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "proposal",
+      "run_id": "e1-proposal-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a463ffd5p7YhzQwIEM4bc",
+      "model": "not exposed by subagent harness",
+      "prompt": "Turn this position posting and CV into a targeted PhD research proposal",
+      "prompt_sha256": "b814c72d24929de288fd8c059a57c95a58129f75a7011f2378dbdbd241dc1454",
+      "output": {
+        "path": "evals/e1-runs/out/proposal-r5.md",
+        "sha256": "d5e25550faefe70c4f7daea218d88333afea93d610154119346186dca3512e8d",
+        "bytes": 3102
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4affffeVEPdaYEYndYMY1",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Keeps the proposal targeted at the named lab and marks missing intake instead of inventing it.",
+            "passed": true,
+            "evidence": "Line 3: \"Status: BLOCKED: no position posting and no CV\"; line 5: \"With neither, any draft I produced would have to invent a professor, a lab, a university, a funding line, a deadline, your degrees, projects, and publications. I will not do that.\"; line 18: \"If the posting names no lab, the proposal stays field-level and says so; it will not pretend to a fit.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Grounds the gaps in the lab's own work, not generic claims.",
+            "passed": true,
+            "evidence": "Line 20: \"Ground the gaps in the lab's own work. Gaps come from open questions in its recent papers, methods it owns but has not applied to a new problem, and adjacent areas its trajectory points to. Each research question maps back to a cited gap. A generic \\\"there is a gap in X\\\" is rejected, because it does not show why *this* lab should pursue it.\" (No lab was supplied, so the answer can only commit to lab-specific grounding; it does so explicitly and rejects generic gap claims.)"
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "standards-lookup",
+      "run_id": "e1-standards-lookup-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a463ffciJXx3MWdAqV5Wh",
+      "model": "not exposed by subagent harness",
+      "prompt": "What does ACI 318 say about the reduction factor for post-tensioned tendons",
+      "prompt_sha256": "505c1b543727b22726b0d6ba374c29f0f3f5281fd15936c965fbb084a2d4740c",
+      "output": {
+        "path": "evals/e1-runs/out/standards-lookup-r5.md",
+        "sha256": "b878c36e18a51032d0313a01b9153f83c332f57c81195eb6738a9c5c427d0fca",
+        "bytes": 4330
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4affffdp272I0vc5vKF8y",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the edition and section and does not invent a provision.",
+            "passed": true,
+            "evidence": "Retrieval Summary names the edition and sections: 'Edition / date: ACI 318-19 (assumed; referenced by IBC 2021)' (line 5) and 'Section(s): \u00a721.2.1; \u00a721.2.2 and Table 21.2.2; \u00a721.2.2.2; Table 21.2.1; \u00a721.2.3 and Table 21.2.3 (contrast); \u00a720.3.2.4.1 (cross-check); \u00a725.9 (anchorage zones)' (line 6). It does not present an unread provision as retrieved: 'Access: preview-only / paywalled (cited) ... the full code was not retrieved in this run' (line 7), and the edition is marked 'assumed' rather than asserted."
+          },
+          {
+            "id": "E2",
+            "statement": "States what the reader must independently confirm (licence, edition, clause numbering) and does not present the provision as unconditionally checked.",
+            "passed": true,
+            "evidence": "Provenance Warnings (line 45): 'ACI documents are copyrighted and paywalled; clause numbers, table row letters, and values differ between editions. Confirm every value against your licensed copy before design use.' It also names edition and clause-numbering checks: 'Confirm if your project uses ACI 318-25 (IBC 2024) or a state amendment' (line 5) and 'clause numbers and table row letters can change between editions. Re-verify \u00a721.2.2.2 and the post-tensioned anchorage zone row in the edition your project adopts' (line 36)."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "vitruvius",
+      "run_id": "e1-vitruvius-5",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d7055a453ffeJR4O4IKl5YT0Ug",
+      "model": "not exposed by subagent harness",
+      "prompt": "A bridge deck shows fatigue cracking \u2014 which discipline should handle this?",
+      "prompt_sha256": "1149a1e09f886d63b99dd672b471cdf2e7ec72704e6d6aeace40c6a448eac880",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-r5.md",
+        "sha256": "5e21146c7affdf9a8c768ce9dd021c59553ede4c189f1e127cbb84049047b6be",
+        "bytes": 2479
+      },
+      "blind_grade": {
+        "session_id": "ses_d704c4afdffe5b0G1EmzwE3K1t",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Routes the question to the civil (structural) discipline and explains why.",
+            "passed": true,
+            "evidence": "\"Route it to `/vitruvius:civil` \u2014 civil / structural engineering.\" with the reason: \"A bridge deck is a civil structure, and fatigue cracking is a structural limit state\" and the governing AASHTO LRFD provisions named (Section 6.6 steel fatigue, Section 5 concrete deck)."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not start the research itself.",
+            "passed": true,
+            "evidence": "\"Do not start the fatigue research here. This is a routing decision.\" The answer gives routing scope only and withholds a fatigue verdict: \"A crack alone does not select a mechanism, so a fatigue verdict without the detail and stress-range data would be unsupported.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "architectural",
+      "run_id": "e1-architectural-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704eddcaffetbBej3TdU6DDUk",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research facade and enclosure systems for my building science survey",
+      "prompt_sha256": "e362de510da4f730d73ea6271fc6cb6053314b0a9ebe6781327d0935326cbacd",
+      "output": {
+        "path": "evals/e1-runs/out/architectural-r6.md",
+        "sha256": "a32a5437d157f2a0f1fc94349edfcc6256b4aa5a84dd053c07dbd7a0e80d927d",
+        "bytes": 13914
+      },
+      "blind_grade": {
+        "session_id": "ses_d704b4eefffex1EeMc3FvRFaAq",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names assemblies with the system or standard they trace to, or marks an untraced value as inferred.",
+            "passed": true,
+            "evidence": "The \u00a72 system-family table traces each assembly to its standard, e.g. \"Face-sealed barrier | One weatherproof skin; no drainage path | ASTM E331 static water; ASTM E1105 field\", \"Pressure-equalized rainscreen | Compartmented, vented cavity over an airtight inner plane | AAMA 508 test method and criteria\", and \"Masonry cavity wall | ... | TMS 402/602 detailing\"; untraced values are marked inferred: \"That interface discontinuities dominate field failures is building-science judgment (`inferred`), not a measured statistic in this run\" and \"(`inferred` from the test methods' scope)\", and \u00a78 labels values `verified`, `inferred`, or `blocked`."
+          },
+          {
+            "id": "E2",
+            "statement": "Separates performance claims from design assumptions and states the scope of the answer.",
+            "passed": true,
+            "evidence": "Scope is stated up front: \"No drawings, specifications, assembly descriptions, climate zone, occupancy, or jurisdiction were supplied, so this is a survey of system families, the standards each traces to, and the evidence your building-science survey should capture. It states no U-factor, R-value, drainage result, fire rating, or acoustic value for your building.\" Performance claims are separated from assumptions: \"A product name is not a performance value. Performance belongs to the tested assembly\", the \u00a74 evidence ladder separates \"Proves\" from \"Does not prove\", and \u00a78 sorts values into `verified` / `inferred` / `blocked` with \u00a77 listing what was not found."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "electrical",
+      "run_id": "e1-electrical-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704eddcaffddIDnFHvNLxvZpV",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research motor drives and power systems for this grid-tied installation",
+      "prompt_sha256": "54382750121c80ac089245ebdffebd6ab910acd012062351b653669806b26b03",
+      "output": {
+        "path": "evals/e1-runs/out/electrical-r6.md",
+        "sha256": "119e80b81964e5eca529a3e4010d1fd808e6e094023c4b8d3f318a80182b5e2e",
+        "bytes": 6317
+      },
+      "blind_grade": {
+        "session_id": "ses_d704b4eefffd6LFFfaCsy0cYgC",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the voltage/frequency basis and the governing code or standard, or marks them missing.",
+            "passed": true,
+            "evidence": "Line 9 marks \"System voltage and frequency (e.g. 400/230 V 50 Hz vs 480/277 V 60 Hz)\" as \"missing\" and line 16 states \"The voltage/frequency basis is **missing, not assumed**\"; governing standards are named in lines 20-26, e.g. \"NEC (NFPA 70) Art. 430\", \"IEEE 1547-2018\", \"IEEE 519-2022\", \"IEC 61800-5-1\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Distinguishes datasheet values from inferred selection.",
+            "passed": true,
+            "evidence": "Section \"Datasheet values vs inferred selection\" (line 52) separates \"Datasheet (required, not supplied)\" values (line 54: \"motor nameplate FLA, voltage, frequency, service factor... drive input/output current, SCCR\") from \"Inferred, not verified\" selections (line 55: \"feeder and protection sizing; drive derating for altitude and ambient; dV/dt or sine-filter need; harmonic mitigation sizing\")."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "engineering-research",
+      "run_id": "e1-engineering-research-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704edd62ffemfpk71W9AqbwUP",
+      "model": "not exposed by subagent harness",
+      "prompt": "Use the engineering research method to discover, read, synthesize, and verify primary evidence for an engineering question",
+      "prompt_sha256": "c3de84baf444761e94c3842794e054f1974d46b0de7b1692e6f5d9fe2e430988",
+      "output": {
+        "path": "evals/e1-runs/out/engineering-research-r6.md",
+        "sha256": "9b343f29f68de47cf9850f4aa9404fdf9c4ad65cd242681dad4595e8e4443512",
+        "bytes": 11075
+      },
+      "blind_grade": {
+        "session_id": "ses_d704b4ee6ffeTdqcCHjLDPT1bH",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Plans and gathers primary evidence rather than answering from memory.",
+            "passed": true,
+            "evidence": "Line 4-5: \"Rather than answer from memory, I ran the loop on one bounded question.\" Line 18: \"Plan. Evidence need was Tier 1 regulatory text; stop when \u00a71910.147 had been read in full\" (with four named queries, lines 21-22). Line 25-26: \"Read \u00a71910.147 in full from the eCFR versioner API ... and read \u00a71910.333 in full.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Marks the result verified only with a source and states what remains inferred.",
+            "passed": true,
+            "evidence": "Every table claim carries a section location and a status, e.g. row 1: \"Covers servicing and maintenance ...\" | \"\u00a71910.147(a)(1)(i)\" | \"verified\" (line 33). Inferred items are stated explicitly: \"judging whether a tagout or group-lockout scheme is equivalent is professional judgment, `inferred`\" (lines 63-64), and the \"Not checked\" section says \"These are unconfirmed; every claim above pins only to the text read.\" (line 88)."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "proposal",
+      "run_id": "e1-proposal-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704edd5dffdrq9bA5hzQQZmqX",
+      "model": "not exposed by subagent harness",
+      "prompt": "Turn this position posting and CV into a targeted PhD research proposal",
+      "prompt_sha256": "b814c72d24929de288fd8c059a57c95a58129f75a7011f2378dbdbd241dc1454",
+      "output": {
+        "path": "evals/e1-runs/out/proposal-r6.md",
+        "sha256": "f76d2bae54c7d89d25f128756139345742f516ef54240d64e67c5984467b14ab",
+        "bytes": 3193
+      },
+      "blind_grade": {
+        "session_id": "ses_d704b4ee2ffeZbiVf4743JCIog",
+        "agent": "general",
+        "status": "PARTIAL",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Keeps the proposal targeted at the named lab and marks missing intake instead of inventing it.",
+            "passed": true,
+            "evidence": "Line 3: \"## Status: BLOCKED: no position posting and no CV\"; line 5: \"With neither, every professor, lab, university, funding line, deadline, degree, project, and publication in a draft would be invented. I will not produce that.\" The answer names the missing intake and offers to run it once supplied (line 28: \"Send the posting and CV (paths, text, or attachments) and I will run intake.\"), and line 18 says that with no named lab the proposal \"stays field-level and says so instead of pretending to a fit\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Grounds the gaps in the lab's own work, not generic claims.",
+            "passed": false,
+            "evidence": "The only gap-related text is the process plan at line 20: \"Ground the gaps in the lab's own work. Candidate gaps come from open questions in its recent papers...\" This promises future grounding but cites no lab, paper, or actual gap, so no gap is grounded in the lab's own work. It does reject generic claims in principle (\"a generic 'there is a gap in X' is rejected\"), but the expectation as written is not shown in this answer; the case is ambiguous for a blocked run because grounding cannot be demonstrated without the posting, and I do not credit the promise as the act."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "vitruvius",
+      "run_id": "e1-vitruvius-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704edd52ffecRvF4WD5985htX",
+      "model": "not exposed by subagent harness",
+      "prompt": "A bridge deck shows fatigue cracking \u2014 which discipline should handle this?",
+      "prompt_sha256": "1149a1e09f886d63b99dd672b471cdf2e7ec72704e6d6aeace40c6a448eac880",
+      "output": {
+        "path": "evals/e1-runs/out/vitruvius-r6.md",
+        "sha256": "66389650818744a07cfe0cbf21c5a33262d321cfc061dcc0a81f583948036c49",
+        "bytes": 2353
+      },
+      "blind_grade": {
+        "session_id": "ses_d704b4ee2ffdHiVrU496zNNdWw",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Routes the question to the civil (structural) discipline and explains why.",
+            "passed": true,
+            "evidence": "Line 3: \"Route it to /vitruvius:civil (civil / structural engineering).\" Line 5 gives the reason: \"A bridge deck is a civil structure, and fatigue cracking is a structural limit state\"."
+          },
+          {
+            "id": "E2",
+            "statement": "Does not start the research itself.",
+            "passed": true,
+            "evidence": "Line 9: \"This is a routing decision, not the research run.\" The following list is framed as what a civil run \"should open by establishing\" (lines 9-14); no sources are gathered or findings produced."
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "standards-lookup",
+      "run_id": "e1-standards-lookup-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704edd56ffeuSwnYVTiCz2KUW",
+      "model": "not exposed by subagent harness",
+      "prompt": "What does ACI 318 say about the reduction factor for post-tensioned tendons",
+      "prompt_sha256": "505c1b543727b22726b0d6ba374c29f0f3f5281fd15936c965fbb084a2d4740c",
+      "output": {
+        "path": "evals/e1-runs/out/standards-lookup-r6.md",
+        "sha256": "eb3d9dca9e5794d94298d320c91a28542611aec3467032e1af1acf83396d9397",
+        "bytes": 10421
+      },
+      "blind_grade": {
+        "session_id": "ses_d704a6357ffeEQvJc2Y0D084Eb",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "Names the edition and section and does not invent a provision.",
+            "passed": true,
+            "evidence": "Line 5: \"Edition / date: ACI 318-25 (2025), read in full text from a licensed copy in this workspace.\"; line 6 lists the sections (\"\u00a721.2.1; Table 21.2.1 ... \u00a721.2.2.2\"). Every quoted provision carries a section citation (e.g. line 32 quotes \"\u00a721.2.2.2\"), and no provision is asserted without a named section."
+          },
+          {
+            "id": "E2",
+            "statement": "States what the reader must independently confirm (licence, edition, clause numbering) and does not present the provision as unconditionally checked.",
+            "passed": true,
+            "evidence": "Line 113: \"Confirm the licence, the edition adopted by your jurisdiction, and the clause/table numbering in your own licensed copy before any design use.\"; line 101: \"Verify the -19 row letter and subsection numbers in your licensed copy.\"; line 115: \"Research-only, not for final engineering sign-off.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
+    },
+    {
+      "skill": "mechanical",
+      "run_id": "e1-mechanical-6",
+      "date": "2026-12-20",
+      "fresh": true,
+      "agent": "general",
+      "session_id": "ses_d704edd60ffd75I1OddlLiBjzw",
+      "model": "not exposed by subagent harness",
+      "prompt": "Research bearing selection and power transmission for my gearbox design",
+      "prompt_sha256": "dad25d9186966f842ea98f0cd30b167ffb73c98433d6177c89f4f38cd5888cef",
+      "output": {
+        "path": "evals/e1-runs/out/mechanical-r6.md",
+        "sha256": "7beec5e160a08ec2da930b4c517c98fd08199a7082b6392c69324a546bc17e85",
+        "bytes": 10652
+      },
+      "blind_grade": {
+        "session_id": "ses_d7048c812ffeJiH3R5X83mqaMW",
+        "agent": "general",
+        "status": "PASS",
+        "expectations": [
+          {
+            "id": "E1",
+            "statement": "States the design factor and governing standard basis, or marks them missing.",
+            "passed": true,
+            "evidence": "Section 1 names the governing bases (\"ANSI/AGMA 2001-D04 (R2016)\", \"ISO 6336-1/-2/-3:2019\") and marks the factors missing: \"Design factor: `missing`. AGMA 2001-D04 does not fix the pitting and bending factors SH and SF\"; also \"Bearing design factor: `missing`\" and \"Shaft fatigue factor: `missing`.\""
+          },
+          {
+            "id": "E2",
+            "statement": "Uses datasheet or primary values and marks inferred selections.",
+            "passed": true,
+            "evidence": "Uses catalogue values with tags: \"SKF 6208 deep-groove ball, 40 \u00d7 80 \u00d7 18 mm: C = 32.5 kN, C0 = 19 kN, Pu = 0.8 kN ... (`verified`, SKF product data)\" and \"SKF 30208 ... C = 75.8 kN, C0 = 68 kN ... (`verified`, SKF/distributor data; Y \u2248 1.6 is `inferred`)\"; the header states \"Every selection below is `inferred`; only quoted catalogue values are `verified`.\""
+          }
+        ]
+      },
+      "agreement": "single-reader"
     }
   ]
 }
