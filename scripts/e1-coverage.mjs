@@ -6,12 +6,11 @@
 // THREE NUMBERS, NOT ONE. They are routinely conflated, and the confusion is
 // how "25/25" came to look like a claim it is not:
 //
-//   1. MODEL-RUN CATALOG  — a blind model run per skill. NOT machine-countable
-//      here: it needs a model run per skill, which this script cannot do and
-//      nobody has scripted. Tracked by hand in skills/e1-suite-manifest.json. This script does
-//      not print it, because a number it cannot compute is a number it cannot
-//      contradict — and the failure this exists to prevent is a doc claiming a
-//      count the tooling never verified.
+//   1. MODEL-RUN CATALOG  — a blind model run per skill. DERIVED from
+//      evals/e1-runs/manifest.json (a skill counts once; its runs do not), and
+//      gated against the recorded value in skills/e1-suite-manifest.json. The
+//      earlier hand-set number could not be contradicted by anything, which is
+//      the failure this gate exists to prevent.
 //
 //   2. SUITE FLOOR  — a tests/<skill>/ suite exists. Computable, and now a
 //      GATE: coverage cannot silently regress when a suite is deleted.
@@ -28,7 +27,7 @@
 // notes/rejected-changes.md for why that mattered.
 
 import { readdirSync, existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateCatalogCoverage } from "./e1-model-run.mjs";
 
@@ -69,6 +68,52 @@ function recordedFloor() {
   }
 }
 
+/**
+ * Gate the two recorded model-run numbers against the run manifest.
+ *
+ * model_run_recorded counts skills with at least one record (a skill counts
+ * once; its runs do not). model_run_runs counts runs. Both are recorded data,
+ * and a recorded number that nothing reads drifts silently: the run count sat
+ * at 81 while the manifest grew to 87.
+ *
+ * @param {object} floor the parsed skills/e1-suite-manifest.json
+ * @param {object|null} runsDoc the parsed evals/e1-runs/manifest.json
+ * @returns {string[]} problems, empty when both numbers match
+ */
+export function recordedNumberProblems(floor, runsDoc) {
+  const problems = [];
+  const derivedRuns = Array.isArray(runsDoc?.runs)
+    ? new Set(runsDoc.runs.map((run) => run?.skill).filter(Boolean)).size
+    : null;
+  if (derivedRuns === null) {
+    problems.push(
+      "evals/e1-runs/manifest.json is missing or unreadable, so model_run_recorded cannot be checked against evidence.",
+    );
+  } else if (floor.model_run_recorded !== derivedRuns) {
+    problems.push(
+      `skills/e1-suite-manifest.json records model_run_recorded: ${floor.model_run_recorded}, but ` +
+        `evals/e1-runs/manifest.json holds ${derivedRuns} record(s). The number is derived from records now — ` +
+        `update it in the same commit that adds or removes a record.`,
+    );
+  }
+  const derivedRunCount = Array.isArray(runsDoc?.runs) ? runsDoc.runs.length : null;
+  if (derivedRunCount !== null && floor.model_run_runs !== derivedRunCount) {
+    problems.push(
+      `skills/e1-suite-manifest.json records model_run_runs: ${floor.model_run_runs}, but ` +
+        `evals/e1-runs/manifest.json holds ${derivedRunCount} run(s). Update both in the same commit.`,
+    );
+  }
+  return problems;
+}
+
+const invokedDirectly =
+  process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+/**
+ * The CLI body. Guarded so a test can import recordedNumberProblems without
+ * running (and exiting) the whole report.
+ */
+function main() {
 const report = [];
 for (const skill of skillNames()) {
   const files = suiteFiles(skill);
@@ -104,25 +149,7 @@ if (floor === null) {
       );
     }
   }
-  // The model-run count is derived from recorded evidence now, not hand-set.
-  // A recorded number that disagrees with evals/e1-runs/manifest.json is exactly
-  // the "cannot be contradicted" failure this gate exists to prevent.
-  // One skill may have several runs (majority-of-N); the recorded number
-  // counts skills with at least one record, not runs.
-  const derivedRuns = Array.isArray(runsDoc?.runs)
-    ? new Set(runsDoc.runs.map((run) => run?.skill).filter(Boolean)).size
-    : null;
-  if (derivedRuns === null) {
-    problems.push(
-      "evals/e1-runs/manifest.json is missing or unreadable, so model_run_recorded cannot be checked against evidence.",
-    );
-  } else if (floor.model_run_recorded !== derivedRuns) {
-    problems.push(
-      `skills/e1-suite-manifest.json records model_run_recorded: ${floor.model_run_recorded}, but ` +
-        `evals/e1-runs/manifest.json holds ${derivedRuns} record(s). The number is derived from records now — ` +
-        `update it in the same commit that adds or removes a record.`,
-    );
-  }
+  problems.push(...recordedNumberProblems(floor, runsDoc));
 
   const stale = (floor.must_have_suite ?? []).filter((n) => !report.find((r) => r.skill === n));
   for (const n of stale) {
@@ -180,4 +207,6 @@ function printReport() {
 }
 
 if (problems.length > 0) process.exit(1);
+}
 
+if (invokedDirectly) main();

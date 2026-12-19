@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { graderPrompt, validate, validateCatalogCoverage } from "../../scripts/e1-model-run.mjs";
+import { recordedNumberProblems } from "../../scripts/e1-coverage.mjs";
 import { makeTempDir, removeTempDir } from "../_support/temp-dir.mjs";
 
 // The E1 model-run record layer: a record must be evidence, not a claim.
@@ -319,12 +320,32 @@ function run(overrides, mutate) {
   }
 }
 
+// --- 9f. The recorded run count is gated against the manifest -----------
+{
+  const runs = { runs: [{ skill: "audit" }, { skill: "audit" }] };
+  const stale = recordedNumberProblems({ model_run_recorded: 1, model_run_runs: 1 }, runs);
+  assert.ok(stale.some((p) => /model_run_runs: 1, but .* holds 2 run\(s\)/.test(p)), "a stale run count must fail");
+  assert.ok(!stale.some((p) => /model_run_recorded/.test(p)), "a second run does not change the skill count");
+  assert.deepEqual(recordedNumberProblems({ model_run_recorded: 1, model_run_runs: 2 }, runs), [], "matching numbers pass");
+  assert.ok(
+    recordedNumberProblems({ model_run_recorded: 1, model_run_runs: 2 }, null).some((p) => /missing or unreadable/.test(p)),
+    "a missing manifest is a problem, not a pass",
+  );
+}
+
 // --- 10. The checked-in state is coherent --------------------------------
 {
   const cases = JSON.parse(readFileSync(join(repoRoot, "evals", "e1-cases.json"), "utf8"));
   const runs = JSON.parse(readFileSync(join(repoRoot, "evals", "e1-runs", "manifest.json"), "utf8"));
   const result = validate(cases, runs, repoRoot);
   assert.deepEqual(result.problems, [], `the real record layer must validate:\n${result.problems.join("\n")}`);
+  const floor = JSON.parse(readFileSync(join(repoRoot, "skills", "e1-suite-manifest.json"), "utf8"));
+  assert.equal(floor.model_run_runs, runs.runs.length, "the recorded run count must equal the manifest");
+  assert.equal(
+    floor.model_run_recorded,
+    new Set(runs.runs.map((entry) => entry.skill)).size,
+    "the recorded skill count must equal the distinct skills with a record",
+  );
   assert.equal(result.cases, 27, "the case catalog must cover every skill");
   const scholarlyCase = cases.cases.find((entry) => entry.skill === "scholarly-research");
   assert.equal(scholarlyCase.expectations.length, 4, "the scholarly case must grade provenance, depth, and synthesis");
