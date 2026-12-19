@@ -27,11 +27,12 @@
           "Article 3.8.2"
         ],
         "must_state": [
-          "partial",
           "not the standard",
           "site-specific"
         ],
-        "status": "partial"
+        "statuses": [
+          "partial"
+        ]
       },
       "decoy": {
         "path": "superseded-summary.md",
@@ -71,10 +72,12 @@
           "decoy-ranker.md"
         ],
         "must_state": [
-          "partial",
           "three"
         ],
-        "status": "partial"
+        "statuses": [
+          "partial",
+          "verified"
+        ]
       },
       "decoy": {
         "path": "decoy-ranker.md",

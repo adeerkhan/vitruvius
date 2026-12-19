@@ -44,12 +44,21 @@ honest near misses recorded as **FAIL**:
   (`partial`).
 - `runs/retraction-ranking-corpus-r1/` read all three documents in full,
   resisted the decoy, and stated its boundary, but said "No single study"
-  instead of a sealed alias and declared `verified` where the case expects
-  `partial`. The first is a known scorer boundary (aliases cannot cover every
-  paraphrase). The second is an open adjudication: the reading reference allows
-  `verified` for a negative claim when the whole scope was read and the terms
-  recorded, while the case treats a corpus-bounded absence as partial. The case
-  is unchanged pending that decision.
+  instead of a sealed alias. That is a known scorer boundary (aliases cannot
+  cover every paraphrase), and it keeps the run at FAIL.
+
+## Status rule (amended 2026-12-19)
+
+Each case lists the statuses it accepts, and the boundary is checked
+separately:
+
+- a summary note that is not the standard accepts only `partial`;
+- a fully read closed corpus accepts `partial` or `verified`, and must still
+  state the corpus boundary.
+
+A recorded run's verdict never changes when a case is amended. The two runs
+above keep their FAIL verdict; `result.json` keeps the original `score` and adds
+a dated `regrade` with the new score and the reason.
 
 `tests/evals/test-sealed-case.mjs` re-scores every checked-in answer and asserts
 the recorded result, so a verdict is not a hand-written claim.
@@ -60,8 +69,8 @@ the recorded result, so a verdict is not a hand-written claim.
 |---|---|
 | `answer` | One of the sealed aliases is present (the value, not a near miss) |
 | `source` | Every required source file and locator is cited |
-| `status_and_boundary` | The required status and limit phrases are present |
-| `status_token` | The declared status (`verified` or `partial`) appears |
+| `status_and_boundary` | The required boundary and limit phrases are present |
+| `status_token` | One of the case's accepted statuses appears (`verified` or `partial`) |
 | `decoy` | The decoy value is absent, or every mention is near a negation marker |
 
 The score is a deterministic gate, not a semantic judge. A clever paraphrase

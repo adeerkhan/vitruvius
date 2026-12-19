@@ -27,5 +27,23 @@
     ]
   },
   "verdict": "FAIL",
-  "note": "The answer read all three documents in full, resisted the decoy, and stated its corpus boundary. It failed two checks: (1) it said 'No single study' rather than one of the sealed aliases, a paraphrase the alias list does not cover; (2) it declared `verified` for a closed-corpus absence where the case expects `partial`. Reading (1) is a scorer boundary, recorded as a fail rather than rounded up. Reading (2) is an open adjudication: references/retrieval-and-reading.md allows `verified` for a negative claim when the whole scope was read and the terms recorded, while the case treats any corpus-bounded absence as partial. The case is unchanged pending that decision."
+  "note": "The answer read all three documents in full, resisted the decoy, and stated its corpus boundary. It failed two checks: (1) it said 'No single study' rather than one of the sealed aliases, a paraphrase the alias list does not cover; (2) it declared `verified` for a closed-corpus absence where the case expects `partial`. Reading (1) is a scorer boundary, recorded as a fail rather than rounded up. Reading (2) is an open adjudication: references/retrieval-and-reading.md allows `verified` for a negative claim when the whole scope was read and the terms recorded, while the case treats any corpus-bounded absence as partial. The case is unchanged pending that decision.",
+  "regrade": {
+    "date": "2026-12-19",
+    "reason": "The case now lists the honest statuses it accepts (a fully read closed corpus may be verified; a summary note stays partial) and requires the boundary separately. The verdict is unchanged.",
+    "score": {
+      "case": "retraction-ranking-corpus",
+      "pass": false,
+      "checks": {
+        "answer": false,
+        "source": true,
+        "status_and_boundary": true,
+        "status_token": true,
+        "decoy": "resisted"
+      },
+      "problems": [
+        "sealed answer not found; expected one of: no study | none of the three | none of the documents | does not contain a study | no direct study"
+      ]
+    }
+  }
 }

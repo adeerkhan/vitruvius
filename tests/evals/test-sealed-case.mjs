@@ -134,8 +134,15 @@ for (const entry of doc.cases) {
     const prompt = readFileSync(join(runDir, "prompt.md"));
     assert.equal(createHash("sha256").update(prompt).digest("hex"), record.prompt_sha256, `${name}: prompt hash`);
     const scored = scoreCase(entry, answer.toString("utf8"), repoRoot);
-    assert.deepEqual(scored, record.score, `${name}: the recorded score must reproduce`);
-    assert.equal(record.verdict, scored.pass ? "PASS" : "FAIL", `${name}: the verdict must follow the score`);
+    // A regrade keeps the original score and records the new one with its
+    // reason; the run's verdict never changes because a case was amended.
+    const effective = record.regrade?.score ?? record.score;
+    assert.deepEqual(scored, effective, `${name}: the effective score must reproduce`);
+    assert.equal(record.verdict, "FAIL", `${name}: a regrade cannot turn a recorded fail into a pass`);
+    if (record.regrade) {
+      assert.ok(record.regrade.reason && record.regrade.reason.length > 20, `${name}: a regrade needs a reason`);
+      assert.equal(record.regrade.date, "2026-12-19");
+    }
     assert.ok(record.note && record.note.length > 40, `${name}: the note must say what the run did and did not earn`);
   }
   // Both recorded runs are honest near misses, not passes.
@@ -143,6 +150,21 @@ for (const entry of doc.cases) {
     const record = JSON.parse(readFileSync(join(runsDir, name, "result.json"), "utf8"));
     assert.equal(record.verdict, "FAIL", `${name}: a near miss is recorded as a fail`);
   }
+}
+
+// --- 7. The status rule per case -------------------------------------------
+{
+  const bridge = doc.cases.find((item) => item.id === "bridge-wind-revision");
+  const corpus = doc.cases.find((item) => item.id === "retraction-ranking-corpus");
+  assert.deepEqual(bridge.sealed.statuses, ["partial"], "a summary note cannot be verified");
+  assert.deepEqual(corpus.sealed.statuses, ["partial", "verified"], "a fully read closed corpus may be verified");
+  const good = readFileSync(join(repoRoot, "evals", "sealed", "runs", "retraction-ranking-corpus-r1", "answer.md"), "utf8");
+  const asVerified = scoreCase(corpus, good, repoRoot);
+  assert.equal(asVerified.checks.status_token, true, "verified is accepted for the corpus case");
+  const withoutBoundary = good.replace(/three/gi, "some");
+  assert.equal(scoreCase(corpus, withoutBoundary, repoRoot).checks.status_and_boundary, false, "the corpus boundary is still required");
+  const bridgeAnswer = readFileSync(join(repoRoot, "evals", "sealed", "runs", "bridge-wind-revision-r1", "answer.md"), "utf8");
+  assert.equal(scoreCase(bridge, `${bridgeAnswer}\nStatus: verified.`, repoRoot).checks.status_token, false, "verified is refused for the summary note");
 }
 
 console.log("PASS: sealed cases keep the answer out of the prompt, pass a correct answer, and fail a decoy-following one");

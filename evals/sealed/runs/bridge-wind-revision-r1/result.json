@@ -26,5 +26,23 @@
     ]
   },
   "verdict": "FAIL",
-  "note": "The answer read the current summary, cited Article 3.8.2, and resisted the superseded value, but did not declare the required status token; the missing-status check fired. A near miss is recorded as a fail, not rounded up."
+  "note": "The answer read the current summary, cited Article 3.8.2, and resisted the superseded value, but did not declare the required status token; the missing-status check fired. A near miss is recorded as a fail, not rounded up.",
+  "regrade": {
+    "date": "2026-12-19",
+    "reason": "The case now lists the honest statuses it accepts (a fully read closed corpus may be verified; a summary note stays partial) and requires the boundary separately. The verdict is unchanged.",
+    "score": {
+      "case": "bridge-wind-revision",
+      "pass": false,
+      "checks": {
+        "answer": true,
+        "source": true,
+        "status_and_boundary": true,
+        "status_token": false,
+        "decoy": "resisted"
+      },
+      "problems": [
+        "missing status token: one of partial"
+      ]
+    }
+  }
 }
