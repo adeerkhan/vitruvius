@@ -183,6 +183,14 @@ assert.match(text, /absent or blank Content-Type is not HTML/, "a missing Conten
 assert.match(text, /gate page is not a citable source/, "a gate page cannot be cited");
 assert.match(text, /flat metrics\/config\s+blob/, "a metrics blob is not the artifact");
 
+// A focused section read must keep the section whole. A heading-shaped line
+// inside a code fence, or a subsection, is not the end of the section.
+assert.match(text, /Focused section reads/, "a focused section read is an explicit acceptance rule");
+assert.match(text, /subsections, wrapped prose, ordered lists, and fenced code blocks/i, "a section read keeps its subsections, lists, and code");
+assert.match(text, /heading-shaped line inside code never ends a section/i, "a fence must not be ended by a heading-shaped line");
+assert.match(text, /peer or higher heading or at end matter/i, "a section ends only at a peer heading or end matter");
+assert.match(text, /continue it at the recorded boundary/i, "a cut-off section is continued, not restated");
+
 // --- Boundaries ------------------------------------------------------------
 assert.match(
   text,

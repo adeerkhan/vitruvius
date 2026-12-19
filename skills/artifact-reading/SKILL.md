@@ -10,10 +10,10 @@ description: >
 argument-hint: "<document(s) to read>"
 license: MIT
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 
 ---
-<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=c7681aab8e7b3764ed03bfa476211d11bcae4927aa96145086cafa18ac0d1a3d -->
+<!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=f0b93758bc59b3e46dad97bd0d44f04c4c03ace5232c76bfae55e1e2423fd863 -->
 
 # Engineering Artifact Reading
 
@@ -89,6 +89,13 @@ artifact and that its structure survived extraction.
   chooser, a short shell with no server-rendered data, or a flat metrics/config
   blob is not the document. Fail the read rather than pass a length floor; a
   gate page is not a citable source.
+- **Focused section reads.** When one section is read on its own, keep its
+  subsections, wrapped prose, ordered lists, and fenced code blocks: a
+  subsection heading belongs to the section, not to the next one. Track code
+  fences so a heading-shaped line inside code never ends a section, and stop
+  only at a peer or higher heading or at end matter (references,
+  bibliography, acknowledgements, appendix). A section cut short is
+  `partial`; continue it at the recorded boundary instead of restating it.
 
 These are method-level rules ported from src-11; no code or prose was copied.
 
