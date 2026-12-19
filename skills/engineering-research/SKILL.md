@@ -15,7 +15,7 @@ argument-hint: "<research question or artifact to review> [--deep | --quick]"
 allowed-tools: Write Edit Bash Read
 license: MIT
 metadata:
-  version: "0.8.2"
+  version: "0.8.3"
 
 ---
 <!-- VITRUVIUS-COMPILED-SKILL:BEGIN v1 sha256=6ef2835585af5a535aff94393f8ef7bc8cc448cc12416e5c51386641eda27418 -->

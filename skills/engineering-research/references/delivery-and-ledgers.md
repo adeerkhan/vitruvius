@@ -45,6 +45,22 @@ The provenance sidecar sits beside the final artifact and carries the final
 hash/bytes, date, agent configuration, rounds, source counts, verification
 label, claim counts, plan path, E2E line, and craft-pass record.
 
+## Re-checking a delivered source
+
+A source that was correct at delivery can drift: a DOI is retracted, an arXiv
+paper gains a version, a URL disappears. Re-check it with:
+
+```bash
+node scripts/source-drift.mjs <sources.json> [--json] [--today YYYY-MM-DD]
+```
+
+The input is one source, an array, or an evidence ledger with a `sources`
+array. Each source is reported `unchanged`, `changed` (with the differing
+fields), `retracted` (a retraction or expression of concern in the registry),
+or `unavailable`. The check never edits the record: a changed source is a
+verification event, and an unreachable registry is `unavailable`, never
+`unchanged`. Re-read a changed source before reusing its claim.
+
 ## Run ledger
 
 Start the run at dispatch, not delivery:

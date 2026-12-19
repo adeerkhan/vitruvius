@@ -179,6 +179,9 @@ export const REGISTRY = {
   // Confirms the host install matches the working tree before an E1 dispatch;
   // reached by tests/evals/test-e1-preflight.mjs.
   "e1-preflight.mjs": { kind: "test" },
+  // Re-checks a recorded source against its registry; reached by
+  // tests/evals/test-source-drift.mjs with an injected fetch (no network).
+  "source-drift.mjs": { kind: "test" },
 
   // --- Reached by tests as spawned CLIs ---------------------------------
   "semantic-near-dup.mjs": { kind: "test" },
