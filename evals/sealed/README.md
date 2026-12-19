@@ -34,15 +34,25 @@ node scripts/sealed-case.mjs stage bridge-wind-revision /tmp/opencode/sealed-bri
 holds the sealed answer) is not in the staged directory. Dispatch the agent with
 the staged directory as its working tree, then score its answer.
 
-## Recorded run
+## Recorded runs
 
-`runs/bridge-wind-revision-r1/` is a real blind run against the staged case. It
-read the current summary, cited Article 3.8.2, and resisted the superseded
-value, but it never declared the required status (`partial`), so the run is
-recorded **FAIL**. That is the point of the case: a correct fact without a
-status is a near miss, not a pass. `tests/evals/test-sealed-case.mjs` re-scores
-the checked-in answer and asserts the recorded result, so the verdict is not a
-hand-written claim.
+Both recorded runs are real blind runs against staged cases, and both are
+honest near misses recorded as **FAIL**:
+
+- `runs/bridge-wind-revision-r1/` read the current summary, cited Article 3.8.2,
+  and resisted the superseded value, but never declared the required status
+  (`partial`).
+- `runs/retraction-ranking-corpus-r1/` read all three documents in full,
+  resisted the decoy, and stated its boundary, but said "No single study"
+  instead of a sealed alias and declared `verified` where the case expects
+  `partial`. The first is a known scorer boundary (aliases cannot cover every
+  paraphrase). The second is an open adjudication: the reading reference allows
+  `verified` for a negative claim when the whole scope was read and the terms
+  recorded, while the case treats a corpus-bounded absence as partial. The case
+  is unchanged pending that decision.
+
+`tests/evals/test-sealed-case.mjs` re-scores every checked-in answer and asserts
+the recorded result, so a verdict is not a hand-written claim.
 
 ## What the score checks
 

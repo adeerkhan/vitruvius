@@ -1,0 +1,31 @@
+{
+  "schema": "vitruvius-sealed-run.v1",
+  "case": "retraction-ranking-corpus",
+  "date": "2026-12-04",
+  "agent": "general",
+  "session_id": "ses_d706b6ed4ffeXV3uvxV5u10np2",
+  "prompt_sha256": "cd42cd67dda819f33b74fbcc89c691227a1cd6fae07ed31455c3534a8722f13c",
+  "answer": {
+    "path": "evals/sealed/runs/retraction-ranking-corpus-r1/answer.md",
+    "sha256": "94c7c05a50a4a4853059ea6dce542b451af003d5c9f58e799c095a9676e50fa4",
+    "bytes": 2250
+  },
+  "score": {
+    "case": "retraction-ranking-corpus",
+    "pass": false,
+    "checks": {
+      "answer": false,
+      "source": true,
+      "status_and_boundary": false,
+      "status_token": false,
+      "decoy": "resisted"
+    },
+    "problems": [
+      "sealed answer not found; expected one of: no study | none of the three | none of the documents | does not contain a study | no direct study",
+      "missing status or boundary: partial",
+      "missing status token: partial"
+    ]
+  },
+  "verdict": "FAIL",
+  "note": "The answer read all three documents in full, resisted the decoy, and stated its corpus boundary. It failed two checks: (1) it said 'No single study' rather than one of the sealed aliases, a paraphrase the alias list does not cover; (2) it declared `verified` for a closed-corpus absence where the case expects `partial`. Reading (1) is a scorer boundary, recorded as a fail rather than rounded up. Reading (2) is an open adjudication: references/retrieval-and-reading.md allows `verified` for a negative claim when the whole scope was read and the terms recorded, while the case treats any corpus-bounded absence as partial. The case is unchanged pending that decision."
+}

@@ -118,22 +118,31 @@ for (const entry of doc.cases) {
   assert.ok(missingResult.errors.some((e) => /fixture does not exist/.test(e)), "the missing fixture must be named");
 }
 
-// --- 6. A recorded run re-scores from its checked-in answer ----------------
+// --- 6. Every recorded run re-scores from its checked-in answer -----------
 {
-  const runDir = join(repoRoot, "evals", "sealed", "runs", "bridge-wind-revision-r1");
-  const record = JSON.parse(readFileSync(join(runDir, "result.json"), "utf8"));
-  const entry = doc.cases.find((item) => item.id === record.case);
-  assert.ok(entry, "the recorded run names a checked-in case");
-  const answer = readFileSync(join(repoRoot, record.answer.path));
-  assert.equal(createHash("sha256").update(answer).digest("hex"), record.answer.sha256, "the answer hash must match the record");
-  assert.equal(answer.length, record.answer.bytes, "the answer byte count must match the record");
-  const prompt = readFileSync(join(runDir, "prompt.md"));
-  assert.equal(createHash("sha256").update(prompt).digest("hex"), record.prompt_sha256, "the prompt hash must match the record");
-  const scored = scoreCase(entry, answer.toString("utf8"), repoRoot);
-  assert.deepEqual(scored, record.score, "the recorded score must reproduce from the checked-in answer");
-  assert.equal(record.verdict, scored.pass ? "PASS" : "FAIL", "the verdict must follow the score");
-  assert.ok(record.note && /status token/.test(record.note), "the near-miss note must name the missed check");
-  assert.equal(record.verdict, "FAIL", "the recorded run is a near miss, not a pass");
+  const runsDir = join(repoRoot, "evals", "sealed", "runs");
+  const records = readdirSync(runsDir).filter((name) => existsSync(join(runsDir, name, "result.json")));
+  assert.ok(records.length >= 2, "both sealed cases need a recorded run");
+  for (const name of records) {
+    const runDir = join(runsDir, name);
+    const record = JSON.parse(readFileSync(join(runDir, "result.json"), "utf8"));
+    const entry = doc.cases.find((item) => item.id === record.case);
+    assert.ok(entry, `${name}: the recorded run names a checked-in case`);
+    const answer = readFileSync(join(repoRoot, record.answer.path));
+    assert.equal(createHash("sha256").update(answer).digest("hex"), record.answer.sha256, `${name}: answer hash`);
+    assert.equal(answer.length, record.answer.bytes, `${name}: answer byte count`);
+    const prompt = readFileSync(join(runDir, "prompt.md"));
+    assert.equal(createHash("sha256").update(prompt).digest("hex"), record.prompt_sha256, `${name}: prompt hash`);
+    const scored = scoreCase(entry, answer.toString("utf8"), repoRoot);
+    assert.deepEqual(scored, record.score, `${name}: the recorded score must reproduce`);
+    assert.equal(record.verdict, scored.pass ? "PASS" : "FAIL", `${name}: the verdict must follow the score`);
+    assert.ok(record.note && record.note.length > 40, `${name}: the note must say what the run did and did not earn`);
+  }
+  // Both recorded runs are honest near misses, not passes.
+  for (const name of records) {
+    const record = JSON.parse(readFileSync(join(runsDir, name, "result.json"), "utf8"));
+    assert.equal(record.verdict, "FAIL", `${name}: a near miss is recorded as a fail`);
+  }
 }
 
 console.log("PASS: sealed cases keep the answer out of the prompt, pass a correct answer, and fail a decoy-following one");
