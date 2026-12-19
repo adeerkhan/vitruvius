@@ -1,0 +1,28 @@
+{
+  "schema": "vitruvius-goal-requirements.v1",
+  "question_sha256": "e88434d74d8dc9df5241882f7a87a9438f29bc2d6638d45c97e3d072a52d5c49",
+  "requirements": [
+    {
+      "id": "A1",
+      "text": "State what the sealed-case scorer treats as following a decoy, naming the function and the marker window."
+    },
+    {
+      "id": "A2",
+      "text": "Explain why the decoy's own file name is stripped before judging."
+    },
+    {
+      "id": "A3",
+      "text": "Name the threat the scorer explicitly does not check and where the boundary is recorded."
+    },
+    {
+      "id": "A4",
+      "text": "Bound any absence claim by the scope searched and the result."
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "text": "Deliver a short answer with path:line anchors and no unread claims."
+    }
+  ]
+}
