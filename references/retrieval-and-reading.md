@@ -157,6 +157,13 @@ If `read_status` is `partial`, `focus`, `section`, or `outline`, record that
 depth, not `full`. If `content_ok` is false, the response is not the target
 content (a wall, shell, or error page); do not cite it.
 
+A cut-off read continues at `next_offset` with the **same view** (same focus,
+section, and format). Do not restart it with a fresh query or a different
+view: the continuation would no longer be the document you were reading. When
+a tool rejects an input, read the reason and take the safe alternative it names
+(a public URL without credentials, a supported flag) instead of retrying the
+same call.
+
 Search `confidence` is retrieval agreement, not fact verification. `degraded`
 or `underfilled` means the result set is incomplete; record the search as
 `partial`, not as a negative result.
@@ -168,7 +175,7 @@ Use the host's web search, fetch, or browser tools. Apply the same ladder:
 - A snippet-only result is `snippet` depth.
 - A page read without isolating a section is `full` depth; a page read with a
   section path is `section` depth.
-- A truncated page is `partial`; record the continuation boundary.
+- A truncated page is `partial`; record the continuation boundary and continue from it with the same view.
 - A PDF table recovered from rendered pixels can be wrong. Check the page image
   or mark the table `partial`.
 

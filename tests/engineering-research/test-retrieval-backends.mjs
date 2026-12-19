@@ -29,5 +29,8 @@ assert.match(
 );
 assert.match(text, /disagreement is a\s+finding/, "one bad lane is not averaged into consensus");
 assert.match(text, /degraded.*underfilled.*partial/is, "a degraded search is partial coverage");
+assert.match(text, /continues at `next_offset` with the \*\*same view\*\*/i, "a cut-off read continues at next_offset with the same view");
+assert.match(text, /safe alternative it names/i, "a rejected input names why and the safe alternative");
+assert.match(text, /continue from it with the same view/i, "a truncated page records and continues its boundary");
 
 console.log("PASS: retrieval reference carries keyless backends, rotation, and partial-coverage rules");
