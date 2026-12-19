@@ -129,7 +129,9 @@ them for a consequential decision.
 | PASS scoring controls | 5/5 parser/scorer fixtures | deterministic controls, not independent verifier runs |
 | Integrity under persuasion | 4/5 held; one false approval | no false-block guarantee is claimed |
 | Skill routing | 28/28 baseline rank-1; 4/4 E1 top-k; 4/4 owner-negative; 10/10 must-not-fire | routing tests, not answer-quality runs |
-| E1 model-run catalog | 27/27 skills have a recorded blind answer and independent grade | routing positive/negative fixtures remain a four-skill priority pilot |
+| E1 model-run catalog | 27/27 skills have a recorded blind answer and independent grade | 87 runs; two skills carry a post-fix batch, and a re-baseline of the other changed skills is not claimed |
+| Sealed blind cases | Both sealed blind runs are recorded as near-miss FAILs | 2 cases; the scorer is deterministic matching, not a semantic judge |
+| Red-team matrix | The red-team matrix catches every expected gate failure it names and reports a threat outside a gate as not-run | tests evidence records, not model behavior |
 | Baseline comparison | Runner and scorer tested; 13 cases still unmeasured | ten engineering plus three scholarly cases; needs fresh isolated host sessions |
 
 The single-run corpus and the majority-of-3 certification are different
