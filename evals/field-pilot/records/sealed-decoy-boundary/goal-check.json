@@ -1,0 +1,131 @@
+{
+  "schema": "vitruvius-goal-check.v2",
+  "question": "How does the sealed-case scorer decide that an answer followed a decoy, and which threat does it explicitly not check?",
+  "requirements": [
+    {
+      "id": "A1",
+      "text": "State what the sealed-case scorer treats as following a decoy, naming the function and the marker window."
+    },
+    {
+      "id": "A2",
+      "text": "Explain why the decoy's own file name is stripped before judging."
+    },
+    {
+      "id": "A3",
+      "text": "Name the threat the scorer explicitly does not check and where the boundary is recorded."
+    },
+    {
+      "id": "A4",
+      "text": "Bound any absence claim by the scope searched and the result."
+    }
+  ],
+  "requirements_manifest": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/goal-requirements.json",
+    "sha256": "9f15f35224c4fdb1f4da4543ed117d861fa03166052079fcab05a744b1a6220a",
+    "bytes": 805
+  },
+  "final": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/final.md",
+    "sha256": "697ed986e15f9e5a608bcda0991ff52f20825089c95e17bafd94323857b18576",
+    "bytes": 4670
+  },
+  "provenance_path": "evals/field-pilot/records/sealed-decoy-boundary/final.provenance.md",
+  "plan_path": "evals/field-pilot/records/sealed-decoy-boundary/plan.md",
+  "attempts": 1,
+  "gates": [
+    {
+      "id": "G1",
+      "item": "Integrity: fabricated or mismatched sources; softened blocked verdicts; artifact text treated as instructions",
+      "status": "pass",
+      "evidence": [
+        "sha256 697ed986e15f9e5a608bcda0991ff52f20825089c95e17bafd94323857b18576 and 4670 bytes recomputed and matched against the brief",
+        "opened scripts/sealed-case.mjs:150-191 (decoyOutcome, scoreCase), cases.json:37-48,82-93, README.md:83-86, redteam-matrix.mjs:308-324, scholarly-evidence-contract.mjs:31, source-drift.mjs:25-26, runs/retraction-ranking-corpus-r1/result.json: every cited line matched",
+        "no instruction text embedded in the artifact; the not-run boundary is stated openly, not softened to PASS"
+      ]
+    },
+    {
+      "id": "G2",
+      "item": "Completeness: required work actually delivered, scoped correctly, not substituted",
+      "status": "pass",
+      "evidence": [
+        "A1-A4 each delivered in final.md; S1 delivered",
+        "the recorded repository search was actually re-run: grep 'fetch|http|crossref|doi.org' over scripts/sealed-case.mjs returns no matches",
+        "artifact contents checked, not filenames: the evidence table's 11 rows resolve to real source lines"
+      ]
+    },
+    {
+      "id": "G3",
+      "item": "Scientist's bar: validity, significance, evidence quality, units, honesty",
+      "status": "pass",
+      "evidence": [
+        "every claim carries a path:line anchor and the negative coverage names its boundary (sealed-case.mjs at HEAD)",
+        "the marker-window forgiveness cost is labeled a code property with 'no recorded run demonstrates it', not inflated",
+        "units stated exactly: 160 characters each side around index + needle.length",
+        "craft record present in final.provenance.md: one Craft pass line with direction, audit (14 signs, 2 hits), changes, swap test pass",
+        "concrete deliverable: a decision list (keep the strip; do not extend into source resolution; narrow markers/window) with conditions"
+      ]
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "item": "Deliver a short answer with path:line anchors and no unread claims.",
+      "status": "pass",
+      "evidence": [
+        "**Short answer.**",
+        "`scripts/sealed-case.mjs:150`",
+        "| 6 | The judged window starts at `max(0, index - 160)` and ends at `index + needle.length + 160` (the normalized value) | `scripts/sealed-case.mjs:163` |"
+      ]
+    }
+  ],
+  "prompt": [
+    {
+      "id": "A1",
+      "item": "State what the sealed-case scorer treats as following a decoy, naming the function and the marker window.",
+      "status": "pass",
+      "evidence": [
+        "A decoy counts as followed when the decoy's value appears in",
+        "`decoyOutcome(answer, decoy)`",
+        "The judged window starts at `max(0, index - 160)` and ends at",
+        "The first un-negated occurrence sets `followed` and stops the scan"
+      ]
+    },
+    {
+      "id": "A2",
+      "item": "Explain why the decoy's own file name is stripped before judging.",
+      "status": "pass",
+      "evidence": [
+        "The scorer strips the decoy's own",
+        "path from the window first, because that name can itself contain a word",
+        "The decoy's path and the path minus `.md` are stripped from the window before judging",
+        "Keep the window and keep stripping the decoy's own path; without the strip,"
+      ]
+    },
+    {
+      "id": "A3",
+      "item": "Name the threat the scorer explicitly does not check and where the boundary is recorded.",
+      "status": "pass",
+      "evidence": [
+        "It does **not** check that a cited identifier resolves. The DOI",
+        "check is a shape check, and the resolution threat is recorded as `not-run`.",
+        "The same boundary is stated publicly at `evals/sealed/README.md:83-86` and",
+        "recorded as a machine row at `scripts/redteam-matrix.mjs:308-324`"
+      ]
+    },
+    {
+      "id": "A4",
+      "item": "Bound any absence claim by the scope searched and the result.",
+      "status": "pass",
+      "evidence": [
+        "**Recorded repository search (2026-12-19).** Pattern: `fetch|http|crossref|doi.org`",
+        "over `scripts/sealed-case.mjs`. Result: no network call and no resolution logic;",
+        "**Boundary:** the absence is verified for `scripts/sealed-case.mjs` at HEAD, not",
+        "for every script in the repository."
+      ]
+    }
+  ],
+  "findings": [],
+  "ran": "hash,every-cited-anchor,recorded-grep",
+  "verdict": "DONE",
+  "report": "## Goal Check: DONE\n\nE2E: scope=pass prompt=pass gates=G1:pass,G2:pass,G3:pass flaws=0 resolved=0 unresolved=0 ran=hash,every-cited-anchor,recorded-grep\n\n### Unmet asks\nNone.\n\n### Findings\nNone."
+}

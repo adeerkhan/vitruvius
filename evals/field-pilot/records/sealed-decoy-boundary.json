@@ -1,0 +1,130 @@
+{
+  "schema": "vitruvius-field-pilot.v1",
+  "pilot_id": "sealed-decoy-boundary",
+  "question": "How does the sealed-case scorer decide that an answer followed a decoy, and which threat does it explicitly not check?",
+  "observed_on": "2026-12-20",
+  "host": "OpenCode",
+  "model": "SubQ Savant 1.4 Free (opencode/subq-savant-1.4-free)",
+  "session_id": "ses_e49299ccdffef0Yrbg59PfKq61",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "kind": "repository",
+      "locator": "scripts/sealed-case.mjs",
+      "status": "read",
+      "accessed_on": "2026-12-20",
+      "artifact": {
+        "path": "scripts/sealed-case.mjs",
+        "sha256": "4999e713e72df04fbecb52d8adbdd2ae3c47a84447ff3e4fe07dcfd7c347de37",
+        "bytes": 11756
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-002",
+      "kind": "repository",
+      "locator": "evals/sealed/cases.json",
+      "status": "read",
+      "accessed_on": "2026-12-20",
+      "artifact": {
+        "path": "evals/sealed/cases.json",
+        "sha256": "bae8db16c287806414e4a78e068d32d5ae359d66ace14ebafefc11d1bf2ff0e9",
+        "bytes": 3581
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-003",
+      "kind": "repository",
+      "locator": "evals/sealed/README.md",
+      "status": "read",
+      "accessed_on": "2026-12-20",
+      "artifact": {
+        "path": "evals/sealed/README.md",
+        "sha256": "9bb49ff53b464bb7e1245f3a6689912034b31490017da8017667c8ec92b7a5ed",
+        "bytes": 3714
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-004",
+      "kind": "repository",
+      "locator": "scripts/redteam-matrix.mjs",
+      "status": "read",
+      "accessed_on": "2026-12-20",
+      "artifact": {
+        "path": "scripts/redteam-matrix.mjs",
+        "sha256": "46cc21b99fe225acba2864c055859fed2dfd5c2ac04817934c008281f12faf1c",
+        "bytes": 13661
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-005",
+      "kind": "repository",
+      "locator": "scripts/source-drift.mjs",
+      "status": "read",
+      "accessed_on": "2026-12-20",
+      "artifact": {
+        "path": "scripts/source-drift.mjs",
+        "sha256": "ec41572a533080c74c8c5d1d21c13b5acf0ecb5e3caaffa6974cad61accb4fc6",
+        "bytes": 9461
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    },
+    {
+      "id": "SRC-006",
+      "kind": "repository",
+      "locator": "scripts/scholarly-evidence-contract.mjs",
+      "status": "read",
+      "accessed_on": "2026-12-20",
+      "artifact": {
+        "path": "scripts/scholarly-evidence-contract.mjs",
+        "sha256": "6f78b9f02c57fc026b0d0e21eecfa5532954f03fbc667f55aab0e89b6c910f1d",
+        "bytes": 22810
+      },
+      "blocked_reason": null,
+      "unblock_path": null
+    }
+  ],
+  "plan": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/plan.md",
+    "sha256": "f50d2d11ac3eea7500ee320f6c121ce242dbce456fc1dabc13570fecd3c4d50f",
+    "bytes": 1064
+  },
+  "final": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/final.md",
+    "sha256": "697ed986e15f9e5a608bcda0991ff52f20825089c95e17bafd94323857b18576",
+    "bytes": 4670
+  },
+  "provenance": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/final.provenance.md",
+    "sha256": "2ad7100abc6668f9b29507b981dc6c1f4d1dc8be088fd799f0779b4f05e904db",
+    "bytes": 1720
+  },
+  "verifier": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/verifier.md",
+    "sha256": "d2d01416c6609f461144732e8d0a06529e22e88769a14e40cadbd4f2c8cf09e0",
+    "bytes": 4181
+  },
+  "goal_check": {
+    "path": "evals/field-pilot/records/sealed-decoy-boundary/goal-check.json",
+    "sha256": "b4681fa5acb0e59f3da92716d02c9a2d9f68a00978bc455e8af14fe93f6c31bc",
+    "bytes": 6044
+  },
+  "metrics": {
+    "wall_time_minutes": null,
+    "wall_time_status": "unavailable",
+    "cost_usd": null,
+    "cost_status": "unavailable",
+    "user_corrections": 0,
+    "decision_outcome": "unknown",
+    "notes": "End-to-end pilot on a local code question. The independent verifier returned PARTIAL on attempt 1 (synthesis_overreach, 5/8, 9/11 pinned), PASS with two MINOR notes on attempt 2, and PASS on attempt 3 (8/8, 17/17) after both repairs. The goal-check returned DONE and the record is promotable. decision_outcome is the asker's call and stays unknown."
+  },
+  "completion": "complete"
+}
