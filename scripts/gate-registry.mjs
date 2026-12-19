@@ -176,6 +176,9 @@ export const REGISTRY = {
   // tests/evals/test-sealed-case.mjs. `stage` keeps the sealed answer out of
   // the agent's working directory.
   "sealed-case.mjs": { kind: "test" },
+  // Confirms the host install matches the working tree before an E1 dispatch;
+  // reached by tests/evals/test-e1-preflight.mjs.
+  "e1-preflight.mjs": { kind: "test" },
 
   // --- Reached by tests as spawned CLIs ---------------------------------
   "semantic-near-dup.mjs": { kind: "test" },

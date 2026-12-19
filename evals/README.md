@@ -53,11 +53,13 @@ install before dispatching:
 
 ```bash
 node installer/install.mjs --global --host <host> --scope full --force
+node scripts/e1-preflight.mjs
 ```
 
-Confirm the installed `SKILL.md` carries the same `metadata.version` as the
-working tree. A run against a stale install measures the old skill; discard it
-rather than recording it as evidence about the change.
+The preflight compares every installed `SKILL.md` with the working tree and
+exits non-zero on a missing, stale, or same-version-different-content skill. A
+run against a stale install measures the old skill; discard it rather than
+recording it as evidence about the change.
 
 ### Grading and regrading
 
